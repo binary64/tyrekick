@@ -104,6 +104,6 @@ python3 "$(dirname "$0")/analyse.py" \
   --slug "$SLUG" --url "$URL" --app "$APP" --root "$ROOT" --trace "$TRACE" \
   --windows "$WORK/windows.tsv" --net "$WORK/net.txt" \
   --exit-code "$EXIT_CODE" --elapsed "$ELAPSED" --run-seconds "$RUN_SECONDS" \
-  --extra "${EXTRA[*]:-}" --out "$OUT/report.json"
+  --extra="${EXTRA[*]:-}" --out "$OUT/report.json"
 cat "$OUT/report.json"
 end

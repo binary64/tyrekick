@@ -52,7 +52,7 @@ def bullets(items, empty="none seen"):
 
 
 st, dy = report.get("static", {}), report.get("dynamic", {})
-icon = {"launched": "✅", "crashed": "❌"}.get(report.get("verdict"), "⚠️")
+icon = {"launched": "✅", "crashed": "❌", "error-dialog": "❌"}.get(report.get("verdict"), "⚠️")
 name = st.get("desktop_entry", {}).get("Name") or SLUG
 mb = (st.get("size_bytes") or 0) / 1e6
 
