@@ -1,0 +1,66 @@
+name: submit
+
+# Adds one app: writes apps/<slug>.yml on a branch, opens a PR, then starts the test.
+# (A PR opened with GITHUB_TOKEN does not trigger pull_request workflows, so the test
+# is started explicitly with workflow_dispatch, which is allowed.)
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "App name, e.g. Xournal++"
+        required: true
+      github:
+        description: "owner/repo to take the latest release AppImage from"
+        required: false
+      url:
+        description: "…or a direct https AppImage URL"
+        required: false
+      asset:
+        description: "Regex for the release asset (default x86_64\\.AppImage$)"
+        required: false
+      homepage:
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  pr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the yaml and open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.name }}
+          GHREPO: ${{ inputs.github }}
+          URL: ${{ inputs.url }}
+          ASSET: ${{ inputs.asset }}
+          HOMEPAGE: ${{ inputs.homepage }}
+        run: |
+          slug=$(printf '%s' "$NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/\+/p/g; s/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-64)
+          [ -n "$slug" ] || { echo "empty slug"; exit 1; }
+          [ -n "$GHREPO$URL" ] || { echo "give github or url"; exit 1; }
+          file="apps/$slug.yml"
+          branch="add/$slug"
+          mkdir -p apps
+          yq -n '.name = strenv(NAME)' > "$file"
+          [ -n "$GHREPO" ]   && yq -i '.github = strenv(GHREPO)' "$file"
+          [ -n "$URL" ]      && yq -i '.url = strenv(URL)' "$file"
+          [ -n "$ASSET" ]    && yq -i '.asset = strenv(ASSET)' "$file"
+          [ -n "$HOMEPAGE" ] && yq -i '.homepage = strenv(HOMEPAGE)' "$file"
+          cat "$file"
+          git config user.name "tyrekick-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$file"
+          git commit -m "add: $NAME"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" --title "Add $NAME" \
+            --body "Submitted via the submit workflow. The test run will commit its results to this branch."
+          gh workflow run test.yml --ref "$branch" -f app="$file"
