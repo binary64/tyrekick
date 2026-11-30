@@ -125,8 +125,17 @@ for path in glob.glob(os.path.join(A.trace, "strace*")):
                 deleted.add("~" + m.group(1)[len(home):])
 
 
-def collapse(paths, depth=3, limit=40):
-    out = sorted({"/".join(x.split("/")[: depth + 1]) for x in paths})
+def collapse(paths, limit=40):
+    """Group to folder level: ~/.cache/fontconfig/abc.cache -> ~/.cache/fontconfig/ (n files)."""
+    groups = {}
+    for x in paths:
+        parts = x.split("/")
+        key = "/".join(parts[:3]) if x.startswith("~") else "/".join(parts[:4])
+        groups.setdefault(key, set()).add(x)
+    out = []
+    for key in sorted(groups):
+        n = len(groups[key])
+        out.append(key if n == 1 and key in groups[key] else f"{key}/ ({n} file{'s' if n > 1 else ''})")
     return out[:limit]
 
 
