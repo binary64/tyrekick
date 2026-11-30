@@ -15,7 +15,7 @@ or deleted in your home directory.
 <!-- results:start -->
 | App | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Tested |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Obsidian](results/obsidian/) | ✅ launched | 138 MB | 2.34 | 4 | 40 | 2026-11-30 |
+| [Obsidian](results/obsidian/) | ✅ launched | 138 MB | 2.34 | 6 | 4 | 2026-11-30 |
 <!-- results:end -->
 
 ## Add an app
