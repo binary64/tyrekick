@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "slug": "xournalpp",
+  "tested_at": "2026-11-30T12:07:47Z",
+  "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
+  "runner": {
+    "image": "ubuntu24 20261122.23.1",
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46415544498"
+  },
+  "verdict": "crashed",
+  "static": {
+    "size_bytes": 40053240,
+    "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
+    "appimage_type": 2,
+    "unpacked": true,
+    "file_count": 777,
+    "unpacked_bytes": 144732539,
+    "desktop_entry": {
+      "Name": "Xournal++",
+      "Comment": "Take handwritten notes",
+      "Exec": "xournalpp-wrapper %f",
+      "Categories": "Office;GNOME;GTK",
+      "Icon": "com.github.xournalpp.xournalpp"
+    },
+    "appstream": true,
+    "electron": false,
+    "apprun": "script",
+    "min_glibc": "2.35",
+    "has_icon": true
+  },
+  "dynamic": {
+    "observed_seconds": 0,
+    "exit_code": 1,
+    "extra_args": null,
+    "windows": [],
+    "processes_started": [],
+    "dns_lookups": [],
+    "outbound_connections": [],
+    "files_written": [],
+    "files_deleted": [],
+    "stderr_tail": ""
+  }
+}

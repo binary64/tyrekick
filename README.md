@@ -13,7 +13,9 @@ or deleted in your home directory.
 ## Results
 
 <!-- results:start -->
-_Nothing tested yet._
+| App | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Tested |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Xournal++](results/xournalpp/) | ❌ crashed | 40 MB | 2.35 | 0 | 0 | 2026-11-30 |
 <!-- results:end -->
 
 ## Add an app
