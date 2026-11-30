@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · tested 2026-11-30T12:15:48Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46416667742)
+**Verdict:** ❌ `error-dialog` · tested 2026-11-30T12:19:44Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46417325104)
 
 ![screenshot](screenshot.png)
 
