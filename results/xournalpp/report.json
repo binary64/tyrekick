@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "slug": "xournalpp",
-  "tested_at": "2026-11-30T12:09:28Z",
+  "tested_at": "2026-11-30T12:13:24Z",
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
   "runner": {
     "image": "ubuntu24 20261122.23.1",
-    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46415772709"
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46416088134"
   },
-  "verdict": "crashed",
+  "verdict": "launched",
   "static": {
     "size_bytes": 40053240,
     "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
@@ -29,25 +29,32 @@
     "has_icon": true
   },
   "dynamic": {
-    "observed_seconds": 1,
-    "exit_code": 1,
+    "observed_seconds": 40,
+    "exit_code": null,
     "extra_args": null,
-    "windows": [],
+    "windows": [
+      {
+        "title": "Crash report",
+        "width": 808,
+        "height": 651
+      }
+    ],
     "processes_started": [
       "$APPDIR/AppRun",
       "$APPDIR/AppRun.wrapped",
       "$APPDIR/usr/bin/xournalpp",
       "/usr/bin/bash",
-      "/usr/bin/cut",
       "/usr/bin/dbus-send",
       "/usr/bin/dirname",
       "/usr/bin/gsettings",
       "/usr/bin/readlink"
     ],
-    "dns_lookups": [],
+    "dns_lookups": [
+      "ip-10-0-128-236.ec2.internal"
+    ],
     "outbound_connections": [],
     "files_written": [],
     "files_deleted": [],
-    "stderr_tail": "Error: in load: file \"/usr/share/uim/lib/sigscheme-init.scm\" not found\n"
+    "stderr_tail": ""
   }
 }
