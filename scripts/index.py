@@ -12,7 +12,7 @@ for rp in sorted(glob.glob("results/*/report.json")):
     st, dy = r.get("static", {}), r.get("dynamic", {})
     name = (st.get("desktop_entry") or {}).get("Name") or slug
     name = re.sub(r"[|\[\]<>`]", "", str(name))[:60]
-    icon = {"launched": "✅", "crashed": "❌"}.get(r.get("verdict"), "⚠️")
+    icon = {"launched": "✅", "crashed": "❌", "error-dialog": "❌"}.get(r.get("verdict"), "⚠️")
     rows.append(
         f"| [{name}](results/{slug}/) | {icon} {r.get('verdict')} | "
         f"{(st.get('size_bytes') or 0) / 1e6:.0f} MB | {st.get('min_glibc') or '?'} | "
