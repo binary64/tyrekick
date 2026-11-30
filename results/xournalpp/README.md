@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ❌ `crashed` · tested 2026-11-30T12:07:47Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46415544498)
+**Verdict:** ❌ `crashed` · tested 2026-11-30T12:09:12Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46415764772)
 
 ![screenshot](screenshot.png)
 
@@ -13,7 +13,7 @@
 - Needs glibc ≥ 2.35
 - Desktop entry: Xournal++ · Take handwritten notes · Office;GNOME;GTK
 
-## What it did in 0 seconds
+## What it did in 1 seconds
 
 Exit code: `1` (empty = still running when stopped)
 
@@ -31,7 +31,14 @@ _none seen_
 
 **Processes started**
 
-_none seen_
+- `$APPDIR/AppRun`
+- `$APPDIR/AppRun.wrapped`
+- `$APPDIR/usr/bin/xournalpp`
+- `/usr/bin/bash`
+- `/usr/bin/dbus-send`
+- `/usr/bin/dirname`
+- `/usr/bin/gsettings`
+- `/usr/bin/readlink`
 
 **Files written outside the app**
 
@@ -44,6 +51,7 @@ _none seen_
 <details><summary>stderr (last 3 KB)</summary>
 
 ```
+Error: in load: file "/usr/share/uim/lib/sigscheme-init.scm" not found
 
 ```
 </details>
