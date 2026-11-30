@@ -41,6 +41,7 @@ sudo chmod 700 /home/runner || true
 # sandboxes need them, as do bubblewrap-based launchers.
 sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 chmod -R a+rX "$WORK"
+sudo install -d -o "$SANDBOX_USER" -m 700 /tmp/kicker-run
 chmod 1777 "$TRACE"   # app writes strace here; runner shell owns stdout/stderr
 
 log "start X"
@@ -66,7 +67,8 @@ START=$(date +%s)
 sudo -u "$SANDBOX_USER" -H env -i \
   DISPLAY=:99 HOME="/home/$SANDBOX_USER" USER="$SANDBOX_USER" PATH=/usr/local/bin:/usr/bin:/bin \
   LANG=C.UTF-8 APPIMAGE="$APP" APPDIR="$ROOT" ARGV0="$APP" \
-  strace -f -qq -tt -s 256 -o "$TRACE/strace" \
+  XDG_RUNTIME_DIR="/tmp/kicker-run" GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1 \
+  dbus-run-session -- strace -f -qq -tt -s 256 -o "$TRACE/strace" \
     -e trace=execve,connect,openat,unlink,unlinkat,rename,renameat,renameat2 -e signal=none \
     "$ROOT/AppRun" "${EXTRA[@]}" >"$TRACE/stdout" 2>"$TRACE/stderr" &
 APPPID=$!

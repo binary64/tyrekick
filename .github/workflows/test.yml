@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.head_ref || github.ref }}
+  group: test-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -77,7 +77,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
-            xvfb openbox x11-xserver-utils xdotool imagemagick strace tcpdump squashfs-tools \
+            dbus-x11 xvfb openbox x11-xserver-utils xdotool imagemagick strace tcpdump squashfs-tools \
             libfuse2t64 libgl1 libegl1 libxkbcommon-x11-0 libnss3 libasound2t64 libgbm1 libgtk-3-0t64 >/dev/null
 
       - name: Kick the tyres
