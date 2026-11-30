@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ❌ `crashed` · tested 2026-11-30T12:09:12Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46415764772)
+**Verdict:** ❌ `crashed` · tested 2026-11-30T12:09:28Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46415772709)
 
 ![screenshot](screenshot.png)
 
@@ -35,6 +35,7 @@ _none seen_
 - `$APPDIR/AppRun.wrapped`
 - `$APPDIR/usr/bin/xournalpp`
 - `/usr/bin/bash`
+- `/usr/bin/cut`
 - `/usr/bin/dbus-send`
 - `/usr/bin/dirname`
 - `/usr/bin/gsettings`
