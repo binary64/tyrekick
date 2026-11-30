@@ -13,7 +13,9 @@ or deleted in your home directory.
 ## Results
 
 <!-- results:start -->
-_Nothing tested yet._
+| App | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Tested |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Obsidian](results/obsidian/) | ✅ launched | 138 MB | 2.34 | 4 | 40 | 2026-11-30 |
 <!-- results:end -->
 
 ## Add an app
