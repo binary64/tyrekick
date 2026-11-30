@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ✅ `launched` · tested 2026-11-30T12:13:24Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46416088134)
+**Verdict:** ❌ `error-dialog` · tested 2026-11-30T12:15:48Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46416667742)
 
 ![screenshot](screenshot.png)
 
@@ -23,7 +23,7 @@ Exit code: `None` (empty = still running when stopped)
 
 **DNS lookups**
 
-- `ip-10-0-128-236.ec2.internal`
+_none seen_
 
 **Outbound connections**
 
