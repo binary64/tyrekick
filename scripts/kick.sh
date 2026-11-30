@@ -41,7 +41,7 @@ sudo chmod 700 /home/runner || true
 # sandboxes need them, as do bubblewrap-based launchers.
 sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 chmod -R a+rX "$WORK"
-sudo chown "$SANDBOX_USER" "$TRACE"
+chmod 1777 "$TRACE"   # app writes strace here; runner shell owns stdout/stderr
 
 log "start X"
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &
