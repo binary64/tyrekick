@@ -145,7 +145,10 @@ if os.path.exists(se):
     stderr_tail = data[-3000:].decode("utf-8", "replace")
 
 exit_code = int(A.exit_code) if A.exit_code not in ("", None) else None
-if windows:
+crash_words = re.compile(r"(?i)crash|fatal|error|exception|failed")
+if windows and all(crash_words.search(w["title"]) for w in windows):
+    verdict = "error-dialog"
+elif windows:
     verdict = "launched"
 elif exit_code is None:
     verdict = "running-no-window"
