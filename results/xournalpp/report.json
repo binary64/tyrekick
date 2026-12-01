@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "slug": "xournalpp",
-  "tested_at": "2026-12-01T05:48:20Z",
+  "tested_at": "2026-12-01T05:56:14Z",
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
   "runner": {
     "image": "ubuntu24 20261122.23.1",
-    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46585384351"
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46586405648"
   },
   "verdict": "error-dialog",
   "static": {
@@ -163,10 +163,8 @@
       "/usr/bin/readlink"
     ],
     "dns_lookups": [
-      "api.snapcraft.io",
-      "glb-p4a577-public-internal.githubapp.com",
-      "hosted-compute-request-orchestrator-prod-eus-02.githubapp.com",
-      "ip-10-0-134-51.us-west-2.compute.internal"
+      "glb-2a3c35-public-internal.githubapp.com",
+      "hosted-compute-request-orchestrator-gccus02-01.githubapp.com"
     ],
     "outbound_connections": [],
     "files_written": [],
@@ -189,7 +187,9 @@
             "libjack-jackd2-0",
             "libjack0"
           ],
-          "nix": [],
+          "nix": [
+            "libjack2"
+          ],
           "fedora": [
             "jack-audio-connection-kit",
             "pipewire-jack-audio-connection-kit-libs"
@@ -218,7 +218,7 @@
             "Unsaved Document - Xournal++"
           ],
           "screenshot": "screenshot-with-fix.png",
-          "tested_at": "2026-12-01T05:52:42Z"
+          "tested_at": "2026-12-01T06:00:33Z"
         }
       },
       {
@@ -226,8 +226,10 @@
         "label": "Nix, any distro (appimage-run)",
         "packages": [],
         "command": "nix run nixpkgs#appimage-run -- ./xournalpp-1.3.8-x86_64.AppImage",
-        "notes": [],
-        "checked": "UNCHECKED for libjack.so.0: no nixpkgs package found for it. 0 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)"
+        "notes": [
+          "libjack.so.0 comes from libjack2, already in appimage-run's environment"
+        ],
+        "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)"
       },
       {
         "id": "nixos",
@@ -239,7 +241,7 @@
         "notes": [
           "then run ./xournalpp-1.3.8-x86_64.AppImage directly"
         ],
-        "checked": "UNCHECKED for libjack.so.0: no nixpkgs package found for it. 0 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)"
+        "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)"
       },
       {
         "id": "fedora",
@@ -263,30 +265,30 @@
       }
     ],
     "nix_check": {
-      "in_appimage_run": {},
+      "in_appimage_run": {
+        "ld-linux-x86-64.so.2": "glibc",
+        "libX11.so.6": "libx11",
+        "libasound.so.2": "alsa-lib",
+        "libc.so.6": "glibc",
+        "libcom_err.so.2": "e2fsprogs",
+        "libfontconfig.so.1": "fontconfig",
+        "libfreetype.so.6": "freetype",
+        "libfribidi.so.0": "fribidi",
+        "libgcc_s.so.1": "libgcc",
+        "libgmp.so.10": "gmp",
+        "libgpg-error.so.0": "libgpg-error",
+        "libharfbuzz.so.0": "harfbuzz",
+        "libjack.so.0": "libjack2",
+        "libm.so.6": "glibc",
+        "libpthread.so.0": "glibc",
+        "libresolv.so.2": "glibc",
+        "libstdc++.so.6": "libgcc",
+        "libwayland-client.so.0": "kdePackages.wayland",
+        "libxcb.so.1": "libxcb",
+        "libz.so.1": "zlib"
+      },
       "extra": {},
-      "unknown": [
-        "ld-linux-x86-64.so.2",
-        "libX11.so.6",
-        "libasound.so.2",
-        "libc.so.6",
-        "libcom_err.so.2",
-        "libfontconfig.so.1",
-        "libfreetype.so.6",
-        "libfribidi.so.0",
-        "libgcc_s.so.1",
-        "libgmp.so.10",
-        "libgpg-error.so.0",
-        "libharfbuzz.so.0",
-        "libjack.so.0",
-        "libm.so.6",
-        "libpthread.so.0",
-        "libresolv.so.2",
-        "libstdc++.so.6",
-        "libwayland-client.so.0",
-        "libxcb.so.1",
-        "libz.so.1"
-      ]
+      "unknown": []
     }
   }
 }
