@@ -129,6 +129,6 @@ def render(data, md, record):
         f"- Unpacked: {md.e(st.get('file_count'))} files, {(st.get('unpacked_bytes') or 0) / 1e6:.1f} MB",
         f"- AppRun: {md.e(st.get('apprun'))} · Electron: {md.e(st.get('electron'))} · AppStream metadata: {md.e(st.get('appstream'))}",
         f"- Needs glibc ≥ {md.e(st.get('min_glibc'))}",
-        f"- Desktop entry: {md.e(' · '.join(str(v) for k, v in de.items() if k in ('Name', 'Comment', 'Categories')))}",
+        f"- Desktop entry: {md.e(' · '.join(str(de[k]) for k in ('Name', 'Comment', 'Categories') if de.get(k)))}",
         "",
     ]
