@@ -283,7 +283,7 @@ def phase_finish(work, out):
             remedies.append({"id": distro, "label": label, "packages": pk,
                              "command": f"{tool} {' '.join(pk)}" if pk else None,
                              "notes": [f"no {distro} package ships {so}" for so in un],
-                             "checked": f"queried in a {state[distro + '_image']} container"})
+                             "checked": f"queried in the {state[distro + '_image']} container"})
 
     deps = {
         "schema": 1,
