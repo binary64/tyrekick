@@ -2,11 +2,13 @@
 """Work out which libraries an AppImage expects the host to provide but a stock
 desktop does not have, and how to install them on each distro.
 
-Runs in the `resolve` job: a clean VM that never executes the AppImage. Its only
-input from the sandbox is report.json, treated as untrusted data (every soname is
-validated before it reaches a command line or a lookup).
+This is the engine of the `deps` check (checks/deps.py), run step by step by
+.github/workflows/check-deps.yml: a clean VM that never executes the AppImage. Its only
+input from the sandbox is the `static` check's output (checks/static.json), treated as
+untrusted data (every soname is validated before it reaches a command line or a lookup).
 
-  resolve.py ubuntu <report.json> <work>   stock Ubuntu 24.04 desktop + apt
+  resolve.py ubuntu <static.json> <work>   stock Ubuntu 24.04 desktop + apt
+                                           (env SOURCE_URL names the AppImage file)
   resolve.py nix    <work>                 nixpkgs attrs + appimage-run's environment
   resolve.py others <work>                 Fedora (dnf) and Arch (pacman), via containers
   resolve.py finish <work> <deps.json>     assemble the structured remedies
@@ -67,17 +69,18 @@ def run(cmd, timeout=600):
 
 
 # ------------------------------------------------------------------ ubuntu
-def phase_ubuntu(report_path, work):
+def phase_ubuntu(static_path, work):
     os.makedirs(work, exist_ok=True)
-    if os.path.getsize(report_path) > 512 * 1024:
-        sys.exit("report.json too large")
-    report = json.load(open(report_path, encoding="utf-8"))
-    raw = (report.get("static") or {}).get("needed_unbundled") or {}
+    if os.path.getsize(static_path) > 1024 * 1024:
+        sys.exit("static.json too large")
+    with open(static_path, encoding="utf-8") as f:
+        static = json.load(f)
+    raw = (static.get("data") or {}).get("needed_unbundled") or {}
     needs = {}
     for so, by in list(raw.items())[:300]:
         if isinstance(so, str) and SONAME.match(so):
             needs[so] = [str(b)[:200] for b in (by or [])[:5]]
-    src = report.get("source_url") or ""
+    src = os.environ.get("SOURCE_URL") or ""
     appfile = FILE.sub("", src.rsplit("/", 1)[-1])[:120] or "app.AppImage"
 
     # The package list of a default Ubuntu 24.04 desktop install (newest point release).

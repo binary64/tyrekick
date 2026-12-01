@@ -19,6 +19,9 @@ on:
       asset:
         description: "Regex for the release asset (default x86_64\\.AppImage$)"
         required: false
+      version:
+        description: "Version of the file at `url` (ignored for github releases)"
+        required: false
       homepage:
         required: false
 
@@ -41,6 +44,7 @@ jobs:
           GHREPO: ${{ inputs.github }}
           URL: ${{ inputs.url }}
           ASSET: ${{ inputs.asset }}
+          VERSION: ${{ inputs.version }}
           HOMEPAGE: ${{ inputs.homepage }}
         run: |
           slug=$(printf '%s' "$NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/\+/p/g; s/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-64)
@@ -53,6 +57,7 @@ jobs:
           [ -n "$GHREPO" ]   && yq -i '.github = strenv(GHREPO)' "$file"
           [ -n "$URL" ]      && yq -i '.url = strenv(URL)' "$file"
           [ -n "$ASSET" ]    && yq -i '.asset = strenv(ASSET)' "$file"
+          [ -n "$URL" ] && [ -n "$VERSION" ] && yq -i '.version = strenv(VERSION)' "$file"
           [ -n "$HOMEPAGE" ] && yq -i '.homepage = strenv(HOMEPAGE)' "$file"
           cat "$file"
           git config user.name "tyrekick-bot"

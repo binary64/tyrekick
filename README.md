@@ -27,36 +27,69 @@ asset: x86_64\.AppImage$         # optional (this is the default)
 homepage: https://xournalpp.github.io
 ```
 
-or with a fixed file: `url: https://…/Some.AppImage`.
+or with a fixed file: `url: https://…/Some.AppImage` plus `version: 1.2.3`. Other optional
+keys: `prereleases: true`, `tag_regex` (a regex with one group that extracts the version
+from the release tag). See `tyrekick/source.py`.
 
 Or run the **submit** workflow (Actions → submit → Run workflow), which writes the yaml,
 opens the PR and starts the test for you.
 
 ## How a test works
 
-1. **sandbox job** (read-only token, no secrets)
-   - downloads the AppImage and records its size, sha256 and AppImage type
+The chain is `.github/workflows/kick.yml`, one run per app version:
+
+1. **prepare** (never runs the app) resolves the version (latest release by default) and
+   downloads and hashes the file, so the sha256 in the record comes from a clean job.
+2. **sandbox** (read-only token, no secrets)
+   - downloads the AppImage again and refuses it unless the sha256 matches
    - unpacks it with `unsquashfs` at the ELF end offset, so the app's own runtime is never
      executed to unpack it
-   - static checks: desktop entry, AppStream metadata, Electron or not, AppRun kind, oldest
-     glibc it can run on, and every library each bundled ELF links against (`readelf`, never
-     executed) that the AppImage doesn't ship
    - runs `AppRun` for 40 s as a separate unprivileged user (no sudo, clean environment),
      on Xvfb with openbox, under `strace` and `tcpdump`
    - takes a screenshot, lists the windows, then kills everything
-2. **resolve job** (clean VM, never runs the app) takes those library names and works out
-   which ones a stock Ubuntu 24.04 desktop lacks (official desktop manifest plus the archive
-   Contents index), then the fix for each distro: apt, Nix (`appimage-run`, checked against
-   its real closure, plus a NixOS snippet), dnf and pacman (queried in Fedora and Arch
-   containers). Result: `deps.json` with `missing[]` and `remedies[]`, one entry per distro,
-   each with `packages`, a ready-to-paste `command` or `snippet`, `notes` and how it was checked.
-3. **retest job**: if apt packages were suggested, a fresh sandbox installs exactly those and
-   runs the app again, so the page can say whether the fix actually works.
-4. **publish job** (write access) treats the artifact as untrusted data: it accepts only
-   `report.json` and a real PNG, escapes every string, writes `results/<slug>/` and the
-   table above, and commits to the PR branch. It never runs anything from the sandbox.
+   - runs the **static** checks (desktop entry, AppStream, Electron, AppRun kind, oldest
+     glibc, every library a bundled ELF links against that the AppImage doesn't ship) and
+     the **evidence** checks (windows, processes, DNS, connections, files written/deleted)
+   - packs the raw evidence (strace, pcap, window list, file list, readelf output,
+     screenshot) into `evidence.tar.zst`
+3. **job checks** (`job-checks.yml`), each on its own VM:
+   - **deps** (clean VM, never runs the app) works out which of those libraries a stock
+     Ubuntu 24.04 desktop lacks and the fix per distro: apt, Nix (`appimage-run`, checked
+     against its real closure, plus a NixOS snippet), dnf and pacman (queried in Fedora and
+     Arch containers)
+   - **remedy**: if apt packages were suggested, a fresh read-only sandbox installs exactly
+     those and runs the app again, so the page can say whether the fix actually works
+4. **publish** (write access, never runs anything from the sandbox) treats the artifacts as
+   untrusted data: only known check names, size and format limits, the record must pass the
+   JSON Schema, every string is escaped. It uploads the evidence bundle, appends the record
+   and updates the page and the table above.
 
 Fork PRs get the sandbox run and the artifact, but no write-back.
+
+## Records, history and evidence
+
+Every test is one **record**: an immutable JSON line in `results/<slug>/history.jsonl`,
+keyed by app, app version, the AppImage's sha256, the analyser version (the tyrekick commit
+that ran the checks) and the environment. Lines are canonical (sorted keys, lists sorted
+and de-duplicated) so two tests of the same file diff cleanly. `report.json` is the newest
+record and drives the page. Each record holds one entry per **check**:
+`{"schema": n, "status": "ok|skipped|error", "data": {...}}`. Checks are plug-ins in
+`checks/` ([how to write one](docs/checks.md)); fields are documented in
+[docs/record-schema.md](docs/record-schema.md).
+
+The **raw evidence** of each run is kept as a release asset on `evidence-<slug>`, so new or
+fixed checks can be re-run on old runs without running the app again:
+`python3 scripts/reanalyse.py <slug> [--version V] --compare`. The AppImage itself is not
+stored; it is re-downloaded from `source_url` and must match `sha256`.
+
+More data over time:
+
+- **backfill** (Actions → backfill): test the last N releases of an app (max 10, two at a
+  time); results are appended to `main`'s history.
+- **watch** runs daily and tests any app whose latest release has no record for the current
+  `ANALYSER_MAJOR` (bumped in `tyrekick/__init__.py` when a check's output changes meaning).
+- A manual **test** run on `main` appends to `main`'s history too. Parallel runs retry their
+  push on top of the newest `main`, so none are lost.
 
 ## Licence
 

@@ -1,0 +1,89 @@
+name: backfill
+
+# Test past releases of one app, each as its own run of the kick.yml chain, at most two
+# at a time. Records are appended to results/<slug>/history.jsonl on the branch this
+# workflow runs on (normally main); the app's page and report.json are left alone.
+# Versions already recorded for the current analyser major are skipped unless `retest`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "App slug, e.g. xournalpp"
+        required: true
+      count:
+        description: "How many of the newest releases (1-10)"
+        required: true
+        default: "5"
+      app_ref:
+        description: "Branch/ref holding apps/<slug>.yml (default: this branch; use add/<slug> for an app still in review)"
+        required: false
+        default: ""
+      retest:
+        description: "Re-test versions that already have a record"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backfill-${{ inputs.slug }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      versions: ${{ steps.plan.outputs.versions }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v5
+        if: inputs.app_ref != ''
+        with:
+          ref: ${{ inputs.app_ref }}
+          path: appsrc
+          persist-credentials: false
+          sparse-checkout: apps
+
+      - name: Pick releases
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SLUG: ${{ inputs.slug }}
+          COUNT: ${{ inputs.count }}
+          APP_REF: ${{ inputs.app_ref }}
+          RETEST: ${{ inputs.retest }}
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "bad slug"; exit 1; }
+          [[ "$COUNT" =~ ^([1-9]|10)$ ]] || { echo "count must be 1..10"; exit 1; }
+          app="apps/$SLUG.yml"; [ -n "$APP_REF" ] && app="appsrc/$app"
+          flags=(); [ "$RETEST" = "true" ] && flags+=(--retest)
+          python3 scripts/plan.py backfill --app "$app" --count "$COUNT" "${flags[@]}"
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        version: ${{ fromJSON(needs.plan.outputs.versions) }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/kick.yml
+    secrets: inherit
+    with:
+      app: apps/${{ inputs.slug }}.yml
+      app_ref: ${{ inputs.app_ref }}
+      version: ${{ matrix.version }}
+      target: ${{ github.ref_name }}
+      history_only: true
+      trigger: backfill

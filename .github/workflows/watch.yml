@@ -1,0 +1,54 @@
+name: watch
+
+# Daily: for every app on main, look at its latest release. If that (version, sha256) has
+# no record for the current ANALYSER_MAJOR, test it (at most 10 apps a day, two at a
+# time). Results land on main and update the app's page. Never stacks: a run waits for
+# the previous one to finish.
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Find new releases
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/plan.py watch --limit 10
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/kick.yml
+    secrets: inherit
+    with:
+      app: ${{ matrix.app }}
+      version: ${{ matrix.version }}
+      target: ${{ github.ref_name }}
+      trigger: watch

@@ -1,0 +1,46 @@
+name: ci
+
+# Fast checks on every push and PR: unit tests, workflow safety rules, and every record
+# in results/ against schema/record.schema.json (stdlib validator, cross-checked with the
+# pinned check-jsonschema).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Lint workflows
+        run: pipx run --spec actionlint-py==1.7.12.25 actionlint
+
+      - name: Every check plug-in loads
+        run: |
+          python3 -c "import sys; sys.path.insert(0, '.'); from tyrekick.registry import discover; print({n: m.PHASE for n, m in discover().items()})"
+
+      - name: Validate records (stdlib validator)
+        run: python3 scripts/validate.py --split "$RUNNER_TEMP/records"
+
+      - name: Validate records (check-jsonschema, pinned)
+        run: |
+          shopt -s nullglob
+          files=("$RUNNER_TEMP"/records/*.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "no records yet"; exit 0; fi
+          pipx run check-jsonschema==0.40.0 --schemafile schema/record.schema.json "${files[@]}"

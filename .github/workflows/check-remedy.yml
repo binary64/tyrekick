@@ -1,0 +1,64 @@
+name: check-remedy
+
+# Job check `remedy` (checks/remedy.py): prove the apt remedy from the deps check. A fresh
+# read-only sandbox installs exactly those packages and runs the app again. This job RUNS
+# THE APP: read-only token, no credentials persisted, no secrets.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+      apt:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  remedy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      APT: ${{ inputs.apt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        if: inputs.apt != ''
+        run: bash scripts/setup-runner.sh
+
+      - name: Apply the apt remedy
+        if: inputs.apt != ''
+        run: |
+          read -ra pkgs <<< "$APT"
+          for p in "${pkgs[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,100}$ ]] || { echo "bad package $p"; exit 1; }; done
+          echo "sudo apt install ${pkgs[*]}"
+          sudo apt-get install -y -qq --no-install-recommends "${pkgs[@]}"
+
+      - name: Kick the tyres again
+        if: inputs.apt != ''
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: bash scripts/kick.sh "$URL" "$SHA256" /tmp/tyrekick out
+
+      - name: Run the remedy check
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p out/evidence check-out
+          python3 scripts/run_checks.py --only remedy --evidence out/evidence --param apt="$APT" --out check-out
+          if [ -s out/screenshot.png ]; then cp out/screenshot.png check-out/screenshot.png; fi
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-remedy
+          path: check-out/
+          retention-days: 7

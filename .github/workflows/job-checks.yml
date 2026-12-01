@@ -1,0 +1,28 @@
+name: job-checks
+
+# Checks that need their own runner. ONE LINE PER CHECK: to add a job check, write
+# checks/<name>.py (PHASE = "job") and .github/workflows/check-<name>.yml, then add a line
+# below. Each check workflow:
+#   - takes input `ctx`, a JSON string: key, slug, app_version, source_url, sha256,
+#     result_artifact (the sandbox artifact: checks/*.json, screenshot.png, evidence.tar.zst)
+#   - uploads an artifact named "<key>-check-<name>" holding <name>.json written by
+#     scripts/run_checks.py (plus optional *.png, published as <name>-<file>.png)
+#   - if it runs the app: permissions contents: read, persist-credentials: false and no
+#     `secrets.` anywhere in the file (CI enforces this)
+#   - if it needs a secret and never runs the app: add `secrets: inherit` to its line
+# Publish waits for all of them; a check that fails or produces nothing is recorded as
+# status "error", so one broken check never loses the others.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deps: { uses: ./.github/workflows/check-deps.yml, with: { ctx: "${{ inputs.ctx }}" } }
+  remedy: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-remedy.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
