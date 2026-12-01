@@ -1,6 +1,6 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · tested 2026-11-30T12:17:49Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46417064346)
+**Verdict:** ✅ `launched` · tested 2026-12-01T05:40:05Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46584402416)
 
 ![screenshot](screenshot.png)
 
@@ -24,24 +24,23 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 **DNS lookups**
 
 - `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-watchdog-gccus02-02.githubapp.com`
+- `hosted-compute-request-orchestrator-prod-iad-02.githubapp.com`
 - `raw.githubusercontent.com`
 - `redirector.gvt1.com`
 - `releases.obsidian.md`
-- `rr1---sn-2op5q5-5g.gvt1.com`
+- `rr5---sn-2ovgq5-5q.gvt1.com`
 
 **Outbound connections**
 
-- `172.67.74.64:443`
-- `185.199.108.133:443`
-- `192.178.155.101:443`
-- `74.125.155.49:443`
+- `104.26.0.147:443`
+- `173.194.193.102:443`
+- `173.194.33.53:443`
+- `185.199.111.133:443`
 
 **Processes started**
 
 - `$APPDIR/AppRun`
 - `$APPDIR/obsidian`
-- `/proc/self/exe`
 - `/usr/bin/bash`
 
 **Files written outside the app**
@@ -54,7 +53,43 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 **Files deleted in home**
 
 - `~/.cache/fontconfig/ (48 files)`
-- `~/.local/share/ (2 files)`
+- `~/.config/obsidian/ (1 file)`
+- `~/.local/share/ (1 file)`
+
+## Missing libraries
+
+| Library | Needed by | On AppImage excludelist |
+| --- | --- | --- |
+| `libdbusmenu-gtk.so.4` | usr/lib/libappindicator.so.1 | no, it should be bundled |
+
+## How to run it
+
+**Nix, any distro (appimage-run)**
+
+```bash
+nix run nixpkgs#appimage-run -- ./Obsidian-1.15.1.AppImage
+```
+<sub>every library it needs is already in appimage-run's environment (checked against its 458-path closure)</sub>
+
+**NixOS configuration**
+
+```nix
+programs.appimage = {
+  enable = true;
+  binfmt = true;
+};
+```
+- then run ./Obsidian-1.15.1.AppImage directly
+<sub>every library it needs is already in appimage-run's environment (checked against its 458-path closure)</sub>
+
+**Fedora (dnf)**
+
+```bash
+sudo dnf install libdbusmenu-gtk2
+```
+<sub>queried in a fedora:latest container</sub>
+
+<sub>readelf DT\_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not seen.</sub>
 
 <details><summary>stderr (last 3 KB)</summary>
 

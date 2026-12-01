@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "slug": "obsidian",
-  "tested_at": "2026-11-30T12:17:49Z",
+  "tested_at": "2026-12-01T05:40:05Z",
   "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.AppImage",
   "runner": {
     "image": "ubuntu24 20261122.23.1",
-    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46417064346"
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46584402416"
   },
   "verdict": "launched",
   "static": {
@@ -26,7 +26,179 @@
     "electron": true,
     "apprun": "script",
     "min_glibc": "2.34",
-    "has_icon": true
+    "has_icon": true,
+    "needed_unbundled": {
+      "ld-linux-x86-64.so.2": [
+        "chrome_crashpad_handler",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libffmpeg.so",
+        "libvk_swiftshader.so"
+      ],
+      "libX11.so.6": [
+        "libGLESv2.so",
+        "obsidian",
+        "usr/lib/libXss.so.1",
+        "usr/lib/libXtst.so.6"
+      ],
+      "libXcomposite.so.1": [
+        "obsidian"
+      ],
+      "libXdamage.so.1": [
+        "obsidian"
+      ],
+      "libXext.so.6": [
+        "libGLESv2.so",
+        "obsidian",
+        "usr/lib/libXss.so.1",
+        "usr/lib/libXtst.so.6"
+      ],
+      "libXfixes.so.3": [
+        "obsidian"
+      ],
+      "libXrandr.so.2": [
+        "obsidian"
+      ],
+      "libasound.so.2": [
+        "obsidian"
+      ],
+      "libatk-1.0.so.0": [
+        "obsidian"
+      ],
+      "libatk-bridge-2.0.so.0": [
+        "obsidian"
+      ],
+      "libatspi.so.0": [
+        "obsidian"
+      ],
+      "libc.so.6": [
+        "chrome-sandbox",
+        "chrome_crashpad_handler",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libffmpeg.so"
+      ],
+      "libcairo.so.2": [
+        "obsidian"
+      ],
+      "libcups.so.2": [
+        "obsidian"
+      ],
+      "libdbus-1.so.3": [
+        "obsidian",
+        "usr/lib/libgconf-2.so.4"
+      ],
+      "libdbus-glib-1.so.2": [
+        "usr/lib/libgconf-2.so.4"
+      ],
+      "libdbusmenu-glib.so.4": [
+        "usr/lib/libappindicator.so.1"
+      ],
+      "libdbusmenu-gtk.so.4": [
+        "usr/lib/libappindicator.so.1"
+      ],
+      "libdl.so.2": [
+        "chrome_crashpad_handler",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libvk_swiftshader.so",
+        "libvulkan.so.1"
+      ],
+      "libexpat.so.1": [
+        "obsidian"
+      ],
+      "libfontconfig.so.1": [
+        "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+      ],
+      "libgbm.so.1": [
+        "obsidian"
+      ],
+      "libgcc_s.so.1": [
+        "chrome_crashpad_handler",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libffmpeg.so",
+        "libvk_swiftshader.so"
+      ],
+      "libgdk_pixbuf-2.0.so.0": [
+        "usr/lib/libindicator.so.7",
+        "usr/lib/libnotify.so.4"
+      ],
+      "libgio-2.0.so.0": [
+        "obsidian",
+        "usr/lib/libappindicator.so.1",
+        "usr/lib/libindicator.so.7",
+        "usr/lib/libnotify.so.4"
+      ],
+      "libglib-2.0.so.0": [
+        "chrome_crashpad_handler",
+        "obsidian",
+        "usr/lib/libappindicator.so.1",
+        "usr/lib/libgconf-2.so.4",
+        "usr/lib/libindicator.so.7"
+      ],
+      "libgmodule-2.0.so.0": [
+        "usr/lib/libgconf-2.so.4",
+        "usr/lib/libindicator.so.7"
+      ],
+      "libgobject-2.0.so.0": [
+        "obsidian",
+        "usr/lib/libappindicator.so.1",
+        "usr/lib/libgconf-2.so.4",
+        "usr/lib/libindicator.so.7",
+        "usr/lib/libnotify.so.4"
+      ],
+      "libgtk-3.so.0": [
+        "obsidian"
+      ],
+      "libgtk-x11-2.0.so.0": [
+        "usr/lib/libappindicator.so.1",
+        "usr/lib/libindicator.so.7"
+      ],
+      "libm.so.6": [
+        "chrome_crashpad_handler",
+        "libGLESv2.so",
+        "libffmpeg.so",
+        "libvk_swiftshader.so",
+        "obsidian"
+      ],
+      "libnspr4.so": [
+        "obsidian"
+      ],
+      "libnss3.so": [
+        "obsidian"
+      ],
+      "libnssutil3.so": [
+        "obsidian"
+      ],
+      "libpango-1.0.so.0": [
+        "obsidian"
+      ],
+      "libpthread.so.0": [
+        "chrome-sandbox",
+        "chrome_crashpad_handler",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libffmpeg.so"
+      ],
+      "libsmime3.so": [
+        "obsidian"
+      ],
+      "libstdc++.so.6": [
+        "resources/app.asar.unpacked/node_modules/btime/binding.node",
+        "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+      ],
+      "libudev.so.1": [
+        "obsidian"
+      ],
+      "libxcb.so.1": [
+        "libGLESv2.so",
+        "obsidian"
+      ],
+      "libxkbcommon.so.0": [
+        "obsidian"
+      ]
+    }
   },
   "dynamic": {
     "observed_seconds": 40,
@@ -42,22 +214,21 @@
     "processes_started": [
       "$APPDIR/AppRun",
       "$APPDIR/obsidian",
-      "/proc/self/exe",
       "/usr/bin/bash"
     ],
     "dns_lookups": [
       "glb-2a3c35-public-internal.githubapp.com",
-      "hosted-compute-watchdog-gccus02-02.githubapp.com",
+      "hosted-compute-request-orchestrator-prod-iad-02.githubapp.com",
       "raw.githubusercontent.com",
       "redirector.gvt1.com",
       "releases.obsidian.md",
-      "rr1---sn-2op5q5-5g.gvt1.com"
+      "rr5---sn-2ovgq5-5q.gvt1.com"
     ],
     "outbound_connections": [
-      "172.67.74.64:443",
-      "185.199.108.133:443",
-      "192.178.155.101:443",
-      "74.125.155.49:443"
+      "104.26.0.147:443",
+      "173.194.193.102:443",
+      "173.194.33.53:443",
+      "185.199.111.133:443"
     ],
     "files_written": [
       "~/.cache/fontconfig/ (48 files)",
@@ -67,8 +238,84 @@
     ],
     "files_deleted": [
       "~/.cache/fontconfig/ (48 files)",
-      "~/.local/share/ (2 files)"
+      "~/.config/obsidian/ (1 file)",
+      "~/.local/share/ (1 file)"
     ],
     "stderr_tail": ""
+  },
+  "deps": {
+    "schema": 1,
+    "method": "readelf DT_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not seen.",
+    "baseline": "ubuntu-24.04.5.1-desktop-amd64.manifest",
+    "missing": [
+      {
+        "soname": "libdbusmenu-gtk.so.4",
+        "needed_by": [
+          "usr/lib/libappindicator.so.1"
+        ],
+        "appimage_excludelist": false,
+        "providers": {
+          "ubuntu-24.04": [],
+          "nix": [],
+          "fedora": [
+            "libdbusmenu-gtk2"
+          ],
+          "arch": []
+        }
+      }
+    ],
+    "nix_only_missing": [],
+    "remedies": [
+      {
+        "id": "ubuntu-24.04",
+        "label": "Ubuntu 24.04, Mint 22, Pop!_OS (apt)",
+        "packages": [],
+        "command": null,
+        "notes": [
+          "no Ubuntu package ships libdbusmenu-gtk.so.4"
+        ],
+        "checked": "packages resolved from the Ubuntu archive Contents index; baseline is ubuntu-24.04.5.1-desktop-amd64.manifest"
+      },
+      {
+        "id": "nix",
+        "label": "Nix, any distro (appimage-run)",
+        "packages": [],
+        "command": "nix run nixpkgs#appimage-run -- ./Obsidian-1.15.1.AppImage",
+        "notes": [],
+        "checked": "every library it needs is already in appimage-run's environment (checked against its 458-path closure)"
+      },
+      {
+        "id": "nixos",
+        "label": "NixOS configuration",
+        "packages": [],
+        "command": null,
+        "snippet_lang": "nix",
+        "snippet": "programs.appimage = {\n  enable = true;\n  binfmt = true;\n};",
+        "notes": [
+          "then run ./Obsidian-1.15.1.AppImage directly"
+        ],
+        "checked": "every library it needs is already in appimage-run's environment (checked against its 458-path closure)"
+      },
+      {
+        "id": "fedora",
+        "label": "Fedora (dnf)",
+        "packages": [
+          "libdbusmenu-gtk2"
+        ],
+        "command": "sudo dnf install libdbusmenu-gtk2",
+        "notes": [],
+        "checked": "queried in a fedora:latest container"
+      },
+      {
+        "id": "arch",
+        "label": "Arch, Manjaro (pacman)",
+        "packages": [],
+        "command": null,
+        "notes": [
+          "no arch package ships libdbusmenu-gtk.so.4"
+        ],
+        "checked": "queried in a archlinux:latest container"
+      }
+    ]
   }
 }
