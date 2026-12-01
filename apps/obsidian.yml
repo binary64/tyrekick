@@ -1,0 +1,4 @@
+name: Obsidian
+github: obsidianmd/obsidian-releases
+asset: ^Obsidian-[0-9.]+\.AppImage$
+homepage: https://obsidian.md
