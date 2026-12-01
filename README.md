@@ -41,11 +41,20 @@ opens the PR and starts the test for you.
    - unpacks it with `unsquashfs` at the ELF end offset, so the app's own runtime is never
      executed to unpack it
    - static checks: desktop entry, AppStream metadata, Electron or not, AppRun kind, oldest
-     glibc it can run on
+     glibc it can run on, and every library each bundled ELF links against (`readelf`, never
+     executed) that the AppImage doesn't ship
    - runs `AppRun` for 40 s as a separate unprivileged user (no sudo, clean environment),
      on Xvfb with openbox, under `strace` and `tcpdump`
    - takes a screenshot, lists the windows, then kills everything
-2. **publish job** (write access) treats the artifact as untrusted data: it accepts only
+2. **resolve job** (clean VM, never runs the app) takes those library names and works out
+   which ones a stock Ubuntu 24.04 desktop lacks (official desktop manifest plus the archive
+   Contents index), then the fix for each distro: apt, Nix (`appimage-run`, checked against
+   its real closure, plus a NixOS snippet), dnf and pacman (queried in Fedora and Arch
+   containers). Result: `deps.json` with `missing[]` and `remedies[]`, one entry per distro,
+   each with `packages`, a ready-to-paste `command` or `snippet`, `notes` and how it was checked.
+3. **retest job**: if apt packages were suggested, a fresh sandbox installs exactly those and
+   runs the app again, so the page can say whether the fix actually works.
+4. **publish job** (write access) treats the artifact as untrusted data: it accepts only
    `report.json` and a real PNG, escapes every string, writes `results/<slug>/` and the
    table above, and commits to the PR branch. It never runs anything from the sandbox.
 
