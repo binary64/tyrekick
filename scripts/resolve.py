@@ -134,6 +134,7 @@ def phase_nix(work):
         save(work, state)
         return
     locate = os.path.join(out.strip().splitlines()[-1], "bin", "nix-locate")
+    print("nix-locate at", locate, os.path.exists(locate), flush=True)
 
     # appimage-run's FHS environment: everything in its runtime closure is on the
     # library path when an AppImage runs under it.
@@ -141,10 +142,12 @@ def phase_nix(work):
     _, clos, _ = run(["nix", "path-info", "-r", "--store", "https://cache.nixos.org", ar.strip()], 300)
     closure = set(clos.split())
     state["nix_closure_size"] = len(closure)
+    print("appimage-run", ar.strip(), "closure", len(closure), flush=True)
 
     attrs, in_env = {}, {}
     for so in state["all_needs"]:
-        _, o, _ = run([locate, "--minimal", "--top-level", "--whole-name", "--at-root", f"/lib/{so}"], 120)
+        rc, o, err = run([locate, "--minimal", "--whole-name", "--at-root", f"/lib/{so}"], 120)
+        print(f"nix-locate {so}: rc={rc} {o.split()[:6]} {err.strip()[-200:]}", flush=True)
         cands = sorted({re.sub(r"\.(out|lib)$", "", a) for a in o.split()},
                        key=lambda a: ("." in a, "unwrapped" in a, len(a), a))
         cands = [a for a in cands if PKG.match(a)][:6]
@@ -239,10 +242,13 @@ def phase_finish(work, out):
     nix = state.get("nix")
     if nix is not None:
         extra = sorted(set(nix["extra"].values()))
+        unknown = [so for so in nix["unknown"] if so in missing]
         if not extra:
             cmd, snippet = f"nix run nixpkgs#appimage-run -- ./{app}", None
-            checked = (f"every library it needs is already in appimage-run's environment "
-                       f"(checked against its {state.get('nix_closure_size', '?')}-path closure)")
+            checked = (f"{len(nix['in_appimage_run'])} of {len(state['all_needs'])} libraries it links against "
+                       f"found in appimage-run's environment (its {state.get('nix_closure_size', '?')}-path closure)")
+            if unknown:
+                checked = "UNCHECKED for " + ", ".join(unknown) + ": no nixpkgs package found for it. " + checked
         else:
             cmd = f"nix shell --impure --expr '{nix['expr']}' -c appimage-run ./{app}"
             checked = ("the expression evaluates against nixpkgs" if nix.get("evaluates")
@@ -285,6 +291,7 @@ def phase_finish(work, out):
         "missing": [missing[so] for so in sorted(missing)],
         "nix_only_missing": sorted(set((nix or {}).get("extra", {})) - set(missing)),
         "remedies": remedies,
+        "nix_check": {k: v for k, v in (nix or {}).items() if k in ("in_appimage_run", "extra", "unknown", "evaluates")},
     }
     with open(out, "w", encoding="utf-8") as f:
         json.dump(deps, f, indent=2)
