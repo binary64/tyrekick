@@ -99,8 +99,12 @@ def deps_section(deps):
             out.append(f"| `{e(m.get('soname'))}` | {e(', '.join(m.get('needed_by') or []))} | "
                        f"{'yes, so the host must supply it' if m.get('appimage_excludelist') else 'no, it should be bundled'} |")
         out.append("")
+        if report.get("verdict") == "launched":
+            out += ["It launched without these, so they're optional: something like a tray icon or a "
+                    "plugin may not work. Install them only if you miss a feature.", ""]
     if deps.get("nix_only_missing"):
-        out += ["Not in Nix's appimage-run environment: " + ", ".join(f"`{e(x)}`" for x in deps["nix_only_missing"]), ""]
+        out += ["On Nix, appimage-run's environment also lacks: " + ", ".join(f"`{e(x)}`" for x in deps["nix_only_missing"])
+                + (" (optional too, since it launched without them on Ubuntu)" if report.get("verdict") == "launched" else ""), ""]
     rem = [r for r in deps.get("remedies", []) if r.get("command") or r.get("snippet")]
     if rem and (miss or deps.get("nix_only_missing")):
         out += ["## How to run it", ""]

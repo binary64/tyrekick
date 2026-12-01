@@ -149,7 +149,7 @@ def phase_nix(work):
         rc, o, err = run([locate, "--minimal", "--whole-name", "--at-root", f"/lib/{so}"], 120)
         print(f"nix-locate {so}: rc={rc} {o.split()[:6]} {err.strip()[-200:]}", flush=True)
         cands = sorted({re.sub(r"\.(out|lib)$", "", a) for a in o.split()},
-                       key=lambda a: ("." in a, "unwrapped" in a, len(a), a))
+                       key=lambda a: ("." in a, "unwrapped" in a, not a.startswith("lib"), len(a), a))
         cands = [a for a in cands if PKG.match(a)][:6]
         if not cands:
             continue
@@ -253,6 +253,8 @@ def phase_finish(work, out):
             cmd = f"nix shell --impure --expr '{nix['expr']}' -c appimage-run ./{app}"
             checked = ("the expression evaluates against nixpkgs" if nix.get("evaluates")
                        else "WARNING: the expression did not evaluate: " + nix.get("eval_error", "")[-200:])
+            if unknown:
+                checked = "no nixpkgs package found for " + ", ".join(unknown) + "; " + checked
         notes = []
         for so, a in sorted(nix["in_appimage_run"].items()):
             if so in missing:
