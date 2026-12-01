@@ -13,9 +13,9 @@ or deleted in your home directory.
 ## Results
 
 <!-- results:start -->
-| App | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Missing libs | Tested |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Xournal++](results/xournalpp/) | ❌ error-dialog | 40 MB | 2.35 | 0 | 0 | libjack.so.0 (fix works ✅) | 2026-12-01 |
+| App | Version | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Missing libs | Tested |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Xournal++](results/xournalpp/) | 1.3.8 | ❌ error-dialog | 40 MB | 2.35 | 2 | 0 | libjack.so.0 (fix works ✅) | 2026-12-01 |
 <!-- results:end -->
 
 ## Add an app
