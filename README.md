@@ -13,7 +13,9 @@ or deleted in your home directory.
 ## Results
 
 <!-- results:start -->
-_Nothing tested yet._
+| App | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Missing libs | Tested |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Xournal++](results/xournalpp/) | ❌ error-dialog | 40 MB | 2.35 | 0 | 0 | libjack.so.0 (fix works ✅) | 2026-12-01 |
 <!-- results:end -->
 
 ## Add an app
