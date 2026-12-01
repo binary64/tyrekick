@@ -1,0 +1,77 @@
+name: check-deps
+
+# Job check `deps` (checks/deps.py). A clean VM that never runs the AppImage. Reads only
+# the sandbox's static check output (untrusted data) and works out what a stock desktop
+# is missing and how to install it on each distro.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+    outputs:
+      apt:
+        description: "apt packages to install on Ubuntu 24.04 (space separated)"
+        value: ${{ jobs.deps.outputs.apt }}
+
+permissions:
+  contents: read
+
+jobs:
+  deps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      apt: ${{ steps.ubuntu.outputs.apt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: ${{ fromJSON(inputs.ctx).result_artifact }}
+          path: ${{ runner.temp }}/result
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/contents
+          key: ubuntu-noble-contents-${{ github.run_id }}
+          restore-keys: ubuntu-noble-contents-
+
+      - name: Ubuntu 24.04 (apt)
+        id: ubuntu
+        env:
+          CONTENTS_CACHE: ${{ runner.temp }}/contents
+          SOURCE_URL: ${{ fromJSON(inputs.ctx).source_url }}
+        run: python3 scripts/resolve.py ubuntu "$RUNNER_TEMP/result/checks/static.json" "$RUNNER_TEMP/deps"
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Nix (appimage-run)
+        continue-on-error: true
+        run: python3 scripts/resolve.py nix "$RUNNER_TEMP/deps"
+
+      - name: Fedora and Arch
+        if: steps.ubuntu.outputs.missing != '0'
+        continue-on-error: true
+        run: python3 scripts/resolve.py others "$RUNNER_TEMP/deps"
+
+      - name: Assemble remedies
+        run: python3 scripts/resolve.py finish "$RUNNER_TEMP/deps" "$RUNNER_TEMP/deps/deps.json"
+
+      - name: Run the deps check
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/run_checks.py --only deps --results "$RUNNER_TEMP/result/checks" \
+            --param deps_json="$RUNNER_TEMP/deps/deps.json" --out check-out
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-deps
+          path: check-out/
+          retention-days: 7

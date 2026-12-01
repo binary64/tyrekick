@@ -1,8 +1,9 @@
 name: test
 
-# One AppImage per run. The untrusted app only ever runs in `sandbox` (read-only
-# token, no secrets, separate unprivileged user, throwaway VM). `publish` gets write
-# access but never executes anything from the sandbox: it validates and copies data.
+# Test one app: on a pull request that adds apps/<slug>.yml, or by hand.
+# The chain itself is kick.yml. Results are committed to the branch the run is for:
+# the PR branch for submissions, `main` for a manual run on main (appended to main's
+# history). Fork PRs get the sandbox run and the artifact, but no write-back.
 
 on:
   pull_request:
@@ -12,219 +13,28 @@ on:
       app:
         description: "Path to the app yaml, e.g. apps/xournalpp.yml"
         required: true
+      version:
+        description: "Version or release tag to test (empty = latest release)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
-  group: test-${{ github.head_ref || github.ref_name }}
+  group: test-${{ github.head_ref || github.ref_name }}-${{ inputs.app }}-${{ inputs.version }}
   cancel-in-progress: true
 
 jobs:
-  sandbox:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    outputs:
-      slug: ${{ steps.pick.outputs.slug }}
-      url: ${{ steps.url.outputs.url }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-          fetch-depth: 2
-
-      - name: Pick the app yaml
-        id: pick
-        env:
-          INPUT_APP: ${{ inputs.app }}
-        run: |
-          if [ -n "$INPUT_APP" ]; then
-            app="$INPUT_APP"
-          else
-            # PR checkout is the merge commit: compare with the base parent
-            app=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'apps/*.yml' | head -1)
-          fi
-          [ -f "$app" ] || { echo "no app yaml found ($app)"; exit 1; }
-          slug=$(basename "$app" .yml)
-          [[ "$slug" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "bad slug $slug"; exit 1; }
-          echo "app=$app" >> "$GITHUB_OUTPUT"
-          echo "slug=$slug" >> "$GITHUB_OUTPUT"
-
-      - name: Resolve the download URL
-        id: url
-        env:
-          GH_TOKEN: ${{ github.token }}
-          APP: ${{ steps.pick.outputs.app }}
-        run: |
-          yq -o=json '.' "$APP" > "$RUNNER_TEMP/app.json"
-          url=$(python3 - "$RUNNER_TEMP/app.json" <<'PY'
-          import json, re, subprocess, sys
-          app = json.load(open(sys.argv[1]))
-          if app.get("url"):
-              print(app["url"]); sys.exit()
-          rel = json.loads(subprocess.check_output(["gh", "api", f"repos/{app['github']}/releases/latest"]))
-          pat = re.compile(app.get("asset") or r"x86_64\.AppImage$")
-          hits = [a["browser_download_url"] for a in rel["assets"] if pat.search(a["name"])]
-          print(hits[0] if hits else "")
-          PY
-          )
-          [[ "$url" =~ ^https:// ]] || { echo "no https AppImage URL resolved ($url)"; exit 1; }
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Testing $url"
-
-      - name: Install tools
-        run: bash scripts/setup-runner.sh
-
-      - name: Kick the tyres
-        env:
-          SLUG: ${{ steps.pick.outputs.slug }}
-          URL: ${{ steps.url.outputs.url }}
-        run: bash scripts/kick.sh "$SLUG" "$URL" out
-
-      - uses: actions/upload-artifact@v5
-        with:
-          name: result
-          path: out/
-          retention-days: 7
-          if-no-files-found: error
-
-  resolve:
-    # Clean VM, never runs the AppImage. Reads only report.json (untrusted data) and
-    # works out what a stock desktop is missing and how to install it per distro.
-    needs: sandbox
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    permissions:
-      contents: read
-    outputs:
-      missing: ${{ steps.ubuntu.outputs.missing }}
-      apt: ${{ steps.ubuntu.outputs.apt }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-
-      - uses: actions/download-artifact@v5
-        with:
-          name: result
-          path: ${{ runner.temp }}/result
-
-      - uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/contents
-          key: ubuntu-noble-contents-${{ github.run_id }}
-          restore-keys: ubuntu-noble-contents-
-
-      - name: Ubuntu 24.04 (apt)
-        id: ubuntu
-        env:
-          CONTENTS_CACHE: ${{ runner.temp }}/contents
-        run: python3 scripts/resolve.py ubuntu "$RUNNER_TEMP/result/report.json" "$RUNNER_TEMP/deps"
-
-      - uses: DeterminateSystems/nix-installer-action@v23
-
-      - name: Nix (appimage-run)
-        continue-on-error: true
-        run: python3 scripts/resolve.py nix "$RUNNER_TEMP/deps"
-
-      - name: Fedora and Arch
-        if: steps.ubuntu.outputs.missing != '0'
-        continue-on-error: true
-        run: python3 scripts/resolve.py others "$RUNNER_TEMP/deps"
-
-      - name: Assemble remedies
-        run: |
-          mkdir -p deps-out
-          python3 scripts/resolve.py finish "$RUNNER_TEMP/deps" deps-out/deps.json
-
-      - uses: actions/upload-artifact@v5
-        with:
-          name: deps
-          path: deps-out/
-          retention-days: 7
-
-  retest:
-    # Prove the apt remedy: a fresh sandbox, install exactly those packages, run again.
-    needs: [sandbox, resolve]
-    if: needs.resolve.outputs.apt != ''
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-
-      - name: Install tools
-        run: bash scripts/setup-runner.sh
-
-      - name: Apply the apt remedy
-        env:
-          APT: ${{ needs.resolve.outputs.apt }}
-        run: |
-          read -ra pkgs <<< "$APT"
-          for p in "${pkgs[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,100}$ ]] || { echo "bad package $p"; exit 1; }; done
-          echo "sudo apt install ${pkgs[*]}"
-          sudo apt-get install -y -qq --no-install-recommends "${pkgs[@]}"
-
-      - name: Kick the tyres again
-        env:
-          SLUG: ${{ needs.sandbox.outputs.slug }}
-          URL: ${{ needs.sandbox.outputs.url }}
-        run: bash scripts/kick.sh "$SLUG" "$URL" out
-
-      - uses: actions/upload-artifact@v5
-        with:
-          name: remedy
-          path: out/
-          retention-days: 7
-          if-no-files-found: error
-
-  publish:
-    needs: [sandbox, resolve, retest]
-    # forks get the sandbox run and the artifact, but cannot be written back to
-    if: >-
-      always() && needs.sandbox.result == 'success' &&
-      (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+  test:
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-
-      - uses: actions/download-artifact@v5
-        with:
-          name: result
-          path: ${{ runner.temp }}/result
-
-      - uses: actions/download-artifact@v5
-        if: needs.resolve.result == 'success'
-        with:
-          name: deps
-          path: ${{ runner.temp }}/result/deps
-
-      - uses: actions/download-artifact@v5
-        if: needs.retest.result == 'success'
-        with:
-          name: remedy
-          path: ${{ runner.temp }}/result/remedy
-
-      - name: Commit the results
-        env:
-          SLUG: ${{ needs.sandbox.outputs.slug }}
-          RESULT: ${{ runner.temp }}/result
-        run: |
-          python3 scripts/publish.py "$RESULT" "$SLUG"
-          python3 scripts/index.py
-          git config user.name "tyrekick-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "results/$SLUG" README.md
-          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-          git commit -m "results: $SLUG"
-          git push
+    uses: ./.github/workflows/kick.yml
+    secrets: inherit
+    with:
+      app: ${{ inputs.app }}
+      version: ${{ inputs.version }}
+      target: ${{ (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository) && (github.head_ref || github.ref_name) || '' }}
+      # an explicitly chosen (older) version goes into the history but doesn't replace the page
+      history_only: ${{ inputs.version != '' }}
+      trigger: ${{ github.event_name == 'pull_request' && 'pr' || 'dispatch' }}

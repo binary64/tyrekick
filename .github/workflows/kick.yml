@@ -1,0 +1,256 @@
+name: kick
+
+# The test chain for ONE version of ONE app, called by test.yml (PRs and manual runs),
+# backfill.yml (past releases) and watch.yml (new releases).
+#
+#   prepare     resolve the version, download + hash it. Never runs or unpacks the app.
+#   sandbox     runs the app (read-only token, no secrets, separate unprivileged user,
+#               throwaway VM), then runs the static + evidence checks and packs the raw
+#               evidence bundle.
+#   job-checks  checks that need their own VM (job-checks.yml, one line per check).
+#   publish     write token, never executes anything from the sandbox: validates the
+#               artifacts as data, uploads the evidence bundle to the `evidence-<slug>`
+#               release, appends the record to results/<slug>/history.jsonl on `target`.
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: "apps/<slug>.yml; empty = the yaml added by the pull request"
+        type: string
+        default: ""
+      app_ref:
+        description: "git ref to read the app yaml from (default: the commit under test)"
+        type: string
+        default: ""
+      version:
+        description: "app version or release tag; empty = latest release"
+        type: string
+        default: ""
+      target:
+        description: "branch to commit results to; empty = do not publish"
+        type: string
+        default: ""
+      history_only:
+        description: "only append to history.jsonl (older versions must not replace the page)"
+        type: boolean
+        default: false
+      trigger:
+        description: "pr | dispatch | backfill | watch"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      slug: ${{ steps.plan.outputs.slug }}
+      key: ${{ steps.plan.outputs.key }}
+      version: ${{ steps.plan.outputs.version }}
+      url: ${{ steps.plan.outputs.url }}
+      sha256: ${{ steps.plan.outputs.sha256 }}
+      identity: ${{ steps.plan.outputs.identity }}
+      ctx: ${{ steps.plan.outputs.ctx }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Check out the app yaml from ${{ inputs.app_ref }}
+        if: inputs.app_ref != ''
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.app_ref }}
+          path: appsrc
+          persist-credentials: false
+          sparse-checkout: apps
+
+      - name: Pick the app yaml
+        id: pick
+        env:
+          INPUT_APP: ${{ inputs.app }}
+          APP_REF: ${{ inputs.app_ref }}
+        run: |
+          if [ -n "$INPUT_APP" ]; then
+            app="$INPUT_APP"
+          else
+            # PR checkout is the merge commit: compare with the base parent
+            app=$(git diff --name-only --diff-filter=AM HEAD^1 HEAD -- 'apps/*.yml' | head -1)
+          fi
+          [[ "$app" =~ ^apps/[a-z0-9][a-z0-9-]{0,63}\.yml$ ]] || { echo "bad app path ($app)"; exit 1; }
+          [ -n "$APP_REF" ] && app="appsrc/$app"
+          [ -f "$app" ] || { echo "no app yaml at $app"; exit 1; }
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve, download and hash
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ steps.pick.outputs.app }}
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/plan.py prepare --app "$APP" --version "$VERSION"
+
+  sandbox:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      runner_image: ${{ steps.runner.outputs.image }}
+      tested_at: ${{ steps.runner.outputs.tested_at }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Record the runner (before anything from the app exists)
+        id: runner
+        run: |
+          echo "image=${ImageOS:-unknown} ${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
+          echo "tested_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Kick the tyres
+        env:
+          URL: ${{ needs.prepare.outputs.url }}
+          SHA256: ${{ needs.prepare.outputs.sha256 }}
+        run: bash scripts/kick.sh "$URL" "$SHA256" /tmp/tyrekick out
+
+      - name: Static and evidence checks
+        env:
+          CTX: ${{ needs.prepare.outputs.ctx }}
+        run: |
+          printf '%s' "$CTX" > "$RUNNER_TEMP/meta.json"
+          python3 scripts/run_checks.py --phase static --phase evidence \
+            --app /tmp/tyrekick/app.AppImage --root /tmp/tyrekick/squashfs-root \
+            --evidence out/evidence --meta "$RUNNER_TEMP/meta.json" --out out/checks
+
+      - name: Pack the evidence bundle
+        run: |
+          tar -C out/evidence -cf - . | zstd -q -T0 -12 -o out/evidence.tar.zst
+          tar -tvf out/evidence.tar.zst --zstd | head -40
+          ls -la out/evidence.tar.zst
+          rm -rf out/evidence
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ needs.prepare.outputs.key }}-result
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  job-checks:
+    needs: [prepare, sandbox]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/job-checks.yml
+    # Passed down so a non-executing job check can opt in (e.g. a hash lookup API key).
+    # Workflows that run the app must never reference secrets; CI enforces this.
+    secrets: inherit
+    with:
+      ctx: ${{ needs.prepare.outputs.ctx }}
+
+  publish:
+    needs: [prepare, sandbox, job-checks]
+    if: ${{ !cancelled() && inputs.target != '' && needs.sandbox.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SLUG: ${{ needs.prepare.outputs.slug }}
+      KEY: ${{ needs.prepare.outputs.key }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      IDENTITY: ${{ needs.prepare.outputs.identity }}
+      TARGET: ${{ inputs.target }}
+      ANALYSER_VERSION: ${{ github.sha }}
+      ANALYSER_REF: ${{ github.ref }}
+      RUNNER_IMAGE: ${{ needs.sandbox.outputs.runner_image }}
+      TESTED_AT: ${{ needs.sandbox.outputs.tested_at }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TRIGGER: ${{ inputs.trigger }}
+    steps:
+      - name: Check out the analyser (this run's code, no credentials)
+        uses: actions/checkout@v5
+        with:
+          path: code
+          persist-credentials: false
+
+      - name: Check out ${{ inputs.target }} to write results to
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.target }}
+          path: data
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: ${{ needs.prepare.outputs.key }}-*
+          path: ${{ runner.temp }}/artifacts
+
+      - name: Upload the evidence bundle to the evidence-${{ needs.prepare.outputs.slug }} release
+        id: evidence
+        run: |
+          printf '%s' "$IDENTITY" > "$RUNNER_TEMP/identity.json"
+          asset=$(python3 code/scripts/publish.py stage-evidence --artifacts "$RUNNER_TEMP/artifacts" \
+                    --key "$KEY" --identity "$RUNNER_TEMP/identity.json" --out "$RUNNER_TEMP/upload")
+          if [ -z "$asset" ]; then echo "no evidence bundle"; exit 0; fi
+          tag="evidence-$SLUG"
+          if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # a parallel run may create it first; that's fine
+            gh release create "$tag" -R "$GITHUB_REPOSITORY" --latest=false --target main \
+              --title "Raw evidence: $SLUG" \
+              --notes "Raw sandbox evidence for $SLUG, one asset per tested version (version-sha256-analyser.tar.zst). Re-run checks on it with scripts/reanalyse.py. The AppImage itself is not included." \
+              || gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null
+          fi
+          for i in 1 2 3; do
+            gh release upload "$tag" "$RUNNER_TEMP/upload/$asset" -R "$GITHUB_REPOSITORY" --clobber && break
+            [ "$i" = 3 ] && exit 1
+            sleep $((i * 10))
+          done
+          echo "flag=--evidence" >> "$GITHUB_OUTPUT"
+          echo "uploaded $tag/$asset"
+
+      - name: Commit the record to ${{ inputs.target }}
+        # Parallel runs (backfill, watch) race to push. Each attempt starts from the
+        # current branch tip and regenerates the change, so there is never a merge
+        # conflict to resolve; publish.py is deterministic for a given artifact.
+        env:
+          HISTORY_ONLY: ${{ inputs.history_only && '--history-only' || '' }}
+          EVIDENCE_FLAG: ${{ steps.evidence.outputs.flag }}
+        working-directory: data
+        run: |
+          git config user.name "tyrekick-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          flags=()
+          [ -n "$HISTORY_ONLY" ] && flags+=("$HISTORY_ONLY")
+          [ -n "$EVIDENCE_FLAG" ] && flags+=("$EVIDENCE_FLAG")
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin "$TARGET"
+            git reset -q --hard FETCH_HEAD
+            python3 ../code/scripts/publish.py write --artifacts "$RUNNER_TEMP/artifacts" --key "$KEY" \
+              --identity "$RUNNER_TEMP/identity.json" --repo . "${flags[@]}"
+            python3 ../code/scripts/index.py .
+            git add "results/$SLUG" README.md
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -q -m "results: $SLUG $VERSION ($TRIGGER)"
+            if git push -q origin "HEAD:$TARGET"; then
+              echo "pushed $(git rev-parse HEAD) to $TARGET"
+              tail -n1 "results/$SLUG/history.jsonl"
+              exit 0
+            fi
+            echo "push raced with another run, retrying ($attempt)"
+            sleep $(( attempt * 5 + RANDOM % 10 ))
+          done
+          exit 1
