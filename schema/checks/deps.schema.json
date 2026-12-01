@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "deps check data (schema 1)",
+  "description": "Remedy commands are pasted into fenced code blocks on the page, so they may only use a small character set (no backticks, no angle brackets).",
+  "type": "object",
+  "required": ["missing", "remedies"],
+  "properties": {
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["soname"],
+        "properties": {"soname": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"}}
+      }
+    },
+    "remedies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9.-]{1,40}$"},
+          "command": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
+          "snippet": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
+          "snippet_lang": {"type": ["string", "null"], "pattern": "^[a-z]{0,20}$"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "cmd": {"type": "string", "pattern": "^[A-Za-z0-9 _./:#=@{}\\[\\]();$\"'+,\\n-]{1,4000}$"}
+  }
+}
