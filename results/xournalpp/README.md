@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · tested 2026-12-01T05:39:48Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46584398759)
+**Verdict:** ❌ `error-dialog` · tested 2026-12-01T05:48:20Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46585384351)
 
 ![screenshot](screenshot.png)
 
@@ -13,7 +13,7 @@
 - Needs glibc ≥ 2.35
 - Desktop entry: Xournal++ · Take handwritten notes · Office;GNOME;GTK
 
-## What it did in 41 seconds
+## What it did in 40 seconds
 
 Exit code: `None` (empty = still running when stopped)
 
@@ -23,7 +23,10 @@ Exit code: `None` (empty = still running when stopped)
 
 **DNS lookups**
 
-_none seen_
+- `api.snapcraft.io`
+- `glb-p4a577-public-internal.githubapp.com`
+- `hosted-compute-request-orchestrator-prod-eus-02.githubapp.com`
+- `ip-10-0-134-51.us-west-2.compute.internal`
 
 **Outbound connections**
 
@@ -35,7 +38,6 @@ _none seen_
 - `$APPDIR/AppRun.wrapped`
 - `$APPDIR/usr/bin/xournalpp`
 - `/usr/bin/bash`
-- `/usr/bin/cut`
 - `/usr/bin/dbus-send`
 - `/usr/bin/dirname`
 - `/usr/bin/gsettings`
@@ -72,7 +74,7 @@ sudo apt install libjack-jackd2-0
 ```bash
 nix run nixpkgs#appimage-run -- ./xournalpp-1.3.8-x86_64.AppImage
 ```
-<sub>every library it needs is already in appimage-run's environment (checked against its 458-path closure)</sub>
+<sub>UNCHECKED for libjack.so.0: no nixpkgs package found for it. 0 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)</sub>
 
 **NixOS configuration**
 
@@ -83,7 +85,7 @@ programs.appimage = {
 };
 ```
 - then run ./xournalpp-1.3.8-x86\_64.AppImage directly
-<sub>every library it needs is already in appimage-run's environment (checked against its 458-path closure)</sub>
+<sub>UNCHECKED for libjack.so.0: no nixpkgs package found for it. 0 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)</sub>
 
 **Fedora (dnf)**
 
