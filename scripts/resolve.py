@@ -146,7 +146,7 @@ def phase_nix(work):
 
     attrs, in_env = {}, {}
     for so in state["all_needs"]:
-        rc, o, err = run([locate, "--minimal", "--top-level", "--whole-name", "--at-root", f"/lib/{so}"], 120)
+        rc, o, err = run([locate, "--minimal", "--whole-name", "--at-root", f"/lib/{so}"], 120)
         print(f"nix-locate {so}: rc={rc} {o.split()[:6]} {err.strip()[-200:]}", flush=True)
         cands = sorted({re.sub(r"\.(out|lib)$", "", a) for a in o.split()},
                        key=lambda a: ("." in a, "unwrapped" in a, len(a), a))
