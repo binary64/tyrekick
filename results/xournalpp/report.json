@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "slug": "xournalpp",
-  "tested_at": "2026-12-01T05:56:14Z",
+  "tested_at": "2026-12-01T06:03:47Z",
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
   "runner": {
     "image": "ubuntu24 20261122.23.1",
-    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46586405648"
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46587419849"
   },
   "verdict": "error-dialog",
   "static": {
@@ -157,15 +157,13 @@
       "$APPDIR/AppRun.wrapped",
       "$APPDIR/usr/bin/xournalpp",
       "/usr/bin/bash",
+      "/usr/bin/cut",
       "/usr/bin/dbus-send",
       "/usr/bin/dirname",
       "/usr/bin/gsettings",
       "/usr/bin/readlink"
     ],
-    "dns_lookups": [
-      "glb-2a3c35-public-internal.githubapp.com",
-      "hosted-compute-request-orchestrator-gccus02-01.githubapp.com"
-    ],
+    "dns_lookups": [],
     "outbound_connections": [],
     "files_written": [],
     "files_deleted": [],
@@ -218,7 +216,7 @@
             "Unsaved Document - Xournal++"
           ],
           "screenshot": "screenshot-with-fix.png",
-          "tested_at": "2026-12-01T06:00:33Z"
+          "tested_at": "2026-12-01T06:07:28Z"
         }
       },
       {

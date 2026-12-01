@@ -1,6 +1,6 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · tested 2026-12-01T05:56:14Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46586405648)
+**Verdict:** ❌ `error-dialog` · tested 2026-12-01T06:03:47Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46587419849)
 
 ![screenshot](screenshot.png)
 
@@ -23,8 +23,7 @@ Exit code: `None` (empty = still running when stopped)
 
 **DNS lookups**
 
-- `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-gccus02-01.githubapp.com`
+_none seen_
 
 **Outbound connections**
 
@@ -36,6 +35,7 @@ _none seen_
 - `$APPDIR/AppRun.wrapped`
 - `$APPDIR/usr/bin/xournalpp`
 - `/usr/bin/bash`
+- `/usr/bin/cut`
 - `/usr/bin/dbus-send`
 - `/usr/bin/dirname`
 - `/usr/bin/gsettings`
