@@ -28,6 +28,7 @@ jobs:
       contents: read
     outputs:
       slug: ${{ steps.pick.outputs.slug }}
+      url: ${{ steps.url.outputs.url }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -74,11 +75,7 @@ jobs:
           echo "Testing $url"
 
       - name: Install tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends \
-            dbus-x11 xvfb openbox x11-xserver-utils xdotool imagemagick strace tcpdump squashfs-tools \
-            libfuse2t64 libgl1 libegl1 libxkbcommon-x11-0 libnss3 libasound2t64 libgbm1 libgtk-3-0t64 >/dev/null
+        run: bash scripts/setup-runner.sh
 
       - name: Kick the tyres
         env:
@@ -93,10 +90,105 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  publish:
+  resolve:
+    # Clean VM, never runs the AppImage. Reads only report.json (untrusted data) and
+    # works out what a stock desktop is missing and how to install it per distro.
     needs: sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      missing: ${{ steps.ubuntu.outputs.missing }}
+      apt: ${{ steps.ubuntu.outputs.apt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: result
+          path: ${{ runner.temp }}/result
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/contents
+          key: ubuntu-noble-contents-${{ github.run_id }}
+          restore-keys: ubuntu-noble-contents-
+
+      - name: Ubuntu 24.04 (apt)
+        id: ubuntu
+        env:
+          CONTENTS_CACHE: ${{ runner.temp }}/contents
+        run: python3 scripts/resolve.py ubuntu "$RUNNER_TEMP/result/report.json" "$RUNNER_TEMP/deps"
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+
+      - name: Nix (appimage-run)
+        continue-on-error: true
+        run: python3 scripts/resolve.py nix "$RUNNER_TEMP/deps"
+
+      - name: Fedora and Arch
+        if: steps.ubuntu.outputs.missing != '0'
+        continue-on-error: true
+        run: python3 scripts/resolve.py others "$RUNNER_TEMP/deps"
+
+      - name: Assemble remedies
+        run: |
+          mkdir -p deps-out
+          python3 scripts/resolve.py finish "$RUNNER_TEMP/deps" deps-out/deps.json
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: deps
+          path: deps-out/
+          retention-days: 7
+
+  retest:
+    # Prove the apt remedy: a fresh sandbox, install exactly those packages, run again.
+    needs: [sandbox, resolve]
+    if: needs.resolve.outputs.apt != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Apply the apt remedy
+        env:
+          APT: ${{ needs.resolve.outputs.apt }}
+        run: |
+          read -ra pkgs <<< "$APT"
+          for p in "${pkgs[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,100}$ ]] || { echo "bad package $p"; exit 1; }; done
+          echo "sudo apt install ${pkgs[*]}"
+          sudo apt-get install -y -qq --no-install-recommends "${pkgs[@]}"
+
+      - name: Kick the tyres again
+        env:
+          SLUG: ${{ needs.sandbox.outputs.slug }}
+          URL: ${{ needs.sandbox.outputs.url }}
+        run: bash scripts/kick.sh "$SLUG" "$URL" out
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: remedy
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: [sandbox, resolve, retest]
     # forks get the sandbox run and the artifact, but cannot be written back to
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      always() && needs.sandbox.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -110,6 +202,18 @@ jobs:
         with:
           name: result
           path: ${{ runner.temp }}/result
+
+      - uses: actions/download-artifact@v5
+        if: needs.resolve.result == 'success'
+        with:
+          name: deps
+          path: ${{ runner.temp }}/result/deps
+
+      - uses: actions/download-artifact@v5
+        if: needs.retest.result == 'success'
+        with:
+          name: remedy
+          path: ${{ runner.temp }}/result/remedy
 
       - name: Commit the results
         env:

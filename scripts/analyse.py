@@ -33,6 +33,32 @@ def appimage_type(path):
     return None
 
 
+
+def unbundled_needs(root, files):
+    """Every DT_NEEDED soname of every bundled x86-64 ELF that the AppImage does not
+    itself ship. Read with readelf, so nothing in the AppImage is executed. The
+    resolve job decides which of these a stock desktop is actually missing."""
+    shipped = {os.path.basename(f) for f in files}
+    shipped |= {os.path.basename(os.path.join(d, x)) for d, ds, _ in os.walk(root) for x in ds}
+    needs = {}
+    for f in files:
+        try:
+            if os.path.islink(f) or not os.path.isfile(f) or os.path.getsize(f) > 300 * 1024 * 1024:
+                continue
+            with open(f, "rb") as fh:
+                h = fh.read(20)
+            # ELF, 64-bit, little-endian, e_machine == EM_X86_64 (62)
+            if h[:4] != b"\x7fELF" or h[4] != 2 or h[5] != 1 or int.from_bytes(h[18:20], "little") != 62:
+                continue
+            out = subprocess.run(["readelf", "-dW", f], capture_output=True, text=True, timeout=20).stdout
+        except (OSError, subprocess.SubprocessError):
+            continue
+        for so in re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]", out):
+            if so not in shipped:
+                needs.setdefault(so, set()).add(os.path.relpath(f, root))
+    return {so: sorted(by)[:5] for so, by in sorted(needs.items())[:300]}
+
+
 # ------------------------------------------------------------------ static
 static = {}
 static["size_bytes"] = os.path.getsize(A.app)
@@ -83,6 +109,8 @@ if static["unpacked"]:
     # best-effort icon for the report
     icon = os.path.join(A.root, ".DirIcon")
     static["has_icon"] = os.path.exists(icon)
+    static["needed_unbundled"] = unbundled_needs(A.root, files)
+
 
 # ------------------------------------------------------------------ dynamic
 windows = []
