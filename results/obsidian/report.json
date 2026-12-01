@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "slug": "obsidian",
-  "tested_at": "2026-12-01T05:40:05Z",
+  "tested_at": "2026-12-01T05:55:46Z",
   "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.AppImage",
   "runner": {
     "image": "ubuntu24 20261122.23.1",
-    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46584402416"
+    "run_url": "https://github.com/binary64/tyrekick/actions/runs/46586411740"
   },
   "verdict": "launched",
   "static": {
@@ -214,21 +214,22 @@
     "processes_started": [
       "$APPDIR/AppRun",
       "$APPDIR/obsidian",
+      "/proc/self/exe",
       "/usr/bin/bash"
     ],
     "dns_lookups": [
       "glb-2a3c35-public-internal.githubapp.com",
-      "hosted-compute-request-orchestrator-prod-iad-02.githubapp.com",
+      "hosted-compute-watchdog-gccus02-02.githubapp.com",
       "raw.githubusercontent.com",
       "redirector.gvt1.com",
       "releases.obsidian.md",
-      "rr5---sn-2ovgq5-5q.gvt1.com"
+      "rr4---sn-vgqsrnsy.gvt1.com"
     ],
     "outbound_connections": [
       "104.26.0.147:443",
-      "173.194.193.102:443",
-      "173.194.33.53:443",
-      "185.199.111.133:443"
+      "142.250.217.110:443",
+      "173.194.55.9:443",
+      "185.199.109.133:443"
     ],
     "files_written": [
       "~/.cache/fontconfig/ (48 files)",
@@ -239,7 +240,7 @@
     "files_deleted": [
       "~/.cache/fontconfig/ (48 files)",
       "~/.config/obsidian/ (1 file)",
-      "~/.local/share/ (1 file)"
+      "~/.local/share/ (2 files)"
     ],
     "stderr_tail": ""
   },
@@ -264,7 +265,9 @@
         }
       }
     ],
-    "nix_only_missing": [],
+    "nix_only_missing": [
+      "libdbusmenu-glib.so.4"
+    ],
     "remedies": [
       {
         "id": "ubuntu-24.04",
@@ -279,22 +282,26 @@
       {
         "id": "nix",
         "label": "Nix, any distro (appimage-run)",
-        "packages": [],
-        "command": "nix run nixpkgs#appimage-run -- ./Obsidian-1.15.1.AppImage",
+        "packages": [
+          "libdbusmenu"
+        ],
+        "command": "nix shell --impure --expr '(builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}.appimage-run.override { extraPkgs = p: [ p.libdbusmenu ]; }' -c appimage-run ./Obsidian-1.15.1.AppImage",
         "notes": [],
-        "checked": "every library it needs is already in appimage-run's environment (checked against its 458-path closure)"
+        "checked": "the expression evaluates against nixpkgs"
       },
       {
         "id": "nixos",
         "label": "NixOS configuration",
-        "packages": [],
+        "packages": [
+          "libdbusmenu"
+        ],
         "command": null,
         "snippet_lang": "nix",
-        "snippet": "programs.appimage = {\n  enable = true;\n  binfmt = true;\n};",
+        "snippet": "programs.appimage = {\n  enable = true;\n  binfmt = true;\n  package = pkgs.appimage-run.override {\n    extraPkgs = pkgs: [ pkgs.libdbusmenu ];\n  };\n};",
         "notes": [
           "then run ./Obsidian-1.15.1.AppImage directly"
         ],
-        "checked": "every library it needs is already in appimage-run's environment (checked against its 458-path closure)"
+        "checked": "the expression evaluates against nixpkgs"
       },
       {
         "id": "fedora",
@@ -316,6 +323,56 @@
         ],
         "checked": "queried in a archlinux:latest container"
       }
-    ]
+    ],
+    "nix_check": {
+      "in_appimage_run": {
+        "ld-linux-x86-64.so.2": "glibc",
+        "libX11.so.6": "libx11",
+        "libXcomposite.so.1": "libxcomposite",
+        "libXdamage.so.1": "libxdamage",
+        "libXext.so.6": "libxext",
+        "libXfixes.so.3": "libxfixes",
+        "libXrandr.so.2": "libxrandr",
+        "libasound.so.2": "alsa-lib",
+        "libatk-1.0.so.0": "at-spi2-atk",
+        "libatk-bridge-2.0.so.0": "at-spi2-atk",
+        "libatspi.so.0": "at-spi2-atk",
+        "libc.so.6": "glibc",
+        "libcairo.so.2": "cairo",
+        "libcups.so.2": "cups",
+        "libdbus-1.so.3": "dbus",
+        "libdbus-glib-1.so.2": "dbus-glib",
+        "libdl.so.2": "glibc",
+        "libexpat.so.1": "expat",
+        "libfontconfig.so.1": "fontconfig",
+        "libgbm.so.1": "libgbm",
+        "libgcc_s.so.1": "libgcc",
+        "libgdk_pixbuf-2.0.so.0": "gdk-pixbuf",
+        "libgio-2.0.so.0": "glib",
+        "libglib-2.0.so.0": "glib",
+        "libgmodule-2.0.so.0": "glib",
+        "libgobject-2.0.so.0": "glib",
+        "libgtk-3.so.0": "gtk3",
+        "libm.so.6": "glibc",
+        "libnspr4.so": "nspr",
+        "libnss3.so": "nss",
+        "libnssutil3.so": "nss",
+        "libpango-1.0.so.0": "pango",
+        "libpthread.so.0": "glibc",
+        "libsmime3.so": "nss",
+        "libstdc++.so.6": "libgcc",
+        "libudev.so.1": "systemdLibs",
+        "libxcb.so.1": "libxcb",
+        "libxkbcommon.so.0": "libxkbcommon"
+      },
+      "extra": {
+        "libdbusmenu-glib.so.4": "libdbusmenu"
+      },
+      "unknown": [
+        "libdbusmenu-gtk.so.4",
+        "libgtk-x11-2.0.so.0"
+      ],
+      "evaluates": true
+    }
   }
 }
