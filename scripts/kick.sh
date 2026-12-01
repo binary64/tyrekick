@@ -11,6 +11,7 @@
 #
 # usage: kick.sh <download-url> <sha256> <work-dir> <out-dir>
 #   <work-dir>/app.AppImage, <work-dir>/squashfs-root   the file and its extracted tree
+#                                                        (must be under /tmp, readable by the app's user)
 #   <out-dir>/evidence/                                  raw evidence (bundled later)
 #   <out-dir>/screenshot.png
 #
@@ -21,6 +22,10 @@
 set -euo pipefail
 
 URL="$1"; SHA256="$2"; WORK="$3"; OUT="$4"
+case "$WORK" in
+  /tmp/*) ;;
+  *) echo "work dir must be under /tmp: the app's user can't reach /home/runner"; exit 1 ;;
+esac
 RUN_SECONDS="${RUN_SECONDS:-40}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 EVIDENCE="$OUT/evidence"

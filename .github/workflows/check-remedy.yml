@@ -47,7 +47,7 @@ jobs:
         env:
           URL: ${{ fromJSON(inputs.ctx).source_url }}
           SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
-        run: bash scripts/kick.sh "$URL" "$SHA256" "$RUNNER_TEMP/work" out
+        run: bash scripts/kick.sh "$URL" "$SHA256" /tmp/tyrekick out
 
       - name: Run the remedy check
         if: ${{ !cancelled() }}

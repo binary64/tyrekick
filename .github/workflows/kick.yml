@@ -124,7 +124,7 @@ jobs:
         env:
           URL: ${{ needs.prepare.outputs.url }}
           SHA256: ${{ needs.prepare.outputs.sha256 }}
-        run: bash scripts/kick.sh "$URL" "$SHA256" "$RUNNER_TEMP/work" out
+        run: bash scripts/kick.sh "$URL" "$SHA256" /tmp/tyrekick out
 
       - name: Static and evidence checks
         env:
@@ -132,7 +132,7 @@ jobs:
         run: |
           printf '%s' "$CTX" > "$RUNNER_TEMP/meta.json"
           python3 scripts/run_checks.py --phase static --phase evidence \
-            --app "$RUNNER_TEMP/work/app.AppImage" --root "$RUNNER_TEMP/work/squashfs-root" \
+            --app /tmp/tyrekick/app.AppImage --root /tmp/tyrekick/squashfs-root \
             --evidence out/evidence --meta "$RUNNER_TEMP/meta.json" --out out/checks
 
       - name: Pack the evidence bundle
