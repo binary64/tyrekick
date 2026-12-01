@@ -1,6 +1,6 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · tested 2026-12-01T05:55:46Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46586411740)
+**Verdict:** ✅ `launched` · tested 2026-12-01T06:05:43Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46587424858)
 
 ![screenshot](screenshot.png)
 
@@ -24,18 +24,18 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 **DNS lookups**
 
 - `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-watchdog-gccus02-02.githubapp.com`
+- `hosted-compute-watchdog-prod-iad-02.githubapp.com`
 - `raw.githubusercontent.com`
 - `redirector.gvt1.com`
 - `releases.obsidian.md`
-- `rr4---sn-vgqsrnsy.gvt1.com`
+- `rr1---sn-qjp5q5-54.gvt1.com`
 
 **Outbound connections**
 
-- `104.26.0.147:443`
-- `142.250.217.110:443`
-- `173.194.55.9:443`
-- `185.199.109.133:443`
+- `142.251.179.138:443`
+- `172.67.74.64:443`
+- `185.199.108.133:443`
+- `74.125.155.33:443`
 
 **Processes started**
 
@@ -48,7 +48,7 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 - `~/.cache/fontconfig/ (48 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
-- `~/.config/obsidian/ (61 files)`
+- `~/.config/obsidian/ (62 files)`
 - `~/.local/share/ (5 files)`
 
 **Files deleted in home**
@@ -63,7 +63,9 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 | --- | --- | --- |
 | `libdbusmenu-gtk.so.4` | usr/lib/libappindicator.so.1 | no, it should be bundled |
 
-Not in Nix's appimage-run environment: `libdbusmenu-glib.so.4`
+It launched without these, so they're optional: something like a tray icon or a plugin may not work. Install them only if you miss a feature.
+
+On Nix, appimage-run's environment also lacks: `libdbusmenu-glib.so.4` (optional too, since it launched without them on Ubuntu)
 
 ## How to run it
 
@@ -72,7 +74,7 @@ Not in Nix's appimage-run environment: `libdbusmenu-glib.so.4`
 ```bash
 nix shell --impure --expr '(builtins.getFlake "nixpkgs").legacyPackages.${builtins.currentSystem}.appimage-run.override { extraPkgs = p: [ p.libdbusmenu ]; }' -c appimage-run ./Obsidian-1.15.1.AppImage
 ```
-<sub>the expression evaluates against nixpkgs</sub>
+<sub>no nixpkgs package found for libdbusmenu-gtk.so.4; the expression evaluates against nixpkgs</sub>
 
 **NixOS configuration**
 
@@ -86,7 +88,7 @@ programs.appimage = {
 };
 ```
 - then run ./Obsidian-1.15.1.AppImage directly
-<sub>the expression evaluates against nixpkgs</sub>
+<sub>no nixpkgs package found for libdbusmenu-gtk.so.4; the expression evaluates against nixpkgs</sub>
 
 **Fedora (dnf)**
 
