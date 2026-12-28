@@ -7,8 +7,8 @@ WIDTH, HEIGHT = 720, 260
 LEFT, RIGHT, TOP, BOTTOM = 70, 20, 44, 44
 STYLE = """
   .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
-  .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328}
-  @media(prefers-color-scheme:dark){.bg{fill:#0d1117} text{fill:#8d96a0} .title,.value{fill:#e6edf3}
+  .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
+  @media(prefers-color-scheme:dark){.bg{fill:#0d1117} text{fill:#8d96a0} .title,.value{fill:#e6edf3} .value{stroke:#0d1117}
   .grid{stroke:#30363d} .line{stroke:#4493f8} .dot{fill:#4493f8}}
 """
 
