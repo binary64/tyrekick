@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "label": "known vulnerabilities",
+  "message": "0 in 4 packages",
+  "color": "brightgreen"
+}

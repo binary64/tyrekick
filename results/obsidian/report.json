@@ -1,0 +1,1783 @@
+{
+  "analyser_major": 2,
+  "analyser_ref": "refs/pull/2/merge",
+  "analyser_version": "d193dee7516f0356f15748151db9577b314678fd",
+  "app": "obsidian",
+  "app_version": "1.16.2",
+  "arch": "x86_64",
+  "checks": {
+    "accessibility": {
+      "data": {
+        "applications": [
+          {
+            "name": "obsidian",
+            "toolkit": "Chromium"
+          }
+        ],
+        "exit_code": null,
+        "extra_args": "--no-sandbox --force-renderer-accessibility",
+        "interactive": 57,
+        "interactive_named": 55,
+        "named_percent": 96.5,
+        "nodes": 105,
+        "packages": [],
+        "registered": true,
+        "roles": {
+          "combo box": {
+            "named": 0,
+            "total": 1
+          },
+          "menu": {
+            "named": 0,
+            "total": 1
+          },
+          "menu item": {
+            "named": 51,
+            "total": 51
+          },
+          "push button": {
+            "named": 4,
+            "total": 4
+          }
+        },
+        "truncated": false,
+        "unreadable": 0,
+        "verdict": "launched",
+        "window": {
+          "height": 650,
+          "title": "Obsidian",
+          "width": 800
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "arm": {
+      "data": {
+        "exit_code": null,
+        "libs_not_found": [
+          "libva.so.2"
+        ],
+        "runner_image": "ubuntu24-arm64 20261213.212.1 aarch64",
+        "screenshot": true,
+        "sha256": "c51b0cc379c66987be663c8fd0e6bb6a7555cabe9051f290dc7a6b2e2cf5975d",
+        "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2-arm64.AppImage",
+        "stderr_tail": "dbus-daemon[3430]: [session uid=1002 pid=3430] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3434 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3430]: [session uid=1002 pid=3430] Successfully activated service 'org.a11y.Bus'\n",
+        "tested_at": "2026-12-28T18:05:54Z",
+        "verdict": "launched",
+        "windows": [
+          "Obsidian"
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "behaviour": {
+      "data": {
+        "bound_without_listening": [
+          {
+            "address": "0.0.0.0",
+            "port": 16026,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 27045,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 33135,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 3793,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 44522,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 51449,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 55431,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 56809,
+            "scope": "the network"
+          }
+        ],
+        "canaries_opened": [],
+        "canaries_planted": 8,
+        "categories": {
+          "applications_write": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Added a menu entry (normal for apps that integrate themselves)"
+          },
+          "autostart_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to the autostart folder"
+          },
+          "browser_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened browser profile or cookie paths"
+          },
+          "crontab": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Changed or tried to change a crontab"
+          },
+          "listening": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Listened for network connections"
+          },
+          "privilege_exec": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Ran or looked for sudo, pkexec or similar"
+          },
+          "shell_startup_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to shell or session startup files"
+          },
+          "ssh_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened files in ~/.ssh"
+          },
+          "systemd_user_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote systemd user units"
+          }
+        },
+        "disk_compared": true,
+        "flagged": [],
+        "listening": [],
+        "not_covered": [
+          "anything the app would do after the run ended or only when used",
+          "paths given relative to an already opened folder, unless the path itself is telling",
+          "services started for it over D-Bus (they are outside the trace)"
+        ],
+        "syscalls_read": 3896
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "bundled_libs": {
+      "data": {
+        "count": 9,
+        "libraries": [
+          {
+            "name": "libXss",
+            "version": "1"
+          },
+          {
+            "name": "libXtst",
+            "version": "6"
+          },
+          {
+            "name": "libappindicator",
+            "version": "1"
+          },
+          {
+            "name": "libffmpeg",
+            "version": null
+          },
+          {
+            "name": "libgconf-2",
+            "version": "4"
+          },
+          {
+            "name": "libindicator",
+            "version": "7"
+          },
+          {
+            "name": "libnotify",
+            "version": "4"
+          },
+          {
+            "name": "libvk_swiftshader",
+            "version": null
+          },
+          {
+            "name": "libvulkan",
+            "version": "1"
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "clutter": {
+      "data": {
+        "categories": {
+          "debug_info": {
+            "bytes": 1683580,
+            "files": 1,
+            "largest": [
+              "libvulkan.so.1"
+            ]
+          },
+          "git": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "headers": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "python_cache": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "static_archives": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "symbol_tables": {
+            "bytes": 169429,
+            "files": 3,
+            "largest": [
+              "libvulkan.so.1",
+              "resources/app.asar.unpacked/node_modules/btime/binding.node",
+              "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+            ]
+          },
+          "tests": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          }
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "deps": {
+      "data": {
+        "baseline": "ubuntu-24.04.5.1-desktop-amd64.manifest",
+        "method": "readelf DT_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: optional_at_runtime has the ones the app looked for during the run.",
+        "missing": [
+          {
+            "appimage_excludelist": false,
+            "needed_by": [
+              "usr/lib/libappindicator.so.1"
+            ],
+            "providers": {
+              "arch": [],
+              "fedora": [
+                "libdbusmenu-gtk2"
+              ],
+              "nix": [],
+              "ubuntu-24.04": []
+            },
+            "soname": "libdbusmenu-gtk.so.4"
+          }
+        ],
+        "nix_check": {
+          "evaluates": true,
+          "extra": {
+            "libdbusmenu-glib.so.4": "libdbusmenu"
+          },
+          "in_appimage_run": {
+            "ld-linux-x86-64.so.2": "glibc",
+            "libX11.so.6": "libx11",
+            "libXcomposite.so.1": "libxcomposite",
+            "libXdamage.so.1": "libxdamage",
+            "libXext.so.6": "libxext",
+            "libXfixes.so.3": "libxfixes",
+            "libXrandr.so.2": "libxrandr",
+            "libasound.so.2": "alsa-lib",
+            "libatk-1.0.so.0": "at-spi2-atk",
+            "libatk-bridge-2.0.so.0": "at-spi2-atk",
+            "libatspi.so.0": "at-spi2-atk",
+            "libc.so.6": "glibc",
+            "libcairo.so.2": "cairo",
+            "libcups.so.2": "cups",
+            "libdbus-1.so.3": "dbus",
+            "libdbus-glib-1.so.2": "dbus-glib",
+            "libdl.so.2": "glibc",
+            "libexpat.so.1": "expat",
+            "libfontconfig.so.1": "fontconfig",
+            "libgbm.so.1": "libgbm",
+            "libgcc_s.so.1": "libgcc",
+            "libgdk_pixbuf-2.0.so.0": "gdk-pixbuf",
+            "libgio-2.0.so.0": "glib",
+            "libglib-2.0.so.0": "glib",
+            "libgmodule-2.0.so.0": "glib",
+            "libgobject-2.0.so.0": "glib",
+            "libgtk-3.so.0": "gtk3",
+            "libm.so.6": "glibc",
+            "libnspr4.so": "nspr",
+            "libnss3.so": "nss",
+            "libnssutil3.so": "nss",
+            "libpango-1.0.so.0": "pango",
+            "libpthread.so.0": "glibc",
+            "libsmime3.so": "nss",
+            "libstdc++.so.6": "libgcc",
+            "libudev.so.1": "systemdLibs",
+            "libxcb.so.1": "libxcb",
+            "libxkbcommon.so.0": "libxkbcommon"
+          },
+          "unknown": [
+            "libdbusmenu-gtk.so.4",
+            "libgtk-x11-2.0.so.0"
+          ]
+        },
+        "nix_only_missing": [
+          "libdbusmenu-glib.so.4"
+        ],
+        "optional_at_runtime": {
+          "libraries": [
+            {
+              "appimage_excludelist": false,
+              "providers": {
+                "arch": [
+                  "libva"
+                ],
+                "fedora": [
+                  "libva"
+                ],
+                "nix": [
+                  "libva"
+                ],
+                "ubuntu-24.04": [
+                  "libva2"
+                ]
+              },
+              "soname": "libva.so.2"
+            }
+          ],
+          "remedies": [
+            {
+              "checked": "looked up with nix-locate",
+              "command": null,
+              "id": "nix",
+              "label": "Nix, any distro (appimage-run)",
+              "notes": [
+                "libva.so.2 comes from libva, already in appimage-run's environment"
+              ],
+              "packages": []
+            },
+            {
+              "checked": "packages resolved from the Ubuntu archive Contents index",
+              "command": "sudo apt install libva2",
+              "id": "ubuntu-24.04",
+              "label": "Ubuntu 24.04, Mint 22, Pop!_OS (apt)",
+              "notes": [],
+              "packages": [
+                "libva2"
+              ]
+            },
+            {
+              "checked": "queried in the archlinux:latest container",
+              "command": "sudo pacman -S --needed libva",
+              "id": "arch",
+              "label": "Arch, Manjaro (pacman)",
+              "notes": [],
+              "packages": [
+                "libva"
+              ]
+            },
+            {
+              "checked": "queried in the fedora:latest container",
+              "command": "sudo dnf install libva",
+              "id": "fedora",
+              "label": "Fedora (dnf)",
+              "notes": [],
+              "packages": [
+                "libva"
+              ]
+            }
+          ]
+        },
+        "remedies": [
+          {
+            "checked": "no nixpkgs package found for libdbusmenu-gtk.so.4; the expression evaluates against nixpkgs",
+            "command": "nix shell --impure --expr '(builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}.appimage-run.override { extraPkgs = p: [ p.libdbusmenu ]; }' -c appimage-run ./Obsidian-1.16.2.AppImage",
+            "id": "nix",
+            "label": "Nix, any distro (appimage-run)",
+            "notes": [],
+            "packages": [
+              "libdbusmenu"
+            ]
+          },
+          {
+            "checked": "no nixpkgs package found for libdbusmenu-gtk.so.4; the expression evaluates against nixpkgs",
+            "command": null,
+            "id": "nixos",
+            "label": "NixOS configuration",
+            "notes": [
+              "then run ./Obsidian-1.16.2.AppImage directly"
+            ],
+            "packages": [
+              "libdbusmenu"
+            ],
+            "snippet": "programs.appimage = {\n  enable = true;\n  binfmt = true;\n  package = pkgs.appimage-run.override {\n    extraPkgs = pkgs: [ pkgs.libdbusmenu ];\n  };\n};",
+            "snippet_lang": "nix"
+          },
+          {
+            "checked": "packages resolved from the Ubuntu archive Contents index; baseline is ubuntu-24.04.5.1-desktop-amd64.manifest",
+            "command": null,
+            "id": "ubuntu-24.04",
+            "label": "Ubuntu 24.04, Mint 22, Pop!_OS (apt)",
+            "notes": [
+              "no Ubuntu package ships libdbusmenu-gtk.so.4"
+            ],
+            "packages": []
+          },
+          {
+            "checked": "queried in the archlinux:latest container",
+            "command": null,
+            "id": "arch",
+            "label": "Arch, Manjaro (pacman)",
+            "notes": [
+              "no arch package ships libdbusmenu-gtk.so.4"
+            ],
+            "packages": []
+          },
+          {
+            "checked": "queried in the fedora:latest container",
+            "command": "sudo dnf install libdbusmenu-gtk2",
+            "id": "fedora",
+            "label": "Fedora (dnf)",
+            "notes": [],
+            "packages": [
+              "libdbusmenu-gtk2"
+            ]
+          }
+        ],
+        "schema": 2
+      },
+      "schema": 2,
+      "status": "ok"
+    },
+    "desktop": {
+      "data": {
+        "appstream_file": null,
+        "appstream_files": 0,
+        "appstream_validation": null,
+        "desktop_file": "md.obsidian.Obsidian.desktop",
+        "desktop_files": 1,
+        "desktop_validation": {
+          "errors": 0,
+          "messages": [
+            {
+              "level": "warning",
+              "rank": 1,
+              "text": "value \"Obsidian\" for key \"Comment\" in group \"Desktop Entry\" looks the same as that of key \"Name\""
+            }
+          ],
+          "notes": 0,
+          "tool": "desktop-file-validate",
+          "warnings": 1
+        },
+        "icon": {
+          "at_root": true,
+          "dir_icon": {
+            "format": "png",
+            "height": 512,
+            "width": 512
+          },
+          "dir_icon_broken": false,
+          "name": "obsidian",
+          "sizes": [
+            128,
+            16,
+            24,
+            256,
+            32,
+            48,
+            512,
+            64
+          ],
+          "svg": false,
+          "wrong_size": []
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "distros": {
+      "data": {
+        "distros": {
+          "arch": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "archlinux@sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334",
+            "libs_not_found": [
+              "libd3d12.so"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Arch Linux",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          },
+          "debian-12": {
+            "exit_code": null,
+            "glibc": "2.36",
+            "image": "debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6",
+            "libs_not_found": [
+              "libd3d12.so",
+              "libpci.so",
+              "libpci.so.3",
+              "libva.so.2"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Debian GNU/Linux 12 (bookworm)",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          },
+          "fedora": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "fedora@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c",
+            "libs_not_found": [
+              "libd3d12.so",
+              "libpci.so",
+              "libpci.so.3"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Fedora Linux 45 (Container Image)",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          },
+          "opensuse-tumbleweed": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "opensuse/tumbleweed@sha256:d194805acb28673d81db69397762d863b3d790fccf83933ad81905d98379ad30",
+            "libs_not_found": [
+              "libd3d12.so",
+              "libnss_nis.so.2",
+              "libpci.so",
+              "libpci.so.3"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "openSUSE Tumbleweed",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          },
+          "ubuntu-22.04": {
+            "exit_code": null,
+            "glibc": "2.35",
+            "image": "ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f",
+            "libs_not_found": [
+              "libd3d12.so",
+              "libpci.so",
+              "libpci.so.3",
+              "libva.so.2"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Ubuntu 22.04.5 LTS",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          },
+          "ubuntu-24.04": {
+            "exit_code": null,
+            "glibc": "2.39",
+            "image": "ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+            "libs_not_found": [
+              "libpci.so",
+              "libpci.so.3",
+              "libva.so.2"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Ubuntu 24.04.5 LTS",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Obsidian"
+            ]
+          }
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "dynamic": {
+      "data": {
+        "dns_lookups": [
+          "raw.githubusercontent.com",
+          "redirector.gvt1.com",
+          "releases.obsidian.md",
+          "rr1---sn-2op5q5-5u.gvt1.com"
+        ],
+        "exit_code": null,
+        "extra_args": "--no-sandbox",
+        "files_deleted": [
+          "~/.cache/fontconfig/ (42 files)",
+          "~/.config/obsidian/ (1 file)",
+          "~/.local/share/pki/ (2 files)"
+        ],
+        "files_written": [
+          "/var/cache/fontconfig/ (2 files)",
+          "~/.cache/fontconfig/ (49 files)",
+          "~/.cache/mesa_shader_cache/ (7 files)",
+          "~/.config/obsidian/ (70 files)",
+          "~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12",
+          "~/.local/share/pki/ (5 files)"
+        ],
+        "observed_seconds": 40,
+        "outbound_connections": [
+          "104.26.1.147:443",
+          "172.217.152.241:443",
+          "172.253.115.138:443",
+          "185.199.110.133:443"
+        ],
+        "processes_started": [
+          "$APPDIR/AppRun",
+          "$APPDIR/obsidian",
+          "/proc/self/exe",
+          "/usr/bin/bash"
+        ],
+        "stderr_tail": "",
+        "windows": [
+          {
+            "height": 650,
+            "title": "Obsidian",
+            "width": 800
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "electron": {
+      "data": {
+        "archives": [
+          "resources/app.asar",
+          "resources/obsidian.asar"
+        ],
+        "archives_unreadable": [],
+        "binary": "obsidian",
+        "chromium": "156.0.8078.100",
+        "chromium_majors_behind": 3,
+        "chromium_stable": {
+          "major": 159,
+          "version": "159.0.8154.112"
+        },
+        "electron": "45.3.4",
+        "fuse_version": 1,
+        "fuses": {
+          "EnableCookieEncryption": "on",
+          "EnableEmbeddedAsarIntegrityValidation": "off",
+          "EnableNodeCliInspectArguments": "off",
+          "EnableNodeOptionsEnvironmentVariable": "off",
+          "GrantFileProtocolExtraPrivileges": "on",
+          "LoadBrowserProcessSpecificV8Snapshot": "off",
+          "OnlyLoadAppFromAsar": "off",
+          "RunAsNode": "off",
+          "WasmTrapHandlers": "on"
+        },
+        "scripts_read": 31,
+        "window_options": {
+          "contextIsolation": {
+            "false": 3,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 0
+          },
+          "nodeIntegration": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 3
+          },
+          "nodeIntegrationInWorker": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 2
+          },
+          "sandbox": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 1
+          },
+          "webviewTag": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 2
+          }
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "fuse": {
+      "data": {
+        "extract_and_run": {
+          "error": null,
+          "exit_code": null,
+          "mounted": false,
+          "started": true,
+          "verdict": "launched",
+          "windows": [
+            "Obsidian"
+          ]
+        },
+        "runtime": {
+          "commit": null,
+          "loads_libfuse2": true,
+          "needed": [
+            "libc.so.6",
+            "libdl.so.2",
+            "libpthread.so.0",
+            "libz.so.1"
+          ],
+          "size_bytes": 188392,
+          "supports_extract_and_run": true,
+          "type": "dynamic-libfuse2"
+        },
+        "with_libfuse2": {
+          "error": null,
+          "exit_code": null,
+          "mounted": true,
+          "started": true,
+          "verdict": "launched",
+          "windows": [
+            "Obsidian"
+          ]
+        },
+        "without_libfuse2": {
+          "error": "dlopen(): error loading libfuse.so.2",
+          "exit_code": 1,
+          "mounted": false,
+          "started": false,
+          "verdict": "crashed",
+          "windows": []
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "hardening": {
+      "data": {
+        "canary": {
+          "of": 15,
+          "yes": 11
+        },
+        "elf_files": 15,
+        "fortify": {
+          "of": 11,
+          "yes": 7
+        },
+        "nx": {
+          "of": 15,
+          "yes": 15
+        },
+        "pie": {
+          "of": 4,
+          "yes": 4
+        },
+        "relro": {
+          "full": 7,
+          "none": 0,
+          "partial": 8
+        },
+        "unreadable": 0,
+        "worst": [
+          {
+            "file": "libffmpeg.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 1
+          },
+          {
+            "file": "libvk_swiftshader.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 2
+          },
+          {
+            "file": "libvulkan.so.1",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 3
+          },
+          {
+            "file": "resources/app.asar.unpacked/node_modules/btime/binding.node",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 4
+          },
+          {
+            "file": "usr/lib/libXss.so.1",
+            "missing": [
+              "canary"
+            ],
+            "rank": 5
+          },
+          {
+            "file": "usr/lib/libappindicator.so.1",
+            "missing": [
+              "canary"
+            ],
+            "rank": 6
+          },
+          {
+            "file": "usr/lib/libindicator.so.7",
+            "missing": [
+              "canary"
+            ],
+            "rank": 7
+          },
+          {
+            "file": "usr/lib/libnotify.so.4",
+            "missing": [
+              "canary"
+            ],
+            "rank": 8
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "leftovers": {
+      "data": {
+        "bytes": 4409864,
+        "changed": [],
+        "files": 104,
+        "folders": 41,
+        "group_count": 5,
+        "groups": [
+          {
+            "bytes": 1313379,
+            "files": 7,
+            "folders": 6,
+            "path": "~/.cache/mesa_shader_cache"
+          },
+          {
+            "bytes": 181216,
+            "files": 24,
+            "folders": 1,
+            "path": "~/.cache/fontconfig"
+          },
+          {
+            "bytes": 20,
+            "files": 2,
+            "folders": 1,
+            "path": "/tmp/scoped_dirXXXXXX"
+          },
+          {
+            "bytes": 2849254,
+            "files": 68,
+            "folders": 28,
+            "path": "~/.config/obsidian"
+          },
+          {
+            "bytes": 65995,
+            "files": 3,
+            "folders": 2,
+            "path": "~/.local/share/pki"
+          }
+        ],
+        "not_listed": 0,
+        "remove": [
+          "~/.config/obsidian"
+        ],
+        "shared": [
+          "~/.cache/fontconfig",
+          "~/.cache/mesa_shader_cache",
+          "~/.local/share/pki"
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "licences": {
+      "data": {
+        "app": {
+          "kind": "proprietary",
+          "licence": "UNLICENSED",
+          "source": "resources/app.asar/package.json"
+        },
+        "check": [],
+        "component_count": 13,
+        "components": [
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_OPENJPEG",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_OPENJPEG",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-3-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/cmaps/LICENSE",
+            "source": "resources/obsidian.asar/lib/pdfjs/cmaps/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-3-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_FOXIT",
+            "source": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_FOXIT",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "CC0-1.0"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/iccs/LICENSE",
+            "source": "resources/obsidian.asar/lib/pdfjs/iccs/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "@electron/remote 2.1.2",
+            "source": "package list",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "LICENSE.electron.txt",
+            "source": "LICENSE.electron.txt",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "resources/app.asar/node_modules/@electron/remote/LICENSE",
+            "source": "resources/app.asar/node_modules/@electron/remote/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_QCMS",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_QCMS",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "OFL-1.1"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_LIBERATION",
+            "source": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_LIBERATION",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "UNLICENSED"
+            ],
+            "name": "btime 1.0.0",
+            "source": "package list",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "UNLICENSED"
+            ],
+            "name": "get-fonts 1.0.0",
+            "source": "package list",
+            "strength": "none"
+          }
+        ],
+        "licences": {
+          "BSD-2-Clause": 3,
+          "BSD-3-Clause": 2,
+          "CC0-1.0": 1,
+          "MIT": 4,
+          "OFL-1.1": 1,
+          "UNLICENSED": 2
+        },
+        "mixed": [],
+        "not_recognised": [
+          "LICENSES.chromium.html"
+        ],
+        "not_recognised_count": 1
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "malware": {
+      "data": {
+        "database": "28224",
+        "database_date": "Mon Dec 28 06:25:39 2026",
+        "engine": "ClamAV 1.5.5",
+        "errors": 0,
+        "files_scanned": 97,
+        "match_count": 0,
+        "matches": [],
+        "signatures": 3628216
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "network": {
+      "data": {
+        "attribution": "uid",
+        "destination_count": 5,
+        "destinations": [
+          {
+            "address": null,
+            "connections": 1,
+            "host": "raw.githubusercontent.com",
+            "name_from": "sni",
+            "port": 443,
+            "protocol": "tls",
+            "scope": "internet",
+            "tracker": null,
+            "transport": "tcp"
+          },
+          {
+            "address": null,
+            "connections": 1,
+            "host": "redirector.gvt1.com",
+            "name_from": "sni",
+            "port": 443,
+            "protocol": "tls",
+            "scope": "internet",
+            "tracker": null,
+            "transport": "tcp"
+          },
+          {
+            "address": null,
+            "connections": 1,
+            "host": "releases.obsidian.md",
+            "name_from": "sni",
+            "port": 443,
+            "protocol": "tls",
+            "scope": "internet",
+            "tracker": null,
+            "transport": "tcp"
+          },
+          {
+            "address": null,
+            "connections": 1,
+            "host": "rr1---sn-2op5q5-5u.gvt1.com",
+            "name_from": "dns",
+            "port": 443,
+            "protocol": "quic",
+            "scope": "internet",
+            "tracker": null,
+            "transport": "udp"
+          },
+          {
+            "address": null,
+            "connections": 1,
+            "host": "rr1---sn-2op5q5-5u.gvt1.com",
+            "name_from": "sni",
+            "port": 443,
+            "protocol": "tls",
+            "scope": "internet",
+            "tracker": null,
+            "transport": "tcp"
+          }
+        ],
+        "dns_names": [
+          "raw.githubusercontent.com",
+          "redirector.gvt1.com",
+          "releases.obsidian.md",
+          "rr1---sn-2op5q5-5u.gvt1.com"
+        ],
+        "http_requests": [],
+        "tracker_list": {
+          "name": "The Block List Project, tracking",
+          "version": "v2026.10.26"
+        },
+        "trackers": []
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "offline": {
+      "data": {
+        "exit_code": null,
+        "extra_args": "--no-sandbox",
+        "packages": [],
+        "stderr_tail": "",
+        "verdict": "launched",
+        "window": {
+          "height": 650,
+          "title": "Obsidian",
+          "width": 800
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "oldest": {
+      "data": {
+        "oldest": {
+          "debian": "12",
+          "fedora": "36",
+          "rhel": "9",
+          "ubuntu": "22.04"
+        },
+        "symbols": {
+          "CXXABI": {
+            "bundled": false,
+            "files": 2,
+            "needed_by": [
+              "resources/app.asar.unpacked/node_modules/btime/binding.node",
+              "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+            ],
+            "version": "1.3.9"
+          },
+          "GLIBC": {
+            "bundled": false,
+            "files": 1,
+            "needed_by": [
+              "obsidian-cli"
+            ],
+            "version": "2.34"
+          },
+          "GLIBCXX": {
+            "bundled": false,
+            "files": 2,
+            "needed_by": [
+              "resources/app.asar.unpacked/node_modules/btime/binding.node",
+              "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+            ],
+            "version": "3.4"
+          }
+        },
+        "table": "2026-12-28",
+        "toolkits": [
+          {
+            "bundled": false,
+            "major": 2,
+            "toolkit": "gtk"
+          },
+          {
+            "bundled": false,
+            "major": 3,
+            "toolkit": "gtk"
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "packager": {
+      "data": {
+        "desktop_keys": {
+          "X-AppImage-Version": "1.16.2"
+        },
+        "runtime": {
+          "kind": "AppImageKit",
+          "version": "effcebc"
+        },
+        "tools": [
+          {
+            "evidence": "its AppRun script",
+            "tool": "electron-builder",
+            "version": null
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "privileges": {
+      "data": {
+        "capabilities": [],
+        "capabilities_note": null,
+        "setuid_setgid": [],
+        "setuid_setgid_count": 0
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "remedy": {
+      "data": {
+        "reason": "the deps check suggested no apt packages"
+      },
+      "schema": 2,
+      "status": "skipped"
+    },
+    "runtime_libs": {
+      "data": {
+        "not_found": [
+          {
+            "how": "dlopen",
+            "soname": "libva.so.2"
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "sbom": {
+      "data": {
+        "file": "sbom.cdx.json",
+        "kinds": {
+          "npm": 4
+        },
+        "package_count": 4,
+        "packages": [
+          {
+            "kind": "npm",
+            "name": "@electron/remote",
+            "version": "2.1.2"
+          },
+          {
+            "kind": "npm",
+            "name": "btime",
+            "version": "1.0.0"
+          },
+          {
+            "kind": "npm",
+            "name": "electron",
+            "version": "45.3.4"
+          },
+          {
+            "kind": "npm",
+            "name": "get-fonts",
+            "version": "1.0.0"
+          }
+        ],
+        "tool": "syft 1.58.0"
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "screenshot": {
+      "data": {
+        "exit_code": null,
+        "extra_args": "--no-sandbox --force-device-scale-factor=2",
+        "packages": [],
+        "saved": true,
+        "scale": 2,
+        "screen": {
+          "height": 1600,
+          "width": 2560
+        },
+        "verdict": "launched",
+        "window": {
+          "height": 1300,
+          "title": "Obsidian",
+          "width": 1600
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "signature": {
+      "data": {
+        "checksum": {
+          "matches": null,
+          "note": null,
+          "published": false,
+          "sources": []
+        },
+        "detached_signature_files": [],
+        "embedded": {
+          "fingerprint": null,
+          "note": null,
+          "signed": false,
+          "valid": null
+        },
+        "key_history": {
+          "previous_fingerprint": null,
+          "previous_version": null,
+          "status": "no-earlier-version"
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "size": {
+      "data": {
+        "components": {
+          "app": {
+            "bytes": 25881397,
+            "files": 12
+          },
+          "chromium": {
+            "bytes": 267959607,
+            "files": 14
+          },
+          "gtk": {
+            "bytes": 0,
+            "files": 0
+          },
+          "icu": {
+            "bytes": 10824576,
+            "files": 1
+          },
+          "libraries": {
+            "bytes": 373744,
+            "files": 6
+          },
+          "locales": {
+            "bytes": 8007881,
+            "files": 55
+          },
+          "python": {
+            "bytes": 0,
+            "files": 0
+          },
+          "qt": {
+            "bytes": 0,
+            "files": 0
+          },
+          "shared_data": {
+            "bytes": 158777,
+            "files": 9
+          }
+        },
+        "duplicate_groups": 0,
+        "duplicates": [],
+        "duplicates_stored_once": true,
+        "files": 97,
+        "largest": [
+          {
+            "bytes": 10824576,
+            "file": "icudtl.dat",
+            "rank": 4
+          },
+          {
+            "bytes": 13573248,
+            "file": "resources.pak",
+            "rank": 3
+          },
+          {
+            "bytes": 1683256,
+            "file": "chrome_crashpad_handler",
+            "rank": 9
+          },
+          {
+            "bytes": 234585416,
+            "file": "obsidian",
+            "rank": 1
+          },
+          {
+            "bytes": 2509456,
+            "file": "libvulkan.so.1",
+            "rank": 8
+          },
+          {
+            "bytes": 25644201,
+            "file": "resources/obsidian.asar",
+            "rank": 2
+          },
+          {
+            "bytes": 2794176,
+            "file": "libffmpeg.so",
+            "rank": 7
+          },
+          {
+            "bytes": 4575096,
+            "file": "libvk_swiftshader.so",
+            "rank": 6
+          },
+          {
+            "bytes": 5598206,
+            "file": "LICENSES.chromium.html",
+            "rank": 5
+          },
+          {
+            "bytes": 927795,
+            "file": "chrome_200_percent.pak",
+            "rank": 10
+          }
+        ],
+        "savings": {
+          "duplicates": 0,
+          "locales": 7818073,
+          "strip": 1853009
+        },
+        "total_bytes": 313205982
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "startup": {
+      "data": {
+        "cpu_seconds": 0.88,
+        "cpus": 4,
+        "exit_code": null,
+        "extra_args": "--no-sandbox",
+        "first_window_ms": 1971,
+        "observed_seconds": 40,
+        "packages": [],
+        "peak_processes": 7,
+        "peak_pss_bytes": 346143744,
+        "peak_rss_bytes": 814088192,
+        "poll_ms": 100,
+        "verdict": "launched",
+        "window": {
+          "height": 650,
+          "title": "Obsidian",
+          "width": 800
+        },
+        "windows": [
+          {
+            "height": 650,
+            "ms": 1971,
+            "title": "Obsidian",
+            "width": 800
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "static": {
+      "data": {
+        "appimage_type": 2,
+        "apprun": "script",
+        "appstream": false,
+        "desktop_entry": {
+          "Categories": "Office;",
+          "Comment": "Obsidian",
+          "Exec": "AppRun --no-sandbox %U",
+          "Icon": "obsidian",
+          "Name": "Obsidian"
+        },
+        "electron": true,
+        "file_count": 99,
+        "has_icon": true,
+        "min_glibc": "2.34",
+        "needed_unbundled": {
+          "ld-linux-x86-64.so.2": [
+            "chrome_crashpad_handler",
+            "libffmpeg.so",
+            "libvk_swiftshader.so",
+            "libvulkan.so.1",
+            "obsidian"
+          ],
+          "libX11.so.6": [
+            "obsidian",
+            "usr/lib/libXss.so.1",
+            "usr/lib/libXtst.so.6"
+          ],
+          "libXcomposite.so.1": [
+            "obsidian"
+          ],
+          "libXdamage.so.1": [
+            "obsidian"
+          ],
+          "libXext.so.6": [
+            "obsidian",
+            "usr/lib/libXss.so.1",
+            "usr/lib/libXtst.so.6"
+          ],
+          "libXfixes.so.3": [
+            "obsidian"
+          ],
+          "libXrandr.so.2": [
+            "obsidian"
+          ],
+          "libasound.so.2": [
+            "obsidian"
+          ],
+          "libatk-1.0.so.0": [
+            "obsidian"
+          ],
+          "libatk-bridge-2.0.so.0": [
+            "obsidian"
+          ],
+          "libatspi.so.0": [
+            "obsidian"
+          ],
+          "libc.so.6": [
+            "chrome-sandbox",
+            "chrome_crashpad_handler",
+            "libffmpeg.so",
+            "libvk_swiftshader.so",
+            "libvulkan.so.1"
+          ],
+          "libcairo.so.2": [
+            "obsidian"
+          ],
+          "libcups.so.2": [
+            "obsidian"
+          ],
+          "libdbus-1.so.3": [
+            "obsidian",
+            "usr/lib/libgconf-2.so.4"
+          ],
+          "libdbus-glib-1.so.2": [
+            "usr/lib/libgconf-2.so.4"
+          ],
+          "libdbusmenu-glib.so.4": [
+            "usr/lib/libappindicator.so.1"
+          ],
+          "libdbusmenu-gtk.so.4": [
+            "usr/lib/libappindicator.so.1"
+          ],
+          "libdl.so.2": [
+            "chrome_crashpad_handler",
+            "libvk_swiftshader.so",
+            "libvulkan.so.1",
+            "obsidian"
+          ],
+          "libexpat.so.1": [
+            "obsidian"
+          ],
+          "libfontconfig.so.1": [
+            "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+          ],
+          "libgbm.so.1": [
+            "obsidian"
+          ],
+          "libgcc_s.so.1": [
+            "chrome_crashpad_handler",
+            "libffmpeg.so",
+            "libvk_swiftshader.so",
+            "libvulkan.so.1",
+            "obsidian"
+          ],
+          "libgdk_pixbuf-2.0.so.0": [
+            "usr/lib/libindicator.so.7",
+            "usr/lib/libnotify.so.4"
+          ],
+          "libgio-2.0.so.0": [
+            "obsidian",
+            "usr/lib/libappindicator.so.1",
+            "usr/lib/libindicator.so.7",
+            "usr/lib/libnotify.so.4"
+          ],
+          "libglib-2.0.so.0": [
+            "obsidian",
+            "usr/lib/libappindicator.so.1",
+            "usr/lib/libgconf-2.so.4",
+            "usr/lib/libindicator.so.7",
+            "usr/lib/libnotify.so.4"
+          ],
+          "libgmodule-2.0.so.0": [
+            "usr/lib/libgconf-2.so.4",
+            "usr/lib/libindicator.so.7"
+          ],
+          "libgobject-2.0.so.0": [
+            "obsidian",
+            "usr/lib/libappindicator.so.1",
+            "usr/lib/libgconf-2.so.4",
+            "usr/lib/libindicator.so.7",
+            "usr/lib/libnotify.so.4"
+          ],
+          "libgtk-3.so.0": [
+            "obsidian"
+          ],
+          "libgtk-x11-2.0.so.0": [
+            "usr/lib/libappindicator.so.1",
+            "usr/lib/libindicator.so.7"
+          ],
+          "libm.so.6": [
+            "chrome_crashpad_handler",
+            "libffmpeg.so",
+            "libvk_swiftshader.so",
+            "obsidian",
+            "usr/lib/libindicator.so.7"
+          ],
+          "libnspr4.so": [
+            "obsidian"
+          ],
+          "libnss3.so": [
+            "obsidian"
+          ],
+          "libnssutil3.so": [
+            "obsidian"
+          ],
+          "libpango-1.0.so.0": [
+            "obsidian"
+          ],
+          "libpthread.so.0": [
+            "chrome-sandbox",
+            "chrome_crashpad_handler",
+            "libffmpeg.so",
+            "libvk_swiftshader.so",
+            "libvulkan.so.1"
+          ],
+          "libsmime3.so": [
+            "obsidian"
+          ],
+          "libstdc++.so.6": [
+            "resources/app.asar.unpacked/node_modules/btime/binding.node",
+            "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+          ],
+          "libudev.so.1": [
+            "obsidian"
+          ],
+          "libxcb.so.1": [
+            "obsidian"
+          ],
+          "libxkbcommon.so.0": [
+            "obsidian"
+          ]
+        },
+        "sha256": "f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5",
+        "size_bytes": 134831776,
+        "unpacked": true,
+        "unpacked_bytes": 313205982
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "updates": {
+      "data": {
+        "http_status": null,
+        "info": null,
+        "note": null,
+        "release_tag": null,
+        "status": "none",
+        "type": null,
+        "zsync_url": null
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "virustotal": {
+      "data": {
+        "reason": "no VT_API_KEY secret is available to this run, so VirusTotal was not asked"
+      },
+      "schema": 1,
+      "status": "skipped"
+    },
+    "vulnerabilities": {
+      "data": {
+        "database_built": "2026-12-28T06:27:11Z",
+        "packages_checked": 4,
+        "severities": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "negligible": 0,
+          "unknown": 0
+        },
+        "tool": "grype 0.124.0",
+        "top": [],
+        "total": 0,
+        "with_fix": 0
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "wayland": {
+      "data": {
+        "compositor": "weston 13.0.0",
+        "exit_code": null,
+        "packages": [],
+        "result": "native",
+        "stderr_tail": "",
+        "windows": [
+          {
+            "app_id": "md.obsidian.Obsidian",
+            "title": "Obsidian"
+          }
+        ],
+        "xwayland": null
+      },
+      "schema": 1,
+      "status": "ok"
+    }
+  },
+  "environment": "ubuntu-24.04-xvfb",
+  "evidence": {
+    "asset": "1.16.2-f864abc0c824-d193dee.tar.zst",
+    "release": "evidence-obsidian"
+  },
+  "record_schema": 1,
+  "release_published_at": "2026-12-22T21:52:36Z",
+  "release_tag": "v1.16.2",
+  "run_id": "52353603676",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52353603676",
+  "runner_image": "ubuntu24 20261129.29.1",
+  "sha256": "f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5",
+  "size_bytes": 134831776,
+  "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.AppImage",
+  "tested_at": "2026-12-28T18:02:39Z",
+  "trigger": "pr",
+  "verdict": "launched"
+}
