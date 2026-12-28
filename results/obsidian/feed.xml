@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Tyre Kicker: Obsidian</title>
+  <id>https://binary64.github.io/tyrekick/results/obsidian/feed.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://binary64.github.io/tyrekick/results/obsidian/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+  <updated>2026-12-28T17:29:53Z</updated>
+  <author><name>Tyre Kicker</name></author>
+  <entry>
+    <title>Obsidian 1.16.2: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.16.2/f864abc0c824/52347903571/2026-12-28T17:29:53Z</id>
+    <updated>2026-12-28T17:29:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>Same file, tested again with a newer analyser. New results from: bundled_libs. Nothing we track came out differently.</summary>
+  </entry>
+  <entry>
+    <title>Obsidian 1.16.2: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.16.2/f864abc0c824/52337397470/2026-12-28T16:31:11Z</id>
+    <updated>2026-12-28T16:31:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>Same file, tested again with a newer analyser. New results from: accessibility, leftovers, network, offline, screenshot, startup. Different this time: Paths written: added ~/.local/share/pki/; removed ~/.local/share/; Paths deleted: added ~/.config/obsidian/, ~/.local/share/pki/; removed ~/.local/share/.</summary>
+  </entry>
+  <entry>
+    <title>Obsidian 1.16.2: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.16.2/f864abc0c824/52328837542/2026-12-28T15:43:40Z</id>
+    <updated>2026-12-28T15:43:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>Same file, tested again with a newer analyser. New results from: clutter, desktop, licences, packager, size, updates. Different this time: Paths deleted: removed ~/.config/obsidian/; Programs started: removed /proc/self/exe.</summary>
+  </entry>
+  <entry>
+    <title>Obsidian 1.16.2: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.16.2/f864abc0c824/52323839224/2026-12-28T15:16:05Z</id>
+    <updated>2026-12-28T15:16:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>Same file, tested again with a newer analyser. New results from: behaviour, electron, hardening, malware, privileges, sbom, signature, vulnerabilities. Different this time: Programs started: added /proc/self/exe.</summary>
+  </entry>
+  <entry>
+    <title>Obsidian 1.16.2: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.16.2/f864abc0c824/52317815720/2026-12-28T14:42:39Z</id>
+    <updated>2026-12-28T14:42:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>Result on stock Ubuntu 24.04: launched. Changed since 1.15.1: Download size: 138.2 MB → 134.8 MB (-3.4 MB, -2.5%); Paths written: added /var/cache/fontconfig/, ~/.fontconfig/*-le64.cache-12; Paths deleted: removed ~/.config/obsidian/.</summary>
+  </entry>
+  <entry>
+    <title>Obsidian 1.15.1: launched</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/obsidian/1.15.1/515ff49bb263/46598162938/2026-12-01T07:25:29Z</id>
+    <updated>2026-12-01T07:25:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/obsidian/HISTORY.html"/>
+    <category term="obsidian"/>
+    <summary>First version on record. Result on stock Ubuntu 24.04: launched. Size 138.2 MB.</summary>
+  </entry>
+</feed>

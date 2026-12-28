@@ -1,8 +1,8 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T16:31:11Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52337397470)
+**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T17:29:53Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52347903571)
 
-<sub>Analyser e23c275 (major 2) · ubuntu-24.04-xvfb · 5 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser 87c1307 (major 2) · ubuntu-24.04-xvfb · 6 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -45,11 +45,7 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 
 <sub>Ubuntu 24.04 with fuse3. "Starts" means the runtime mounted or unpacked the app and began running it; whether a window appears is tested above.</sub>
 
-## Wayland
-
-✅ Opens a native Wayland window: Obsidian
-
-<sub>Tested under weston 13.0.0, headless.</sub>
+<sub>Check `wayland`: error: the job produced no output</sub>
 
 ## ARM (aarch64)
 
@@ -84,20 +80,17 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 **Files written outside the app**
 
-- `/var/cache/fontconfig/ (3 files)`
-- `~/.cache/fontconfig/ (53 files)`
+- `/var/cache/fontconfig/ (5 files)`
+- `~/.cache/fontconfig/ (51 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
-- `~/.config/obsidian/ (72 files)`
-- `~/.fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-12`
+- `~/.config/obsidian/ (71 files)`
 - `~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12`
-- `~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12`
-- `~/.fontconfig/57e423e26b20ab21d0f2f29c145174c3-le64.cache-12`
 - `~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12`
 - `~/.local/share/pki/ (5 files)`
 
 **Files deleted in home**
 
-- `~/.cache/fontconfig/ (41 files)`
+- `~/.cache/fontconfig/ (39 files)`
 - `~/.config/obsidian/ (1 file)`
 - `~/.local/share/pki/ (2 files)`
 
@@ -116,9 +109,9 @@ Measured in short runs nobody touched, on a machine without a GPU.
 
 | | |
 | --- | --- |
-| First window after | **0.8 s** (Obsidian) |
-| Peak memory | **809 MB** resident, 345 MB with shared memory counted once |
-| CPU time | 0.8 s in 40 s |
+| First window after | **1.4 s** (Obsidian) |
+| Peak memory | **815 MB** resident, 347 MB with shared memory counted once |
+| CPU time | 1.0 s in 40 s |
 | Processes | up to 7 |
 
 <sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache.</sub>
@@ -130,8 +123,8 @@ Measured in short runs nobody touched, on a machine without a GPU.
 | `raw.githubusercontent.com` | 443 | tls | no |
 | `redirector.gvt1.com` | 443 | tls | no |
 | `releases.obsidian.md` | 443 | tls | no |
-| `rr2---sn-2op5q5-52.gvt1.com` | 443 | quic | no |
-| `rr2---sn-2op5q5-52.gvt1.com` | 443 | tls | no |
+| `rr1---sn-q4fzenlz.gvt1.com` | 443 | quic | no |
+| `rr1---sn-q4fzenlz.gvt1.com` | 443 | tls | no |
 
 <sub>Packets sent by the app's own user account; the test machine's traffic is not included. Names come from TLS, HTTP or DNS; for QUIC only from DNS. Tracker list: The Block List Project, tracking v2026.10.26. A server on it isn't proof of tracking.</sub>
 
@@ -151,7 +144,7 @@ Measured in short runs nobody touched, on a machine without a GPU.
 | `~/.cache/mesa_shader_cache` | 7 | 1.3 MB |
 | `~/.cache/fontconfig` | 24 | 0.2 MB |
 | `~/.local/share/pki` | 3 | 66.0 kB |
-| `/tmp/scoped_dirXXXXXX` | 2 | 19 bytes |
+| `/tmp/scoped_dirXXXXXX` | 2 | 20 bytes |
 
 To remove it all, **including your settings and anything the app keeps there**, close the app, leave out anything another program of yours also uses, and run:
 
@@ -431,3 +424,38 @@ What could go (estimates, unpacked):
 | Programs and libraries with a symbol table (not stripped) | 3 | 0.2 MB | `libvulkan.so.1` |
 
 None found: static libraries (`.a`); C and C++ headers; Python bytecode (`.pyc`); test folders; Git data.
+
+### Bundled libraries
+
+9 libraries, versions as in their file names.
+
+<details><summary>List</summary>
+
+- `libXss` 1
+- `libXtst` 6
+- `libappindicator` 1
+- `libffmpeg`
+- `libgconf-2` 4
+- `libindicator` 7
+- `libnotify` 4
+- `libvk_swiftshader`
+- `libvulkan` 1
+
+</details>
+
+## Badges
+
+[![Launches on Ubuntu 24.04](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Flaunches.json)](https://binary64.github.io/tyrekick/results/obsidian/) [![Launches on n of 6 distros](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fdistros.json)](https://binary64.github.io/tyrekick/results/obsidian/) [![Known vulnerabilities](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fcves.json)](https://binary64.github.io/tyrekick/results/obsidian/) [![AppImage size](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fsize.json)](https://binary64.github.io/tyrekick/results/obsidian/)
+
+<details><summary>For your README</summary>
+
+```markdown
+[![Launches on Ubuntu 24.04](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Flaunches.json)](https://binary64.github.io/tyrekick/results/obsidian/)
+[![Launches on n of 6 distros](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fdistros.json)](https://binary64.github.io/tyrekick/results/obsidian/)
+[![Known vulnerabilities](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fcves.json)](https://binary64.github.io/tyrekick/results/obsidian/)
+[![AppImage size](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fobsidian%2Fsize.json)](https://binary64.github.io/tyrekick/results/obsidian/)
+```
+
+They follow the newest version tested on the main branch, and work once the app is merged there.
+
+</details>

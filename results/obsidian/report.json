@@ -1,7 +1,7 @@
 {
   "analyser_major": 2,
   "analyser_ref": "refs/pull/2/merge",
-  "analyser_version": "e23c275e65814681a832e92697ba8e875ff6a115",
+  "analyser_version": "87c1307ffc12ab1a8b86e61f5be7e38dd6d13164",
   "app": "obsidian",
   "app_version": "1.16.2",
   "arch": "x86_64",
@@ -62,8 +62,8 @@
         "screenshot": true,
         "sha256": "c51b0cc379c66987be663c8fd0e6bb6a7555cabe9051f290dc7a6b2e2cf5975d",
         "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2-arm64.AppImage",
-        "stderr_tail": "dbus-daemon[3584]: [session uid=1002 pid=3584] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3588 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3584]: [session uid=1002 pid=3584] Successfully activated service 'org.a11y.Bus'\n",
-        "tested_at": "2026-12-28T16:34:01Z",
+        "stderr_tail": "dbus-daemon[3599]: [session uid=1002 pid=3599] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3603 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3599]: [session uid=1002 pid=3599] Successfully activated service 'org.a11y.Bus'\n",
+        "tested_at": "2026-12-28T17:32:48Z",
         "verdict": "launched",
         "windows": [
           "Obsidian"
@@ -77,42 +77,42 @@
         "bound_without_listening": [
           {
             "address": "0.0.0.0",
-            "port": 19332,
+            "port": 16281,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 19637,
+            "port": 16581,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 23772,
+            "port": 21915,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 40200,
+            "port": 28123,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 43828,
+            "port": 51023,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 63250,
+            "port": 52554,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 7747,
+            "port": 64476,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 8183,
+            "port": 65107,
             "scope": "the network"
           }
         ],
@@ -191,7 +191,52 @@
           "paths given relative to an already opened folder, unless the path itself is telling",
           "services started for it over D-Bus (they are outside the trace)"
         ],
-        "syscalls_read": 3576
+        "syscalls_read": 3602
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "bundled_libs": {
+      "data": {
+        "count": 9,
+        "libraries": [
+          {
+            "name": "libXss",
+            "version": "1"
+          },
+          {
+            "name": "libXtst",
+            "version": "6"
+          },
+          {
+            "name": "libappindicator",
+            "version": "1"
+          },
+          {
+            "name": "libffmpeg",
+            "version": null
+          },
+          {
+            "name": "libgconf-2",
+            "version": "4"
+          },
+          {
+            "name": "libindicator",
+            "version": "7"
+          },
+          {
+            "name": "libnotify",
+            "version": "4"
+          },
+          {
+            "name": "libvk_swiftshader",
+            "version": null
+          },
+          {
+            "name": "libvulkan",
+            "version": "1"
+          }
+        ]
       },
       "schema": 1,
       "status": "ok"
@@ -613,32 +658,29 @@
           "raw.githubusercontent.com",
           "redirector.gvt1.com",
           "releases.obsidian.md",
-          "rr2---sn-2op5q5-52.gvt1.com"
+          "rr1---sn-q4fzenlz.gvt1.com"
         ],
         "exit_code": null,
         "extra_args": "--no-sandbox",
         "files_deleted": [
-          "~/.cache/fontconfig/ (41 files)",
+          "~/.cache/fontconfig/ (39 files)",
           "~/.config/obsidian/ (1 file)",
           "~/.local/share/pki/ (2 files)"
         ],
         "files_written": [
-          "/var/cache/fontconfig/ (3 files)",
-          "~/.cache/fontconfig/ (53 files)",
+          "/var/cache/fontconfig/ (5 files)",
+          "~/.cache/fontconfig/ (51 files)",
           "~/.cache/mesa_shader_cache/ (7 files)",
-          "~/.config/obsidian/ (72 files)",
-          "~/.fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-12",
+          "~/.config/obsidian/ (71 files)",
           "~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12",
-          "~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12",
-          "~/.fontconfig/57e423e26b20ab21d0f2f29c145174c3-le64.cache-12",
           "~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12",
           "~/.local/share/pki/ (5 files)"
         ],
         "observed_seconds": 41,
         "outbound_connections": [
-          "142.251.163.138:443",
-          "172.67.74.64:443",
-          "173.194.7.98:443",
+          "104.26.1.147:443",
+          "142.251.116.102:443",
+          "172.217.155.166:443",
           "185.199.109.133:443"
         ],
         "processes_started": [
@@ -863,14 +905,14 @@
     },
     "leftovers": {
       "data": {
-        "bytes": 4409902,
+        "bytes": 4409879,
         "changed": [],
         "files": 104,
         "folders": 41,
         "group_count": 5,
         "groups": [
           {
-            "bytes": 1313361,
+            "bytes": 1313343,
             "files": 7,
             "folders": 6,
             "path": "~/.cache/mesa_shader_cache"
@@ -882,13 +924,13 @@
             "path": "~/.cache/fontconfig"
           },
           {
-            "bytes": 19,
+            "bytes": 20,
             "files": 2,
             "folders": 1,
             "path": "/tmp/scoped_dirXXXXXX"
           },
           {
-            "bytes": 2849311,
+            "bytes": 2849305,
             "files": 68,
             "folders": 28,
             "path": "~/.config/obsidian"
@@ -1100,7 +1142,7 @@
           {
             "address": null,
             "connections": 1,
-            "host": "rr2---sn-2op5q5-52.gvt1.com",
+            "host": "rr1---sn-q4fzenlz.gvt1.com",
             "name_from": "dns",
             "port": 443,
             "protocol": "quic",
@@ -1111,7 +1153,7 @@
           {
             "address": null,
             "connections": 1,
-            "host": "rr2---sn-2op5q5-52.gvt1.com",
+            "host": "rr1---sn-q4fzenlz.gvt1.com",
             "name_from": "sni",
             "port": 443,
             "protocol": "tls",
@@ -1124,7 +1166,7 @@
           "raw.githubusercontent.com",
           "redirector.gvt1.com",
           "releases.obsidian.md",
-          "rr2---sn-2op5q5-52.gvt1.com"
+          "rr1---sn-q4fzenlz.gvt1.com"
         ],
         "http_requests": [],
         "tracker_list": {
@@ -1441,16 +1483,16 @@
     },
     "startup": {
       "data": {
-        "cpu_seconds": 0.8,
+        "cpu_seconds": 1.04,
         "cpus": 4,
         "exit_code": null,
         "extra_args": "--no-sandbox",
-        "first_window_ms": 797,
+        "first_window_ms": 1399,
         "observed_seconds": 40,
         "packages": [],
         "peak_processes": 7,
-        "peak_pss_bytes": 344727552,
-        "peak_rss_bytes": 808984576,
+        "peak_pss_bytes": 347169792,
+        "peak_rss_bytes": 815333376,
         "poll_ms": 100,
         "verdict": "launched",
         "window": {
@@ -1461,7 +1503,7 @@
         "windows": [
           {
             "height": 650,
-            "ms": 797,
+            "ms": 1399,
             "title": "Obsidian",
             "width": 800
           }
@@ -1704,38 +1746,27 @@
     },
     "wayland": {
       "data": {
-        "compositor": "weston 13.0.0",
-        "exit_code": null,
-        "packages": [],
-        "result": "native",
-        "stderr_tail": "[4650:1228/163642.286456:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Invalid argument (22)\n[4686:1228/163643.264750:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Success (0)\n",
-        "windows": [
-          {
-            "app_id": "md.obsidian.Obsidian",
-            "title": "Obsidian"
-          }
-        ],
-        "xwayland": null
+        "error": "the job produced no output"
       },
       "schema": 1,
-      "status": "ok"
+      "status": "error"
     }
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.16.2-f864abc0c824-e23c275.tar.zst",
+    "asset": "1.16.2-f864abc0c824-87c1307.tar.zst",
     "release": "evidence-obsidian"
   },
   "record_schema": 1,
   "release_published_at": "2026-12-22T21:52:36Z",
   "release_tag": "v1.16.2",
-  "run_id": "52337397470",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52337397470",
+  "run_id": "52347903571",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52347903571",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5",
   "size_bytes": 134831776,
   "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.AppImage",
-  "tested_at": "2026-12-28T16:31:11Z",
+  "tested_at": "2026-12-28T17:29:53Z",
   "trigger": "pr",
   "verdict": "launched"
 }
