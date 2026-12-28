@@ -1,15 +1,36 @@
 {
   "analyser_major": 1,
   "analyser_ref": "refs/pull/1/merge",
-  "analyser_version": "d51e8e71e0432a295dd2de6a6fd4d6bb53b6c957",
+  "analyser_version": "fe79fd3a3ed1a7551b440a865642ac064e3b8e26",
   "app": "xournalpp",
   "app_version": "1.3.8",
   "arch": "x86_64",
   "checks": {
+    "arm": {
+      "data": {
+        "exit_code": null,
+        "libs_not_found": [
+          "libGLX.so.1",
+          "libjack.so.0"
+        ],
+        "runner_image": "ubuntu24-arm64 20261213.212.1 aarch64",
+        "screenshot": true,
+        "sha256": "b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441",
+        "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage",
+        "stderr_tail": "",
+        "tested_at": "2026-12-28T14:45:34Z",
+        "verdict": "error-dialog",
+        "windows": [
+          "Crash report"
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "deps": {
       "data": {
         "baseline": "ubuntu-24.04.5.1-desktop-amd64.manifest",
-        "method": "readelf DT_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not seen.",
+        "method": "readelf DT_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: optional_at_runtime has the ones the app looked for during the run.",
         "missing": [
           {
             "appimage_excludelist": true,
@@ -63,9 +84,65 @@
           "unknown": []
         },
         "nix_only_missing": [],
+        "optional_at_runtime": {
+          "libraries": [
+            {
+              "appimage_excludelist": false,
+              "providers": {
+                "arch": [],
+                "fedora": [],
+                "nix": [],
+                "ubuntu-24.04": []
+              },
+              "soname": "libGLX.so.1"
+            }
+          ],
+          "remedies": [
+            {
+              "checked": "looked up with nix-locate",
+              "command": null,
+              "id": "nix",
+              "label": "Nix, any distro (appimage-run)",
+              "notes": [
+                "no nixpkgs package found for libGLX.so.1"
+              ],
+              "packages": []
+            },
+            {
+              "checked": "packages resolved from the Ubuntu archive Contents index",
+              "command": null,
+              "id": "ubuntu-24.04",
+              "label": "Ubuntu 24.04, Mint 22, Pop!_OS (apt)",
+              "notes": [
+                "no Ubuntu package ships libGLX.so.1"
+              ],
+              "packages": []
+            },
+            {
+              "checked": "queried in the archlinux:latest container",
+              "command": null,
+              "id": "arch",
+              "label": "Arch, Manjaro (pacman)",
+              "notes": [
+                "no arch package ships libGLX.so.1"
+              ],
+              "packages": []
+            },
+            {
+              "checked": "queried in the fedora:latest container",
+              "command": null,
+              "id": "fedora",
+              "label": "Fedora (dnf)",
+              "notes": [
+                "no fedora package ships libGLX.so.1"
+              ],
+              "packages": []
+            }
+          ]
+        },
         "remedies": [
           {
-            "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)",
+            "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 463-path closure)",
             "command": "nix run nixpkgs#appimage-run -- ./xournalpp-1.3.8-x86_64.AppImage",
             "id": "nix",
             "label": "Nix, any distro (appimage-run)",
@@ -75,7 +152,7 @@
             "packages": []
           },
           {
-            "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)",
+            "checked": "20 of 20 libraries it links against found in appimage-run's environment (its 463-path closure)",
             "command": null,
             "id": "nixos",
             "label": "NixOS configuration",
@@ -117,7 +194,120 @@
             ]
           }
         ],
-        "schema": 1
+        "schema": 2
+      },
+      "schema": 2,
+      "status": "ok"
+    },
+    "distros": {
+      "data": {
+        "distros": {
+          "arch": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "archlinux@sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libd3d12.so"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Arch Linux",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Unsaved Document - Xournal++"
+            ]
+          },
+          "debian-12": {
+            "exit_code": null,
+            "glibc": "2.36",
+            "image": "debian@sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libd3d12.so"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Debian GNU/Linux 12 (bookworm)",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Unsaved Document - Xournal++"
+            ]
+          },
+          "fedora": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "fedora@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libd3d12.so"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Fedora Linux 45 (Container Image)",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Unsaved Document - Xournal++"
+            ]
+          },
+          "opensuse-tumbleweed": {
+            "exit_code": null,
+            "glibc": "2.44",
+            "image": "opensuse/tumbleweed@sha256:d194805acb28673d81db69397762d863b3d790fccf83933ad81905d98379ad30",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libd3d12.so",
+              "libnss_nis.so.2"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "openSUSE Tumbleweed",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Unsaved Document - Xournal++"
+            ]
+          },
+          "ubuntu-22.04": {
+            "exit_code": null,
+            "glibc": "2.35",
+            "image": "ubuntu@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libd3d12.so"
+            ],
+            "loader_error": null,
+            "missing_libs": [],
+            "os": "Ubuntu 22.04.5 LTS",
+            "stderr_tail": "",
+            "verdict": "launched",
+            "windows": [
+              "Unsaved Document - Xournal++"
+            ]
+          },
+          "ubuntu-24.04": {
+            "exit_code": null,
+            "glibc": "2.39",
+            "image": "ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+            "libs_not_found": [
+              "libGLX.so.1",
+              "libjack.so.0"
+            ],
+            "loader_error": "error while loading shared libraries: libjack.so.0: cannot open shared object file",
+            "missing_libs": [
+              "libjack.so.0"
+            ],
+            "os": "Ubuntu 24.04.5 LTS",
+            "stderr_tail": "",
+            "verdict": "missing-libs",
+            "windows": [
+              "Crash report"
+            ]
+          }
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -125,8 +315,9 @@
     "dynamic": {
       "data": {
         "dns_lookups": [
-          "glb-p4a577-public-internal.githubapp.com",
-          "hosted-compute-request-orchestrator-prod-eus-01.githubapp.com"
+          "glb-2a3c35-public-internal.githubapp.com",
+          "hosted-compute-request-orchestrator-prod-iad-02.githubapp.com",
+          "ip-10-0-140-58.ec2.internal"
         ],
         "exit_code": null,
         "extra_args": null,
@@ -139,11 +330,11 @@
           "$APPDIR/AppRun.wrapped",
           "$APPDIR/usr/bin/xournalpp",
           "/usr/bin/bash",
-          "/usr/bin/cut",
           "/usr/bin/dbus-send",
           "/usr/bin/dirname",
           "/usr/bin/gsettings",
-          "/usr/bin/readlink"
+          "/usr/bin/readlink",
+          "/usr/bin/tail"
         ],
         "stderr_tail": "",
         "windows": [
@@ -157,16 +348,117 @@
       "schema": 1,
       "status": "ok"
     },
+    "fuse": {
+      "data": {
+        "extract_and_run": {
+          "error": null,
+          "exit_code": null,
+          "mounted": false,
+          "started": true,
+          "verdict": "error-dialog",
+          "windows": [
+            "Crash report"
+          ]
+        },
+        "runtime": {
+          "commit": "75849dc",
+          "loads_libfuse2": false,
+          "needed": [],
+          "size_bytes": 944632,
+          "supports_extract_and_run": true,
+          "type": "static"
+        },
+        "with_libfuse2": null,
+        "without_libfuse2": {
+          "error": null,
+          "exit_code": null,
+          "mounted": true,
+          "started": true,
+          "verdict": "error-dialog",
+          "windows": [
+            "Crash report"
+          ]
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "oldest": {
+      "data": {
+        "oldest": {
+          "debian": "12",
+          "fedora": "36",
+          "rhel": "10",
+          "ubuntu": "22.04"
+        },
+        "symbols": {
+          "CXXABI": {
+            "bundled": false,
+            "files": 2,
+            "needed_by": [
+              "usr/bin/xournalpp",
+              "usr/bin/xournalpp-thumbnailer"
+            ],
+            "version": "1.3.13"
+          },
+          "GLIBC": {
+            "bundled": false,
+            "files": 4,
+            "needed_by": [
+              "usr/bin/xournalpp",
+              "usr/bin/xournalpp-thumbnailer",
+              "usr/lib/libcairo.so.2",
+              "usr/lib/libpoppler.so.118"
+            ],
+            "version": "2.35"
+          },
+          "GLIBCXX": {
+            "bundled": false,
+            "files": 1,
+            "needed_by": [
+              "usr/bin/xournalpp"
+            ],
+            "version": "3.4.30"
+          }
+        },
+        "table": "2026-12-28",
+        "toolkits": [
+          {
+            "bundled": true,
+            "major": 3,
+            "toolkit": "gtk"
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "remedy": {
       "data": {
         "packages": [
           "libjack-jackd2-0"
         ],
         "screenshot": true,
-        "tested_at": "2026-12-01T07:29:16Z",
+        "tested_at": "2026-12-28T14:47:54Z",
         "verdict": "launched",
         "windows": [
           "Unsaved Document - Xournal++"
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "runtime_libs": {
+      "data": {
+        "not_found": [
+          {
+            "how": "dlopen",
+            "soname": "libGLX.so.1"
+          },
+          {
+            "how": "linked",
+            "soname": "libjack.so.0"
+          }
         ]
       },
       "schema": 1,
@@ -308,23 +600,44 @@
       },
       "schema": 1,
       "status": "ok"
+    },
+    "wayland": {
+      "data": {
+        "compositor": "weston 13.0.0",
+        "exit_code": 1,
+        "packages": [
+          "libjack-jackd2-0"
+        ],
+        "result": "needs-xwayland",
+        "stderr_tail": "\n(AppRun.wrapped:4517): Gtk-WARNING **: 14:47:50.911: cannot open display: \n",
+        "windows": [],
+        "xwayland": {
+          "exit_code": null,
+          "verdict": "launched",
+          "windows": [
+            "Unsaved Document - Xournal++"
+          ]
+        }
+      },
+      "schema": 1,
+      "status": "ok"
     }
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.3.8-fda3587ace55-d51e8e7.tar.zst",
+    "asset": "1.3.8-fda3587ace55-fe79fd3.tar.zst",
     "release": "evidence-xournalpp"
   },
   "record_schema": 1,
   "release_published_at": "2026-09-26T06:23:53Z",
   "release_tag": "v1.3.8",
-  "run_id": "46598160195",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/46598160195",
-  "runner_image": "ubuntu24 20261122.23.1",
+  "run_id": "52317798197",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52317798197",
+  "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
   "size_bytes": 40053240,
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
-  "tested_at": "2026-12-01T07:25:14Z",
+  "tested_at": "2026-12-28T14:42:34Z",
   "trigger": "pr",
   "verdict": "error-dialog"
 }

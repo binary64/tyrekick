@@ -1,10 +1,64 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-01T07:25:14Z · [run log](https://github.com/binary64/tyrekick/actions/runs/46598160195)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T14:42:34Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52317798197)
 
-<sub>Analyser d51e8e7 (major 1) · ubuntu-24.04-xvfb · 1 record in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser fe79fd3 (major 1) · ubuntu-24.04-xvfb · 5 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
+
+## Will it run on my distro?
+
+| Debian 12 | Ubuntu 22.04 | Ubuntu 24.04 | Fedora | Arch | openSUSE TW |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| ✅ | ✅ | ❌ | ✅ | ✅ | ✅ |
+
+- **Debian 12**: launched (Unsaved Document - Xournal++)
+- **Ubuntu 22.04**: launched (Unsaved Document - Xournal++)
+- **Ubuntu 24.04**: missing-libs (error while loading shared libraries: libjack.so.0: cannot open shared object file)
+- **Fedora**: launched (Unsaved Document - Xournal++)
+- **Arch**: launched (Unsaved Document - Xournal++)
+- **openSUSE TW**: launched (Unsaved Document - Xournal++)
+
+<sub>Run once per distro in a clean container with a like-for-like set of desktop libraries, all of which that distro's default GNOME desktop installs ([exact packages](../../data/desktop-baseline.json)). Unpacked first, so FUSE plays no part here.</sub>
+
+## Oldest system that has what it needs
+
+**Debian 12 · Ubuntu 22.04 · Fedora 36 · RHEL 10**
+
+| Needs | Newest version asked for | Asked for by |
+| --- | --- | --- |
+| libc.so.6 | `GLIBC_2.35` | `usr/bin/xournalpp` and 3 more |
+| libstdc++.so.6 | `GLIBCXX_3.4.30` | `usr/bin/xournalpp` |
+| libstdc++.so.6 | `CXXABI_1.3.13` | `usr/bin/xournalpp` and 1 more |
+
+Links against GTK 3 (bundled, so no limit).
+
+<sub>From the symbol versions of every bundled ELF, against what each release ships ([table](../../data/distro-versions.json), measured 2026-12-28, starting at Debian 10, Ubuntu 18.04, Fedora 36 and RHEL 8). If only a side tool needs the newest version, the main program may start on something older; other missing libraries can still stop it.</sub>
+
+## Double-click test (FUSE)
+
+Runtime: static, brings its own FUSE code.
+
+- ✅ Starts without libfuse2 installed
+- ✅ `--appimage-extract-and-run` works, no FUSE needed
+
+<sub>Ubuntu 24.04 with fuse3. "Starts" means the runtime mounted or unpacked the app and began running it; whether a window appears is tested above.</sub>
+
+## Wayland
+
+⚠️ Needs XWayland: no window on pure Wayland, launches through X11
+
+<sub>Tested under weston 13.0.0, headless, with the missing libraries installed first (libjack-jackd2-0).</sub>
+
+## ARM (aarch64)
+
+❌ error-dialog: Crash report
+
+Libraries it looked for and didn't find: `libGLX.so.1`, `libjack.so.0`
+
+![on ARM](arm-screenshot.png)
+
+<sub>`https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage`, sha256 `b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441`, on ubuntu24-arm64 20261213.212.1 aarch64.</sub>
 
 ## The file
 
@@ -25,8 +79,9 @@ Exit code: `None` (empty = still running when stopped)
 
 **DNS lookups**
 
-- `glb-p4a577-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-prod-eus-01.githubapp.com`
+- `glb-2a3c35-public-internal.githubapp.com`
+- `hosted-compute-request-orchestrator-prod-iad-02.githubapp.com`
+- `ip-10-0-140-58.ec2.internal`
 
 **Outbound connections**
 
@@ -38,11 +93,11 @@ _none seen_
 - `$APPDIR/AppRun.wrapped`
 - `$APPDIR/usr/bin/xournalpp`
 - `/usr/bin/bash`
-- `/usr/bin/cut`
 - `/usr/bin/dbus-send`
 - `/usr/bin/dirname`
 - `/usr/bin/gsettings`
 - `/usr/bin/readlink`
+- `/usr/bin/tail`
 
 **Files written outside the app**
 
@@ -83,7 +138,7 @@ sudo apt install libjack-jackd2-0
 nix run nixpkgs#appimage-run -- ./xournalpp-1.3.8-x86_64.AppImage
 ```
 - libjack.so.0 comes from libjack2, already in appimage-run's environment
-<sub>20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)</sub>
+<sub>20 of 20 libraries it links against found in appimage-run's environment (its 463-path closure)</sub>
 
 **NixOS configuration**
 
@@ -94,7 +149,7 @@ programs.appimage = {
 };
 ```
 - then run ./xournalpp-1.3.8-x86\_64.AppImage directly
-<sub>20 of 20 libraries it links against found in appimage-run's environment (its 459-path closure)</sub>
+<sub>20 of 20 libraries it links against found in appimage-run's environment (its 463-path closure)</sub>
 
 **Fedora (dnf)**
 
@@ -110,4 +165,10 @@ sudo pacman -S --needed jack2
 ```
 <sub>queried in the archlinux:latest container</sub>
 
-<sub>readelf DT\_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not seen.</sub>
+## Optional at runtime
+
+While running, it also tried to load `libGLX.so.1` and didn't find it anywhere. If the app works, you only need these for optional features.
+
+No distro we look at packages `libGLX.so.1`.
+
+<sub>readelf DT\_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: optional\_at\_runtime has the ones the app looked for during the run.</sub>
