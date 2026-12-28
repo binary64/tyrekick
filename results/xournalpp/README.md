@@ -1,8 +1,8 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T15:16:05Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52323835104)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T15:43:44Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52328828989)
 
-<sub>Analyser 675f607 (major 1) · ubuntu-24.04-xvfb · 6 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser f7afc3a (major 1) · ubuntu-24.04-xvfb · 7 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -79,8 +79,9 @@ Exit code: `None` (empty = still running when stopped)
 
 **DNS lookups**
 
-- `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-gccus02-02.githubapp.com`
+- `glb-p4a577-public-internal.githubapp.com`
+- `hosted-compute-request-orchestrator-prod-eus-01.githubapp.com`
+- `ip-10-0-135-101.us-west-2.compute.internal`
 
 **Outbound connections**
 
@@ -254,3 +255,179 @@ _Skipped: not an Electron app (no Electron binary found)_
 </details>
 
 <sub>A missing canary or FORTIFY can be normal: a small library may have nothing to protect, and Rust and Go code doesn't use them.</sub>
+
+## Packaging
+
+How the AppImage is put together, read from the file without running it.
+
+### Packaging tool
+
+- Runtime: type2-runtime (the current static one), build `75849dc`
+- Made with: appimagetool (digest written into the runtime), linuxdeploy (AppRun says so), linuxdeploy-plugin-gettext (file in apprun-hooks), linuxdeploy-plugin-gtk (file in apprun-hooks)
+- Desktop file keys: `X-AppImage-Version=1.3.8`
+
+### Desktop integration
+
+- Desktop file `com.github.xournalpp.xournalpp.desktop`: ✅ desktop-file-validate: no problems
+- ✅ Icon `com.github.xournalpp.xournalpp` in the hicolor theme: SVG
+- ✅ `.DirIcon` (the file manager thumbnail): SVG
+- AppStream metadata `usr/share/metainfo/com.github.xournalpp.xournalpp.appdata.xml`: ✅ appstreamcli: 2 notes
+  - info: com.github.xournalpp.xournalpp:47: developer-name-tag-deprecated
+  - info: com.github.xournalpp.xournalpp:~: developer-info-missing
+
+### Update information
+
+- Update information: `gh-releases-zsync|xournalpp|xournalpp|latest|xournalpp-*x86_64.AppImage.zsync`
+- ✅ The `.zsync` file it points to exists (release v1.3.8)
+  - `https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage.zsync`
+
+### What takes up the space
+
+144.7 MB in 739 files, unpacked.
+
+| Component | Size | Share |
+| --- | ---: | ---: |
+| GTK and GNOME libraries | 61.7 MB | 42.6% |
+| Other libraries | 40.2 MB | 27.8% |
+| ICU data and libraries | 31.7 MB | 21.9% |
+| The app itself and everything else | 7.0 MB | 4.9% |
+| Translations | 2.6 MB | 1.8% |
+| Icons, docs and other shared data | 1.5 MB | 1.0% |
+
+What could go (estimates, unpacked):
+
+- Duplicate files: 29.0 MB in 28 groups; the image already stores identical files once, so the download wouldn't shrink
+- Debug information and symbol tables (`strip`): 0.0 kB
+- Translations other than English: 2.6 MB
+
+<details><summary>Largest duplicates</summary>
+
+- 3 × 11.0 MB: `usr/lib/librsvg-2.so`, `usr/lib/librsvg-2.so.2`, `usr/lib/librsvg-2.so.2.48.0`
+- 3 × 2.0 MB: `usr/lib/libgio-2.0.so`, `usr/lib/libgio-2.0.so.0`, `usr/lib/libgio-2.0.so.0.7200.4`
+- 3 × 0.4 MB: `usr/lib/libpango-1.0.so`, `usr/lib/libpango-1.0.so.0`, `usr/lib/libpango-1.0.so.0.5000.6`
+- 3 × 0.4 MB: `usr/lib/libgobject-2.0.so`, `usr/lib/libgobject-2.0.so.0`, `usr/lib/libgobject-2.0.so.0.7200.4`
+- 3 × 0.2 MB: `usr/lib/libgdk_pixbuf-2.0.so`, `usr/lib/libgdk_pixbuf-2.0.so.0`, `usr/lib/libgdk_pixbuf-2.0.so.0.4200.8`
+- 3 × 0.1 MB: `usr/lib/libpangoft2-1.0.so`, `usr/lib/libpangoft2-1.0.so.0`, `usr/lib/libpangoft2-1.0.so.0.5000.6`
+- 4 × 0.1 MB: `usr/share/doc/libgssapi-krb5-2/copyright`, `usr/share/doc/libk5crypto3/copyright`, `usr/share/doc/libkrb5-3/copyright`, `usr/share/doc/libkrb5support0/copyright`
+- 3 × 0.1 MB: `usr/lib/libpangocairo-1.0.so`, `usr/lib/libpangocairo-1.0.so.0`, `usr/lib/libpangocairo-1.0.so.0.5000.6`
+- 3 × 0.1 MB: `usr/share/doc/libpango-1.0-0/copyright`, `usr/share/doc/libpangocairo-1.0-0/copyright`, `usr/share/doc/libpangoft2-1.0-0/copyright`
+- 11 × 4.2 kB: `usr/share/icons/hicolor/scalable/mimetypes/application-x-xojpp.svg`, `usr/share/icons/hicolor/scalable/mimetypes/application-x-xopp.svg`, `usr/share/icons/hicolor/scalable/mimetypes/application-x-xopt.svg`, `usr/share/icons/hicolor/scalable/mimetypes/gnome-mime-application-x-xopp.svg`, `usr/share/icons/hicolor/scalable/mimetypes/gnome-mime-application-x-xopt.svg`
+
+</details>
+
+### Licences
+
+- The app: `GPL-2.0` (from `usr/share/metainfo/com.github.xournalpp.xournalpp.appdata.xml`)
+- Bundled with it: 97 licence statements recognised: MIT (30), BSD-3-Clause (24), LGPL-2.1-or-later (18), GPL-2.0-or-later (15), HPND (13), LGPL-2.0-or-later (12), GPL-2.0 (5), GPL-2.0 WITH exception (5), GPL-2.0-or-later WITH exception (5), ISC (5), Apache-2.0 (4), GPL-3.0 (4) and 20 more licences
+
+<details><summary>All of them</summary>
+
+- `libatk-bridge2.0-0`: LGPL-2.0-or-later
+- `libatk1.0-0`: LGPL-2.0-or-later
+- `libatspi2.0-0`: LGPL-2.0-or-later
+- `libavahi-client3`: BSD-3-Clause, GPL-2.0, LGPL-2.0-or-later
+- `libavahi-common3`: BSD-3-Clause, GPL-2.0, LGPL-2.0-or-later
+- `libblkid1`: GPL-2.0-or-later
+- `libbrotli1`: MIT
+- `libbsd0`: BSD-3-Clause
+- `libcairo-gobject2`: HPND, LGPL-2.1, MPL-1.1
+- `libcairo2`: HPND, LGPL-2.1, MPL-1.1
+- `libcolord2`: GPL-2.0-or-later
+- `libcups2`: Apache-2.0-with-GPL2-LGPL2-Exception
+- `libdatrie1`: LGPL-2.1-or-later
+- `libdb5.3`: BSD-3-Clause, Sleepycat
+- `libdeflate0`: MIT
+- `libepoxy0`: MIT
+- `libfcitx-gclient1`: GPL-2.0-or-later
+- `libfcitx-utils0`: GPL-2.0-or-later
+- `libfcitx5gclient2`: LGPL-2.1-or-later
+- `libffi8`: GPL-2.0-or-later, MIT
+- `libflac8`: GPL-2.0-or-later, LGPL-2.1-or-later
+- `libgcin`: LGPL-2.1
+- `libgcroots0`: BSD-3-Clause
+- `libgcrypt20`: BSD-3-Clause, GPL-2.0 WITH exception, GPL-2.0-or-later WITH exception, LGPL-2.1-or-later, MIT
+- `libgdk-pixbuf-2.0-0`: CC0-1.0, LGPL-2.0-or-later, LGPL-2.1-or-later
+- `libglib2.0-0`: GPL-2.0-or-later, LGPL-2.0-or-later, MIT
+- `libgnutls30`: Apache-2.0, BSD-3-Clause, GPL-2.0-or-later, GPL-3.0, GPL-3.0-or-later, ISC, LGPL-2.1, LGPL-2.1-or-later, LGPL-3.0-or-later, MIT
+- `libgraphite2-3`: GPL-2.0-or-later, LGPL-2.1-or-later, MPL-1.1
+- `libgssapi-krb5-2`: BSD-3-Clause, GPL-2.0 WITH exception, GPL-2.0-or-later WITH exception, ISC, MIT
+- `libgtk-3-0`: LGPL-2.0-or-later, LGPL-2.1-or-later, MIT
+- `libgtksourceview-4-0`: LGPL-2.1-or-later
+- `libhogweed6`: GPL-2.0-or-later, LGPL-3.0-or-later
+- `libibus-1.0-5`: LGPL-2.1-or-later
+- `libicu70`: MIT
+- `libidn2-0`: GPL-3.0-or-later
+- `libjbig0`: GPL-2.0-or-later
+- `libjpeg-turbo8`: JPEG
+- `libk5crypto3`: BSD-3-Clause, GPL-2.0 WITH exception, GPL-2.0-or-later WITH exception, ISC, MIT
+- `libkrb5-3`: BSD-3-Clause, GPL-2.0 WITH exception, GPL-2.0-or-later WITH exception, ISC, MIT
+- `libkrb5support0`: BSD-3-Clause, GPL-2.0 WITH exception, GPL-2.0-or-later WITH exception, ISC, MIT
+- `liblcms2-2`: MIT
+- `liblua5.3-0`: MIT
+- `liblz4-1`: BSD-2-Clause
+- `libmd0`: BSD-3-Clause
+- `libmount1`: GPL-2.0-or-later
+- `libnettle8`: GPL-2.0-or-later, LGPL-3.0-or-later
+- `libnspr4`: MPL-2.0
+- `libnss3`: MPL-2.0
+- `libogg0`: BSD-3-Clause
+- `libopenjp2-7`: BSD-2-Clause, BSD-3-Clause, LIBPNG, LIBTIFF, LIBTIFF-GLARSON, LIBTIFF-PIXAR, MIT, Zlib, public-domain
+- `libopus0`: BSD-3-Clause
+- `libp11-kit0`: BSD-3-Clause
+- `libpango-1.0-0`: LGPL-2.0-or-later, LGPL-2.1-or-later
+- `libpangocairo-1.0-0`: LGPL-2.0-or-later, LGPL-2.1-or-later
+- `libpangoft2-1.0-0`: LGPL-2.0-or-later, LGPL-2.1-or-later
+- `libpcre2-8-0`: BSD-3-Clause
+- `libpixman-1-0`: MIT
+- `libpng16-16`: libpng
+- `libpoppler-glib8`: GPL-2.0, GPL-3.0
+- `libpoppler118`: GPL-2.0, GPL-3.0
+- `libportaudio2`: MIT
+- `libportaudiocpp0`: MIT
+- `libqpdf28`: Apache-2.0, MIT
+- `librsvg2-2`: LGPL-2.0-or-later
+- `libsndfile1`: LGPL-2.1-or-later
+- `libssl3`: Apache-2.0
+- `libsystemd0`: LGPL-2.1-or-later
+- `libtasn1-6`: GPL-3.0, GPL-3.0-or-later, LGPL-2.1-or-later
+- `libthai0`: LGPL-2.1-or-later
+- `libtiff5`: Hylafax
+- `libudev1`: LGPL-2.1-or-later
+- `libuim-scm0`: BSD-3-Clause
+- `libuim8`: BSD-3-Clause
+- `libunistring2`: GPL-2.0-or-later, LGPL-3.0-or-later
+- `libvorbis0a`: BSD-3-Clause
+- `libvorbisenc2`: BSD-3-Clause
+- `libwayland-cursor0`: MIT
+- `libwayland-egl1`: MIT
+- `libwebp7`: Apache-2.0, BSD-3-Clause
+- `libxau6`: HPND
+- `libxcb-render0`: MIT
+- `libxcb-shm0`: MIT
+- `libxcomposite1`: HPND, MIT
+- `libxcursor1`: HPND
+- `libxdamage1`: HPND
+- `libxdmcp6`: HPND
+- `libxext6`: HPND, MIT
+- `libxfixes3`: HPND, MIT
+- `libxi6`: HPND, MIT
+- `libxinerama1`: HPND, MIT
+- `libxkbcommon0`: MIT
+- `libxml2`: MIT-1
+- `libxrandr2`: HPND
+- `libxrender1`: HPND
+- `libzip4`: BSD-3-Clause, GPL
+- `libzstd1`: BSD-3-Clause, GPL-2.0
+- `xournalpp`: GPL-2.0-or-later
+
+</details>
+
+<sub>Read from licence texts by their wording. Libraries bundled without one are not listed.</sub>
+
+### Development leftovers
+
+| Leftover | Files | Size | For example |
+| --- | ---: | ---: | --- |
+| Static libraries (`.a`) | 1 | 0.1 MB | `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a` |
+
+None found: programs and libraries with debug information; programs and libraries with a symbol table (not stripped); C and C++ headers; Python bytecode (`.pyc`); test folders; Git data.
