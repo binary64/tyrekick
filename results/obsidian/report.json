@@ -1746,10 +1746,21 @@
     },
     "wayland": {
       "data": {
-        "error": "the job produced no output"
+        "compositor": "weston 13.0.0",
+        "exit_code": null,
+        "packages": [],
+        "result": "native",
+        "stderr_tail": "[5163:1228/180015.180878:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Invalid argument (22)\n[5198:1228/180016.783274:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Success (0)\n",
+        "windows": [
+          {
+            "app_id": "md.obsidian.Obsidian",
+            "title": "Obsidian"
+          }
+        ],
+        "xwayland": null
       },
       "schema": 1,
-      "status": "error"
+      "status": "ok"
     }
   },
   "environment": "ubuntu-24.04-xvfb",

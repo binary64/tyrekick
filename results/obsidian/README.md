@@ -2,7 +2,7 @@
 
 **Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T17:29:53Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52347903571)
 
-<sub>Analyser 87c1307 (major 2) · ubuntu-24.04-xvfb · 6 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser 87c1307 (major 2) · ubuntu-24.04-xvfb · 7 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -45,7 +45,11 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 
 <sub>Ubuntu 24.04 with fuse3. "Starts" means the runtime mounted or unpacked the app and began running it; whether a window appears is tested above.</sub>
 
-<sub>Check `wayland`: error: the job produced no output</sub>
+## Wayland
+
+✅ Opens a native Wayland window: Obsidian
+
+<sub>Tested under weston 13.0.0, headless.</sub>
 
 ## ARM (aarch64)
 
