@@ -137,6 +137,11 @@ def make_record(a, registry):
     return record, pngs
 
 
+SECTIONS = {
+    "Security": "What was observed in one short run and in the files, and what was not checked. Not a verdict.",
+}
+
+
 def render_page(record, registry, has_shot, history_count):
     st = (record["checks"].get("static") or {}).get("data") or {}
     name = (st.get("desktop_entry") or {}).get("Name") or record["app"]
@@ -156,12 +161,23 @@ def render_page(record, registry, has_shot, history_count):
     ]
     if has_shot:
         lines += ["![screenshot](screenshot.png)", ""]
+    section = None
     for cname in sorted(registry, key=lambda n: (getattr(registry[n], "ORDER", 50), n)):
         env = record["checks"].get(cname)
         if not env:
             continue
+        # checks with SECTION share one "##" heading and get a "###" heading each
+        if getattr(registry[cname], "SECTION", None) != section:
+            section = getattr(registry[cname], "SECTION", None)
+            if section:
+                lines += [f"## {section}", "", SECTIONS.get(section, ""), ""]
+        if section:
+            lines += [f"### {getattr(registry[cname], 'TITLE', cname)}", ""]
         if env["status"] != "ok":
             why = env["data"].get("reason") or env["data"].get("error") or ""
+            if section:
+                lines += [f"_{'Skipped' if env['status'] == 'skipped' else 'Not checked, the check failed'}: {md.e(why)}_", ""]
+                continue
             lines += [f"<sub>Check `{md.e(cname)}`: {md.e(env['status'])}{': ' + md.e(why) if why else ''}</sub>", ""]
             continue
         renderer = getattr(registry[cname], "render", None)

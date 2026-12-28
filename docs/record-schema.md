@@ -123,6 +123,47 @@ failed, `windows` [{title, app_id}] seen by the compositor, `xwayland` (the seco
 file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Skipped when the deps check
 suggested no apt packages.
 
+### Security checks (schema 1)
+
+**`behaviour`** (phase `evidence`): `categories` {id: {seen, level `flag`/`info`, what, count,
+items}} with every category always present (`autostart_write`, `shell_startup_write`,
+`systemd_user_write`, `crontab`, `applications_write`, `ssh_read`, `browser_read`,
+`privilege_exec`, `listening`), `flagged` (ids seen with level `flag`), `listening`
+[{address, port (0 = picked by the system), scope}], `bound_without_listening` (mostly UDP),
+`canaries_planted`, `canaries_opened`, `disk_compared`, `syscalls_read`, `not_covered`.
+
+**`signature`** (phase `job`): `embedded` {signed, valid (null = could not be checked),
+fingerprint, note}, `key_history` {status, previous_version, previous_fingerprint} where
+status is `no-earlier-version`, `same-key`, `still-unsigned`, `newly-signed`,
+`signature-dropped`, `key-changed` or `unknown`, `checksum` {published (null = not checked),
+matches, sources [{source, algorithm, matches}], note}, `detached_signature_files`.
+
+**`sbom`** (phase `static`): `tool`, `package_count`, `kinds` {npm, deb, ...: count},
+`packages` [{name, version, kind}] (up to 300), `file` (in the evidence bundle).
+
+**`vulnerabilities`** (phase `job`): `tool`, `database_built`, `packages_checked`, `total`,
+`with_fix`, `severities` {critical, high, medium, low, negligible, unknown}, `top` (25)
+[{rank, id, cve, severity, package, version, fixed_in}]. Skipped when no package was recognised.
+Results change as the database grows, so compare them together with `database_built`.
+
+**`malware`** (phase `job`): `engine`, `database`, `database_date`, `signatures`,
+`files_scanned`, `errors`, `match_count`, `matches` [{file, signature}].
+
+**`virustotal`** (phase `job`): `known`; if known also `stats`, `detections`
+[{engine, result}], `first_submitted`, `last_analysed`.
+
+**`electron`** (phase `job`): `binary`, `electron`, `chromium`, `chromium_stable`
+{version, major} on the day of the test, `chromium_majors_behind`, `fuse_version`, `fuses`
+{name: on, off, removed, inherit}, `window_options` {option: {true, false (how often each is
+written in the JavaScript), files}}, `scripts_read`, `archives`, `archives_unreadable`.
+
+**`privileges`** (phase `static`): `setuid_setgid` [{path, mode, uid, gid, kind}],
+`setuid_setgid_count`, `capabilities` [{path, capabilities}] (null = present but not readable).
+
+**`hardening`** (phase `static`): `elf_files`; `pie`, `nx`, `canary`, `fortify` as {yes, of}
+(`of` counts only files the protection applies to); `relro` {full, partial, none}; `worst`
+[{rank, file, missing}].
+
 ## Evidence bundle
 
 `evidence.tar.zst`, made in the sandbox after the app has been stopped, uploaded by the
@@ -133,12 +174,15 @@ check reads, and never the AppImage or its extracted files (re-download from
 | Path | What |
 | --- | --- |
 | `run.json` | exit_code, elapsed, run_seconds, extra_args, appdir (the squashfs path used in the run, for path rewriting), home, tested_at, unpacked |
-| `trace/strace` | `strace -f -tt` of execve, connect, openat, unlink*, rename* |
+| `trace/strace` | `strace -f -tt` of execve, connect, bind, listen, open*, creat, unlink*, rename*, link*, symlink* |
 | `trace/stdout`, `trace/stderr` | the app's output |
 | `net.pcap`, `net.txt` | tcpdump capture (all interfaces, runner-wide) and its text rendering |
 | `windows.tsv` | xdotool: window id, title, geometry |
 | `home-files.tsv` | every file left in the sandbox home: path, size, mtime, type |
 | `readelf-dynamic.txt` | `readelf -dW` of every bundled x86-64 ELF (written by the `static` check) |
+| `canaries.txt` | sha256 and path of the fake private files planted before the run (they also appear in `home-files.tsv`; they are not the app's) |
+| `persistence-before.txt`, `persistence-after.txt` | sha256 and path of autostart, shell startup, systemd user, menu entry and crontab files |
+| `sbom.cdx.json` | CycloneDX package list (written by the `sbom` check) |
 | `screenshot.png` | the screen after the run |
 | … | anything a hook (`scripts/hooks/*-run.d/`) or a check (`ctx.add_evidence()`) adds |
 

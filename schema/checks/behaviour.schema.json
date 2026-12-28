@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "behaviour check data (schema 1)",
+  "description": "Comes from the job that ran the app, so the shapes the page relies on are enforced when publishing.",
+  "type": "object",
+  "required": [
+    "categories",
+    "flagged",
+    "listening",
+    "canaries_opened"
+  ],
+  "properties": {
+    "categories": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z_]{1,40}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "seen",
+          "level",
+          "what",
+          "count",
+          "items"
+        ],
+        "properties": {
+          "seen": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "flag",
+              "info"
+            ]
+          },
+          "what": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    },
+    "flagged": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]{1,40}$"
+      }
+    },
+    "listening": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "address",
+          "port",
+          "scope"
+        ],
+        "properties": {
+          "port": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "scope": {
+            "enum": [
+              "this computer only",
+              "the network"
+            ]
+          }
+        }
+      }
+    },
+    "canaries_planted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "canaries_opened": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_covered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

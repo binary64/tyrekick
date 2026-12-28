@@ -50,9 +50,9 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
    - takes a screenshot, lists the windows, then kills everything
    - runs the **static** checks (desktop entry, AppStream, Electron, AppRun kind, oldest
      Debian/Ubuntu/Fedora/RHEL that has the symbol versions it needs, every library a
-     bundled ELF links against that the AppImage doesn't ship) and the **evidence** checks
-     (windows, processes, DNS, connections, files written/deleted, libraries it looked for
-     and didn't find)
+     bundled ELF links against that the AppImage doesn't ship, package list, setuid files,
+     binary hardening) and the **evidence** checks (windows, processes, DNS, connections,
+     files written/deleted, libraries it looked for and didn't find, risky behaviour)
    - packs the raw evidence (strace, pcap, window list, file list, readelf output,
      screenshot) into `evidence.tar.zst`
 3. **job checks** (`job-checks.yml`), each on its own VM:
@@ -69,12 +69,33 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
      `--appimage-extract-and-run`, and if needed again with libfuse2
    - **wayland**: runs it under headless weston, with XWayland only if no native window appears
    - **arm**: the same sandbox on an ARM runner, if the yaml has `asset_aarch64`
+   - **security** (never runs the app): signature and published checksum, known
+     vulnerabilities (grype), ClamAV, Electron versions and settings
+   - **virustotal**: looks up the file's sha256, never uploads it. The only job with a
+     secret (`VT_API_KEY`); it doesn't touch the AppImage. Without the secret it's skipped
 4. **publish** (write access, never runs anything from the sandbox) treats the artifacts as
    untrusted data: only known check names, size and format limits, the record must pass the
    JSON Schema, every string is escaped. It uploads the evidence bundle, appends the record
    and updates the page and the table above.
 
 Fork PRs get the sandbox run and the artifact, but no write-back.
+
+## Security checks
+
+Each page has a **Security** section that says what was observed and what wasn't checked. It
+never gives a verdict: finding nothing in 40 seconds and a few databases proves little.
+
+| Check | Looks at | Limits |
+| --- | --- | --- |
+| Behaviour | autostart, shell startup files, systemd units, crontab, `~/.ssh`, browser profiles, listening sockets, sudo/pkexec. Fake SSH keys and browser profiles are planted so snooping shows | one short unattended run |
+| Signature and checksum | the embedded AppImage signature, whether the signing key changed since the previous version, checksums published with the release | the key comes from the file itself, so it doesn't prove who signed |
+| Packages and known vulnerabilities | syft builds a package list (also from inside Electron's asar), grype matches it | bundled `.so` files without package metadata can't be identified |
+| ClamAV, VirusTotal | signature scan of every file; hash lookup | miss new malware, can be wrong |
+| Electron | Electron and Chromium version against current stable, fuses, window options in the JavaScript | text matches only |
+| setuid, capabilities, hardening | file modes, PIE, RELRO, NX, stack canary, FORTIFY | a missing canary can be normal |
+
+`tests/canary/` holds a fixture that does the bad things on purpose. CI runs it through the
+real sandbox script and fails unless every one of them is reported.
 
 ## Records, history and evidence
 

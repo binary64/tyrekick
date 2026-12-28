@@ -1,0 +1,138 @@
+name: check-security
+
+# Four job checks that share one VM: signature, vulnerabilities, malware, electron
+# (checks/<name>.py). This job downloads and unpacks the AppImage but NEVER RUNS it.
+# Its parsers still read hostile files, so it gets a read-only token and no secrets.
+# Every scanner step may fail on its own: that check then records an error, the others go on.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    env:
+      WORK: /tmp/security
+      GRYPE_DB_CACHE_DIR: /tmp/grype-db
+      GRYPE_CHECK_FOR_APP_UPDATE: "false"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: ${{ fromJSON(inputs.ctx).result_artifact }}
+          path: ${{ runner.temp }}/result
+
+      - name: Today (the databases are cached per day)
+        id: today
+        run: echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/grype-db
+          key: grype-db-v6-${{ steps.today.outputs.date }}
+          restore-keys: grype-db-v6-
+
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/clamav-db
+          key: clamav-db-${{ steps.today.outputs.date }}
+          restore-keys: clamav-db-
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends squashfs-tools clamav clamav-freshclam gnupg >/dev/null
+          bash scripts/get-tool.sh grype
+
+      - name: Download and unpack (never run)
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: bash scripts/unpack.sh "$URL" "$SHA256" "$WORK"
+
+      - name: Match the package list against known vulnerabilities (grype)
+        continue-on-error: true
+        run: |
+          zstd -dcq "$RUNNER_TEMP/result/evidence.tar.zst" | tar -xO ./sbom.cdx.json | head -c 200000000 > "$RUNNER_TEMP/sbom.cdx.json"
+          grype db update -q
+          grype "sbom:$RUNNER_TEMP/sbom.cdx.json" -q -o json > "$RUNNER_TEMP/grype.json"
+
+      - name: Scan the unpacked files (ClamAV)
+        continue-on-error: true
+        run: |
+          sudo systemctl stop clamav-freshclam 2>/dev/null || true
+          # Ubuntu's AppArmor profile only lets freshclam use its own config and folder,
+          # so the cached copy goes in and out of there.
+          if [ -d /tmp/clamav-db ]; then
+            sudo find /tmp/clamav-db -maxdepth 1 -type f -exec install -o clamav -g clamav -m 644 -t /var/lib/clamav {} +
+          fi
+          sudo freshclam --stdout
+          rm -rf /tmp/clamav-db && mkdir /tmp/clamav-db
+          sudo find /var/lib/clamav -maxdepth 1 -type f ! -name '*.log' -exec install -o "$(id -un)" -m 644 -t /tmp/clamav-db {} +
+          clamscan --version --database=/tmp/clamav-db | tee "$RUNNER_TEMP/clamscan.version"
+          # exit code 1 = something matched, which is a result, not a failure
+          clamscan --recursive --infected --stdout --database=/tmp/clamav-db \
+            --max-filesize=2000M --max-scansize=2000M "$WORK/squashfs-root" > "$RUNNER_TEMP/clamscan.log" || [ $? = 1 ]
+          tail -n 12 "$RUNNER_TEMP/clamscan.log"
+
+      - name: Current stable Chromium
+        continue-on-error: true
+        run: |
+          curl -fsS --retry 3 --max-time 60 -o "$RUNNER_TEMP/chromium.json" \
+            'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Linux&num=1'
+
+      - name: Run the checks
+        if: ${{ !cancelled() }}
+        env:
+          CTX: ${{ inputs.ctx }}
+          GH_TOKEN: ${{ github.token }}   # read-only; raises the API limit for the release file list
+        run: |
+          printf '%s' "$CTX" > "$RUNNER_TEMP/meta.json"
+          for name in signature vulnerabilities malware electron; do
+            python3 scripts/run_checks.py --only "$name" --app "$WORK/app.AppImage" --root "$WORK/squashfs-root" \
+              --meta "$RUNNER_TEMP/meta.json" --results "$RUNNER_TEMP/result/checks" \
+              --param grype_json="$RUNNER_TEMP/grype.json" --param chromium_json="$RUNNER_TEMP/chromium.json" \
+              --param clamscan_log="$RUNNER_TEMP/clamscan.log" --param clamscan_version="$RUNNER_TEMP/clamscan.version" \
+              --out "check-out/$name"
+          done
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-signature
+          path: check-out/signature/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-vulnerabilities
+          path: check-out/vulnerabilities/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-malware
+          path: check-out/malware/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-electron
+          path: check-out/electron/
+          retention-days: 7
