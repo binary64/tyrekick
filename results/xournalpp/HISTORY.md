@@ -1,18 +1,18 @@
 # Xournal++: what changed between versions
 
-3 versions, 5 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
+3 versions, 6 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
 
 ## Since when?
 
 Things that were not right in at least one version. Only tested versions count.
 
 - ❌ **Launches on stock Ubuntu 24.04**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Launches on ubuntu-24.04 (container)**: broken in all 2 versions measured (1.3.7 to 1.3.8), no good version on record
-- ❌ **ARM build launches**: broken in all 2 versions measured (1.3.7 to 1.3.8), no good version on record
-- ❌ **Native Wayland window**: not there in all 2 versions measured (1.3.7 to 1.3.8), no good version on record
+- ❌ **Launches on ubuntu-24.04 (container)**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
+- ❌ **ARM build launches**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
+- ❌ **Native Wayland window**: not there in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
 - ❌ **libjack.so.0 on stock Ubuntu 24.04**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Embedded signature**: missing in all 2 versions measured (1.3.7 to 1.3.8), no good version on record
-- ❌ **Published checksum**: missing in all 2 versions measured (1.3.7 to 1.3.8), no good version on record
+- ❌ **Embedded signature**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
+- ❌ **Published checksum**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
 
 ## Trends
 
@@ -50,12 +50,26 @@ released 2026-08-09 · [newest run](https://github.com/binary64/tyrekick/actions
 Compared with 1.3.6. Both versions were tested by the same analyser version.
 
 - **Download size**: `40.0 MB` → `40.0 MB` (+12.3 kB, +0.0%)
-- **Programs started**: removed `/usr/bin/dbus-send`
+- **Unpacked size**: `144.3 MB` → `144.6 MB` (+300.4 kB, +0.2%)
+- **Programs started**: removed `/usr/bin/dbus-send`, `/usr/bin/tail`
 
-<sub>Not compared, no result for both versions: accessibility, arm, behaviour, bundled\_libs, clutter, desktop, distros, electron, fuse, hardening, leftovers, licences, malware, network, offline, oldest, packager, privileges, runtime\_libs, sbom, screenshot, signature, size, startup, updates, virustotal, vulnerabilities, wayland</sub>
+<details><summary>Other recorded changes (2)</summary>
+
+- **size.savings.duplicates**: `28961742` → `28987100`
+- **size.savings.locales**: `2498675` → `2499278`
+
+</details>
+
+<sub>Not compared, no result for both versions: electron, virustotal, vulnerabilities</sub>
 
 ### 1.3.6
 
-released 2026-07-14 · [newest run](https://github.com/binary64/tyrekick/actions/runs/46597951233)
+released 2026-07-14 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52347893957)
 
 The oldest version on record, so there is nothing to compare it with.
+
+<details><summary>Same file, tested 2 times: what differs between the first and the last test (analyser changes and chance)</summary>
+
+- **Programs started**: added `/usr/bin/tail`
+
+</details>

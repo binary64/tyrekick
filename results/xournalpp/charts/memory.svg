@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img">
-<title>Peak memory: 1.3.7 91.4 MB, 1.3.8 91.8 MB</title>
+<title>Peak memory: 1.3.6 91.5 MB, 1.3.7 91.4 MB, 1.3.8 91.8 MB</title>
 <style>
   .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
   .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -14,11 +14,14 @@
 <text x="62" y="134.0" text-anchor="end">50.0 MB</text>
 <line class="grid" x1="70" x2="700" y1="44.0" y2="44.0"/>
 <text x="62" y="48.0" text-anchor="end">100.0 MB</text>
-<polyline class="line" points="227.5,58.7 542.5,58.0"/>
-<circle class="dot" cx="227.5" cy="58.7" r="3.5"/>
-<text x="227.5" y="244" text-anchor="middle">1.3.7</text>
-<text class="value" x="227.5" y="49.7" text-anchor="middle">91.4 MB</text>
-<circle class="dot" cx="542.5" cy="58.0" r="3.5"/>
-<text x="542.5" y="244" text-anchor="middle">1.3.8</text>
-<text class="value" x="542.5" y="49.0" text-anchor="middle">91.8 MB</text>
+<polyline class="line" points="175.0,58.6 385.0,58.7 595.0,58.0"/>
+<circle class="dot" cx="175.0" cy="58.6" r="3.5"/>
+<text x="175.0" y="244" text-anchor="middle">1.3.6</text>
+<text class="value" x="175.0" y="49.6" text-anchor="middle">91.5 MB</text>
+<circle class="dot" cx="385.0" cy="58.7" r="3.5"/>
+<text x="385.0" y="244" text-anchor="middle">1.3.7</text>
+<text class="value" x="385.0" y="49.7" text-anchor="middle">91.4 MB</text>
+<circle class="dot" cx="595.0" cy="58.0" r="3.5"/>
+<text x="595.0" y="244" text-anchor="middle">1.3.8</text>
+<text class="value" x="595.0" y="49.0" text-anchor="middle">91.8 MB</text>
 </svg>

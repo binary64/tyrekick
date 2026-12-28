@@ -4,8 +4,16 @@
   <id>https://binary64.github.io/tyrekick/results/xournalpp/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://binary64.github.io/tyrekick/results/xournalpp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
-  <updated>2026-12-28T17:30:01Z</updated>
+  <updated>2026-12-28T17:38:15Z</updated>
   <author><name>Tyre Kicker</name></author>
+  <entry>
+    <title>Xournal++ 1.3.6: error-dialog</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.6/4a28e81afd49/52347893957/2026-12-28T17:38:15Z</id>
+    <updated>2026-12-28T17:38:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
+    <category term="xournalpp"/>
+    <summary>Same file, tested again with a newer analyser. New results from: accessibility, arm, behaviour, bundled_libs, clutter, desktop, distros, fuse, hardening, leftovers, licences, malware, network, offline, oldest, packager, privileges, runtime_libs, sbom, screenshot, signature, size, startup, updates, wayland. Different this time: Programs started: added /usr/bin/tail.</summary>
+  </entry>
   <entry>
     <title>Xournal++ 1.3.7: error-dialog</title>
     <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.7/b1f4122b496c/52347893957/2026-12-28T17:30:01Z</id>
@@ -36,7 +44,7 @@
     <updated>2026-12-01T07:24:10Z</updated>
     <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
     <category term="xournalpp"/>
-    <summary>Result on stock Ubuntu 24.04: error-dialog. Changed since 1.3.6: Download size: 40.0 MB → 40.0 MB (+12.3 kB, +0.0%); Programs started: removed /usr/bin/dbus-send.</summary>
+    <summary>Result on stock Ubuntu 24.04: error-dialog. Changed since 1.3.6: Download size: 40.0 MB → 40.0 MB (+12.3 kB, +0.0%); Unpacked size: 144.3 MB → 144.6 MB (+300.4 kB, +0.2%); Programs started: removed /usr/bin/dbus-send, /usr/bin/tail.</summary>
   </entry>
   <entry>
     <title>Xournal++ 1.3.8: error-dialog</title>
