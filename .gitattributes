@@ -1,0 +1,2 @@
+# Append-only and order-free: keep the lines of both sides when branches are merged.
+results/*/history.jsonl merge=union
