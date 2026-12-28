@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sbom check data (schema 1)",
+  "description": "Comes from the job that ran the app, so the shapes the page relies on are enforced when publishing.",
+  "type": "object",
+  "required": [
+    "tool",
+    "package_count",
+    "kinds",
+    "packages"
+  ],
+  "properties": {
+    "package_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 300,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "kind"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 30
+          }
+        }
+      }
+    }
+  }
+}

@@ -126,6 +126,10 @@ jobs:
           SHA256: ${{ needs.prepare.outputs.sha256 }}
         run: bash scripts/kick.sh "$URL" "$SHA256" /tmp/tyrekick out
 
+      - name: Install syft (after the run, so the app never sees it)
+        continue-on-error: true
+        run: bash scripts/get-tool.sh syft
+
       - name: Static and evidence checks
         env:
           CTX: ${{ needs.prepare.outputs.ctx }}

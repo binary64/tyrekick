@@ -83,7 +83,7 @@ def cmd_prepare(a):
                 "sha256": got["sha256"], "size_bytes": got["size_bytes"], "arch": got["arch"]}
     key = re.sub(r"[^A-Za-z0-9._-]", "_", f"{slug}-{version}")[:80]
     ctx = {"key": key, "slug": slug, "app_version": version, "source_url": rel["url"],
-           "sha256": got["sha256"], "result_artifact": f"{key}-result",
+           "sha256": got["sha256"], "release_published_at": rel["published_at"], "result_artifact": f"{key}-result",
            "aarch64": aarch64_build(app, rel["version"])}
     print(f"Testing {slug} {version}: {rel['url']} ({got['size_bytes']} bytes, {got['arch']}, sha256 {got['sha256']})")
     output(slug=slug, key=key, version=version, url=rel["url"], sha256=got["sha256"],

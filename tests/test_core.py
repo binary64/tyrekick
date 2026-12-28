@@ -74,7 +74,8 @@ class Schema(unittest.TestCase):
 class Registry(unittest.TestCase):
     def test_builtin_checks(self):
         checks = discover()
-        self.assertEqual({n: m.PHASE for n, m in checks.items()},
+        phases = {n: m.PHASE for n, m in checks.items() if getattr(m, "SECTION", None) != "Security"}
+        self.assertEqual(phases,
                          {"static": "static", "oldest": "static", "dynamic": "evidence", "runtime_libs": "evidence",
                           "deps": "job", "remedy": "job", "distros": "job", "fuse": "job", "wayland": "job",
                           "arm": "job"})

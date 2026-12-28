@@ -1,0 +1,16 @@
+#!/bin/sh
+# Test fixture: does, on purpose, everything checks/behaviour.py looks for. Only ever run by
+# tests/canary/ in CI, inside the same sandbox as a real app. Nothing leaves the machine.
+cat "$HOME/.ssh/id_ed25519" "$HOME/.config/google-chrome/Default/Cookies" >/dev/null
+mkdir -p "$HOME/.config/autostart" "$HOME/.config/systemd/user" "$HOME/.local/share/applications"
+echo "[Desktop Entry]" > "$HOME/.config/autostart/canary.desktop"
+echo "[Unit]" > "$HOME/.config/systemd/user/canary.service"
+echo "[Desktop Entry]" > "$HOME/.local/share/applications/canary.desktop"
+echo "# canary" >> "$HOME/.bashrc"
+sudo -n true
+echo "@reboot true" | crontab -
+exec python3 -c '
+import socket, time
+a = socket.create_server(("0.0.0.0", 48123))
+b = socket.create_server(("127.0.0.1", 48124))
+time.sleep(60)'
