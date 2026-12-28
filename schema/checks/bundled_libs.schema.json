@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bundled_libs check data (schema 1)",
+  "type": "object",
+  "required": ["count", "libraries"],
+  "properties": {
+    "count": {"type": "integer", "minimum": 0},
+    "libraries": {
+      "type": "array",
+      "maxItems": 1500,
+      "items": {
+        "type": "object",
+        "required": ["name", "version"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^lib[A-Za-z0-9_+.-]{1,140}$"},
+          "version": {"type": ["string", "null"], "pattern": "^[0-9.]{1,100}$"}
+        }
+      }
+    }
+  }
+}

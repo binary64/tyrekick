@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tyrekick import ENVIRONMENT, md  # noqa: E402
 from tyrekick.canonical import line, pretty  # noqa: E402
+from tyrekick.links import badge_section  # noqa: E402
 from tyrekick.record import build, evidence_asset, read_history, safe_version, validate  # noqa: E402
 from tyrekick.registry import discover  # noqa: E402
 
@@ -156,7 +157,7 @@ def render_page(record, registry, has_shot, history_count):
         "",
         f"<sub>Analyser {record['analyser_version'][:7]} (major {record['analyser_major']}) · "
         f"{md.e(record['environment'])} · {history_count} record{'s' if history_count != 1 else ''} in "
-        f"[history.jsonl](history.jsonl)"
+        f"[history.jsonl](history.jsonl) · [changes between versions](HISTORY.md)"
         + (f" · [raw evidence](../../releases/tag/{record['evidence']['release']})" if record.get("evidence") else "")
         + "</sub>",
         "",
@@ -184,7 +185,7 @@ def render_page(record, registry, has_shot, history_count):
             continue
         renderer = getattr(registry[cname], "render", None)
         lines += renderer(env["data"], md, record) if renderer else md.json_details(cname, env["data"])
-    return "\n".join(lines)
+    return "\n".join(lines + badge_section(record["app"]))
 
 
 def main(argv=None):
