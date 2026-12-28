@@ -1,7 +1,7 @@
 {
   "analyser_major": 1,
   "analyser_ref": "refs/pull/2/merge",
-  "analyser_version": "4a6cedb7dcdd1251151f5d8b230a92766a0d14e9",
+  "analyser_version": "791512e013b774dd5c4072ae37beccc13a4efdfd",
   "app": "obsidian",
   "app_version": "1.16.2",
   "arch": "x86_64",
@@ -16,8 +16,8 @@
         "screenshot": true,
         "sha256": "c51b0cc379c66987be663c8fd0e6bb6a7555cabe9051f290dc7a6b2e2cf5975d",
         "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2-arm64.AppImage",
-        "stderr_tail": "dbus-daemon[3723]: [session uid=1002 pid=3723] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3727 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3723]: [session uid=1002 pid=3723] Successfully activated service 'org.a11y.Bus'\n",
-        "tested_at": "2026-12-28T15:18:35Z",
+        "stderr_tail": "dbus-daemon[3500]: [session uid=1002 pid=3500] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3504 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3500]: [session uid=1002 pid=3500] Successfully activated service 'org.a11y.Bus'\n",
+        "tested_at": "2026-12-28T15:46:21Z",
         "verdict": "launched",
         "windows": [
           "Obsidian"
@@ -31,42 +31,42 @@
         "bound_without_listening": [
           {
             "address": "0.0.0.0",
-            "port": 15953,
+            "port": 33164,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 20920,
+            "port": 3559,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 42345,
+            "port": 37888,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 45276,
+            "port": 40736,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 52257,
+            "port": 46840,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 54062,
+            "port": 47238,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 61607,
+            "port": 51943,
             "scope": "the network"
           },
           {
             "address": "0.0.0.0",
-            "port": 7454,
+            "port": 58257,
             "scope": "the network"
           }
         ],
@@ -145,7 +145,56 @@
           "paths given relative to an already opened folder, unless the path itself is telling",
           "services started for it over D-Bus (they are outside the trace)"
         ],
-        "syscalls_read": 3606
+        "syscalls_read": 3624
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "clutter": {
+      "data": {
+        "categories": {
+          "debug_info": {
+            "bytes": 1683580,
+            "files": 1,
+            "largest": [
+              "libvulkan.so.1"
+            ]
+          },
+          "git": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "headers": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "python_cache": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "static_archives": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          },
+          "symbol_tables": {
+            "bytes": 169429,
+            "files": 3,
+            "largest": [
+              "libvulkan.so.1",
+              "resources/app.asar.unpacked/node_modules/btime/binding.node",
+              "resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+            ]
+          },
+          "tests": {
+            "bytes": 0,
+            "files": 0,
+            "largest": []
+          }
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -349,6 +398,52 @@
       "schema": 2,
       "status": "ok"
     },
+    "desktop": {
+      "data": {
+        "appstream_file": null,
+        "appstream_files": 0,
+        "appstream_validation": null,
+        "desktop_file": "md.obsidian.Obsidian.desktop",
+        "desktop_files": 1,
+        "desktop_validation": {
+          "errors": 0,
+          "messages": [
+            {
+              "level": "warning",
+              "rank": 1,
+              "text": "value \"Obsidian\" for key \"Comment\" in group \"Desktop Entry\" looks the same as that of key \"Name\""
+            }
+          ],
+          "notes": 0,
+          "tool": "desktop-file-validate",
+          "warnings": 1
+        },
+        "icon": {
+          "at_root": true,
+          "dir_icon": {
+            "format": "png",
+            "height": 512,
+            "width": 512
+          },
+          "dir_icon_broken": false,
+          "name": "obsidian",
+          "sizes": [
+            128,
+            16,
+            24,
+            256,
+            32,
+            48,
+            512,
+            64
+          ],
+          "svg": false,
+          "wrong_size": []
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "distros": {
       "data": {
         "distros": {
@@ -469,39 +564,41 @@
     "dynamic": {
       "data": {
         "dns_lookups": [
-          "glb-2a3c35-public-internal.githubapp.com",
-          "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
+          "glb-p4a577-public-internal.githubapp.com",
+          "hosted-compute-request-orchestrator-prod-eus-02.githubapp.com",
           "raw.githubusercontent.com",
           "redirector.gvt1.com",
           "releases.obsidian.md",
-          "rr3---sn-2onx5c-5x.gvt1.com"
+          "rr3---sn-vgqskndz.gvt1.com"
         ],
         "exit_code": null,
         "extra_args": "--no-sandbox",
         "files_deleted": [
-          "~/.cache/fontconfig/ (46 files)",
-          "~/.config/obsidian/ (1 file)",
+          "~/.cache/fontconfig/ (41 files)",
           "~/.local/share/ (2 files)"
         ],
         "files_written": [
-          "/var/cache/fontconfig/ (1 file)",
-          "~/.cache/fontconfig/ (49 files)",
+          "/var/cache/fontconfig/ (7 files)",
+          "~/.cache/fontconfig/ (55 files)",
           "~/.cache/mesa_shader_cache/ (7 files)",
-          "~/.config/obsidian/ (72 files)",
+          "~/.config/obsidian/ (69 files)",
+          "~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12",
           "~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12",
+          "~/.fontconfig/573ec803664ed168555e0e8b6d0f0c7f-le64.cache-12",
+          "~/.fontconfig/707971e003b4ae6c8121c3a920e507f5-le64.cache-12",
+          "~/.fontconfig/d82eb4fd963d448e2fcb7d7b793b5df3-le64.cache-12",
           "~/.local/share/ (5 files)"
         ],
-        "observed_seconds": 41,
+        "observed_seconds": 40,
         "outbound_connections": [
           "104.26.1.147:443",
+          "142.250.125.138:443",
           "185.199.110.133:443",
-          "74.125.195.101:443",
-          "74.125.5.3:443"
+          "209.85.164.168:443"
         ],
         "processes_started": [
           "$APPDIR/AppRun",
           "$APPDIR/obsidian",
-          "/proc/self/exe",
           "/usr/bin/bash"
         ],
         "stderr_tail": "",
@@ -719,6 +816,138 @@
       "schema": 1,
       "status": "ok"
     },
+    "licences": {
+      "data": {
+        "app": {
+          "kind": "proprietary",
+          "licence": "UNLICENSED",
+          "source": "resources/app.asar/package.json"
+        },
+        "check": [],
+        "component_count": 13,
+        "components": [
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_OPENJPEG",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_OPENJPEG",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-2-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-3-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/cmaps/LICENSE",
+            "source": "resources/obsidian.asar/lib/pdfjs/cmaps/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "BSD-3-Clause"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_FOXIT",
+            "source": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_FOXIT",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "CC0-1.0"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/iccs/LICENSE",
+            "source": "resources/obsidian.asar/lib/pdfjs/iccs/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "@electron/remote 2.1.2",
+            "source": "package list",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "LICENSE.electron.txt",
+            "source": "LICENSE.electron.txt",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "resources/app.asar/node_modules/@electron/remote/LICENSE",
+            "source": "resources/app.asar/node_modules/@electron/remote/LICENSE",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "MIT"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_QCMS",
+            "source": "resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_QCMS",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "OFL-1.1"
+            ],
+            "name": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_LIBERATION",
+            "source": "resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_LIBERATION",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "UNLICENSED"
+            ],
+            "name": "btime 1.0.0",
+            "source": "package list",
+            "strength": "none"
+          },
+          {
+            "licences": [
+              "UNLICENSED"
+            ],
+            "name": "get-fonts 1.0.0",
+            "source": "package list",
+            "strength": "none"
+          }
+        ],
+        "licences": {
+          "BSD-2-Clause": 3,
+          "BSD-3-Clause": 2,
+          "CC0-1.0": 1,
+          "MIT": 4,
+          "OFL-1.1": 1,
+          "UNLICENSED": 2
+        },
+        "mixed": [],
+        "not_recognised": [
+          "LICENSES.chromium.html"
+        ],
+        "not_recognised_count": 1
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "malware": {
       "data": {
         "database": "28224",
@@ -780,6 +1009,26 @@
             "bundled": false,
             "major": 3,
             "toolkit": "gtk"
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "packager": {
+      "data": {
+        "desktop_keys": {
+          "X-AppImage-Version": "1.16.2"
+        },
+        "runtime": {
+          "kind": "AppImageKit",
+          "version": "effcebc"
+        },
+        "tools": [
+          {
+            "evidence": "its AppRun script",
+            "tool": "electron-builder",
+            "version": null
           }
         ]
       },
@@ -869,6 +1118,112 @@
           "previous_version": null,
           "status": "no-earlier-version"
         }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "size": {
+      "data": {
+        "components": {
+          "app": {
+            "bytes": 25881397,
+            "files": 12
+          },
+          "chromium": {
+            "bytes": 267959607,
+            "files": 14
+          },
+          "gtk": {
+            "bytes": 0,
+            "files": 0
+          },
+          "icu": {
+            "bytes": 10824576,
+            "files": 1
+          },
+          "libraries": {
+            "bytes": 373744,
+            "files": 6
+          },
+          "locales": {
+            "bytes": 8007881,
+            "files": 55
+          },
+          "python": {
+            "bytes": 0,
+            "files": 0
+          },
+          "qt": {
+            "bytes": 0,
+            "files": 0
+          },
+          "shared_data": {
+            "bytes": 158777,
+            "files": 9
+          }
+        },
+        "duplicate_groups": 0,
+        "duplicates": [],
+        "duplicates_stored_once": true,
+        "files": 97,
+        "largest": [
+          {
+            "bytes": 10824576,
+            "file": "icudtl.dat",
+            "rank": 4
+          },
+          {
+            "bytes": 13573248,
+            "file": "resources.pak",
+            "rank": 3
+          },
+          {
+            "bytes": 1683256,
+            "file": "chrome_crashpad_handler",
+            "rank": 9
+          },
+          {
+            "bytes": 234585416,
+            "file": "obsidian",
+            "rank": 1
+          },
+          {
+            "bytes": 2509456,
+            "file": "libvulkan.so.1",
+            "rank": 8
+          },
+          {
+            "bytes": 25644201,
+            "file": "resources/obsidian.asar",
+            "rank": 2
+          },
+          {
+            "bytes": 2794176,
+            "file": "libffmpeg.so",
+            "rank": 7
+          },
+          {
+            "bytes": 4575096,
+            "file": "libvk_swiftshader.so",
+            "rank": 6
+          },
+          {
+            "bytes": 5598206,
+            "file": "LICENSES.chromium.html",
+            "rank": 5
+          },
+          {
+            "bytes": 927795,
+            "file": "chrome_200_percent.pak",
+            "rank": 10
+          }
+        ],
+        "savings": {
+          "duplicates": 0,
+          "locales": 7818073,
+          "strip": 1853009
+        },
+        "total_bytes": 313205982
       },
       "schema": 1,
       "status": "ok"
@@ -1065,6 +1420,19 @@
       "schema": 1,
       "status": "ok"
     },
+    "updates": {
+      "data": {
+        "http_status": null,
+        "info": null,
+        "note": null,
+        "release_tag": null,
+        "status": "none",
+        "type": null,
+        "zsync_url": null
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "virustotal": {
       "data": {
         "reason": "no VT_API_KEY secret is available to this run, so VirusTotal was not asked"
@@ -1098,7 +1466,7 @@
         "exit_code": null,
         "packages": [],
         "result": "native",
-        "stderr_tail": "",
+        "stderr_tail": "[4427:1228/154857.980318:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Invalid argument (22)\n[4464:1228/154859.610382:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Success (0)\n",
         "windows": [
           {
             "app_id": "md.obsidian.Obsidian",
@@ -1113,19 +1481,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.16.2-f864abc0c824-4a6cedb.tar.zst",
+    "asset": "1.16.2-f864abc0c824-791512e.tar.zst",
     "release": "evidence-obsidian"
   },
   "record_schema": 1,
   "release_published_at": "2026-12-22T21:52:36Z",
   "release_tag": "v1.16.2",
-  "run_id": "52323839224",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52323839224",
+  "run_id": "52328837542",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52328837542",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5",
   "size_bytes": 134831776,
   "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.AppImage",
-  "tested_at": "2026-12-28T15:16:05Z",
+  "tested_at": "2026-12-28T15:43:40Z",
   "trigger": "pr",
   "verdict": "launched"
 }

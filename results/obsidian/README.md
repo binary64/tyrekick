@@ -1,8 +1,8 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T15:16:05Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52323839224)
+**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T15:43:40Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52328837542)
 
-<sub>Analyser 4a6cedb (major 1) · ubuntu-24.04-xvfb · 3 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser 791512e (major 1) · ubuntu-24.04-xvfb · 4 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -68,7 +68,7 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 - Needs glibc ≥ 2.34
 - Desktop entry: Obsidian · Obsidian · Office;
 
-## What it did in 41 seconds
+## What it did in 40 seconds
 
 Exit code: `None` (empty = still running when stopped) · launched with `--no-sandbox`
 
@@ -78,40 +78,42 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 **DNS lookups**
 
-- `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-gccus02-02.githubapp.com`
+- `glb-p4a577-public-internal.githubapp.com`
+- `hosted-compute-request-orchestrator-prod-eus-02.githubapp.com`
 - `raw.githubusercontent.com`
 - `redirector.gvt1.com`
 - `releases.obsidian.md`
-- `rr3---sn-2onx5c-5x.gvt1.com`
+- `rr3---sn-vgqskndz.gvt1.com`
 
 **Outbound connections**
 
 - `104.26.1.147:443`
+- `142.250.125.138:443`
 - `185.199.110.133:443`
-- `74.125.195.101:443`
-- `74.125.5.3:443`
+- `209.85.164.168:443`
 
 **Processes started**
 
 - `$APPDIR/AppRun`
 - `$APPDIR/obsidian`
-- `/proc/self/exe`
 - `/usr/bin/bash`
 
 **Files written outside the app**
 
-- `/var/cache/fontconfig/ (1 file)`
-- `~/.cache/fontconfig/ (49 files)`
+- `/var/cache/fontconfig/ (7 files)`
+- `~/.cache/fontconfig/ (55 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
-- `~/.config/obsidian/ (72 files)`
+- `~/.config/obsidian/ (69 files)`
+- `~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12`
 - `~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12`
+- `~/.fontconfig/573ec803664ed168555e0e8b6d0f0c7f-le64.cache-12`
+- `~/.fontconfig/707971e003b4ae6c8121c3a920e507f5-le64.cache-12`
+- `~/.fontconfig/d82eb4fd963d448e2fcb7d7b793b5df3-le64.cache-12`
 - `~/.local/share/ (5 files)`
 
 **Files deleted in home**
 
-- `~/.cache/fontconfig/ (46 files)`
-- `~/.config/obsidian/ (1 file)`
+- `~/.cache/fontconfig/ (41 files)`
 - `~/.local/share/ (2 files)`
 
 <details><summary>stderr (last 3 KB)</summary>
@@ -290,3 +292,80 @@ _Skipped: no VT\_API\_KEY secret is available to this run, so VirusTotal was not
 </details>
 
 <sub>A missing canary or FORTIFY can be normal: a small library may have nothing to protect, and Rust and Go code doesn't use them.</sub>
+
+## Packaging
+
+How the AppImage is put together, read from the file without running it.
+
+### Packaging tool
+
+- Runtime: AppImageKit (the old C runtime), build `effcebc`
+- Made with: electron-builder (its AppRun script)
+- Desktop file keys: `X-AppImage-Version=1.16.2`
+
+### Desktop integration
+
+- Desktop file `md.obsidian.Obsidian.desktop`: ⚠️ desktop-file-validate: 1 warning
+  - warning: value "Obsidian" for key "Comment" in group "Desktop Entry" looks the same as that of key "Name"
+- ✅ Icon `obsidian` in the hicolor theme: 16, 24, 32, 48, 64, 128, 256, 512 px PNG
+- ✅ `.DirIcon` (the file manager thumbnail): PNG, 512x512
+- ⚠️ No AppStream metadata, so software centres have no description or licence to show
+
+### Update information
+
+- No update information in the file, so AppImageUpdate and similar tools can't update it. The app may still have an updater of its own.
+
+### What takes up the space
+
+313.2 MB in 97 files, unpacked.
+
+| Component | Size | Share |
+| --- | ---: | ---: |
+| Chromium / Electron | 268.0 MB | 85.6% |
+| The app itself and everything else | 25.9 MB | 8.3% |
+| ICU data and libraries | 10.8 MB | 3.5% |
+| Translations | 8.0 MB | 2.6% |
+| Other libraries | 0.4 MB | 0.1% |
+| Icons, docs and other shared data | 0.2 MB | 0.1% |
+
+What could go (estimates, unpacked):
+
+- Duplicate files: 0.0 kB in 0 groups
+- Debug information and symbol tables (`strip`): 1.9 MB
+- Translations other than English: 7.8 MB
+
+### Licences
+
+- The app: proprietary, `UNLICENSED` (from `resources/app.asar/package.json`)
+- Bundled with it: 13 licence statements recognised: MIT (4), BSD-2-Clause (3), BSD-3-Clause (2), UNLICENSED (2), CC0-1.0 (1), OFL-1.1 (1)
+- Licence files we couldn't make sense of: 1, such as `LICENSES.chromium.html`
+- No part was recognised as purely GPL or AGPL
+
+<details><summary>All of them</summary>
+
+- `@electron/remote 2.1.2`: MIT
+- `LICENSE.electron.txt`: MIT
+- `btime 1.0.0`: UNLICENSED
+- `get-fonts 1.0.0`: UNLICENSED
+- `resources/app.asar/node_modules/@electron/remote/LICENSE`: MIT
+- `resources/obsidian.asar/lib/pdfjs/cmaps/LICENSE`: BSD-3-Clause
+- `resources/obsidian.asar/lib/pdfjs/iccs/LICENSE`: CC0-1.0
+- `resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_FOXIT`: BSD-3-Clause
+- `resources/obsidian.asar/lib/pdfjs/standard_fonts/LICENSE_LIBERATION`: OFL-1.1
+- `resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_OPENJPEG`: BSD-2-Clause
+- `resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG`: BSD-2-Clause
+- `resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_PDFJS_QCMS`: BSD-2-Clause
+- `resources/obsidian.asar/lib/pdfjs/wasm/LICENSE_QCMS`: MIT
+
+</details>
+
+<sub>Read from licence texts by their wording. Libraries bundled without one are not listed.</sub>
+
+### Development leftovers
+
+| Leftover | Files | Size | For example |
+| --- | ---: | ---: | --- |
+| Programs and libraries with debug information | 1 | 1.7 MB | `libvulkan.so.1` |
+| Programs and libraries with a symbol table (not stripped) | 3 | 0.2 MB | `libvulkan.so.1` |
+
+None found: static libraries (`.a`); C and C++ headers; Python bytecode (`.pyc`); test folders; Git data.
