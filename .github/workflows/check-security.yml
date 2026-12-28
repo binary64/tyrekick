@@ -74,9 +74,14 @@ jobs:
         continue-on-error: true
         run: |
           sudo systemctl stop clamav-freshclam 2>/dev/null || true
-          mkdir -p /tmp/clamav-db
-          printf 'DatabaseMirror database.clamav.net\nDatabaseOwner %s\n' "$(id -un)" > "$RUNNER_TEMP/freshclam.conf"
-          freshclam --config-file="$RUNNER_TEMP/freshclam.conf" --datadir=/tmp/clamav-db --stdout
+          # Ubuntu's AppArmor profile only lets freshclam use its own config and folder,
+          # so the cached copy goes in and out of there.
+          if [ -d /tmp/clamav-db ]; then
+            sudo find /tmp/clamav-db -maxdepth 1 -type f -exec install -o clamav -g clamav -m 644 -t /var/lib/clamav {} +
+          fi
+          sudo freshclam --stdout
+          rm -rf /tmp/clamav-db && mkdir /tmp/clamav-db
+          sudo find /var/lib/clamav -maxdepth 1 -type f ! -name '*.log' -exec install -o "$(id -un)" -m 644 -t /tmp/clamav-db {} +
           clamscan --version --database=/tmp/clamav-db | tee "$RUNNER_TEMP/clamscan.version"
           # exit code 1 = something matched, which is a result, not a failure
           clamscan --recursive --infected --stdout --database=/tmp/clamav-db \

@@ -133,7 +133,7 @@ def render(data, md, record):
         t = t or {}
         return f"{100 * t['yes'] // t['of']}% ({t['yes']} of {t['of']})" if t.get("of") else "does not apply"
     r, total = data.get("relro") or {}, data.get("elf_files") or 0
-    pct = lambda k: f"{100 * (r.get(k) or 0) // total if total else 0}%"  # noqa: E731
+    pct = lambda k: f"{100 * (r.get(k) or 0) // total if total else 0}% ({r.get(k) or 0})"  # noqa: E731
     out = [f"{md.e(total)} ELF files read.", "", "| Protection | Files that have it |", "| --- | --- |",
            f"| PIE (executables) | {share(data.get('pie'))} |",
            f"| RELRO | full {pct('full')}, partial {pct('partial')}, none {pct('none')} |",
