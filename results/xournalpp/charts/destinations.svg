@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img">
+<title>Network destinations: 1.3.7 0, 1.3.8 0</title>
+<style>
+  .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
+  .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
+  @media(prefers-color-scheme:dark){.bg{fill:#0d1117} text{fill:#8d96a0} .title,.value{fill:#e6edf3} .value{stroke:#0d1117}
+  .grid{stroke:#30363d} .line{stroke:#4493f8} .dot{fill:#4493f8}}
+</style>
+<rect class="bg" width="720" height="260" rx="6"/>
+<text class="title" x="70" y="24">Network destinations</text>
+<line class="grid" x1="70" x2="700" y1="216.0" y2="216.0"/>
+<text x="62" y="220.0" text-anchor="end">0</text>
+<line class="grid" x1="70" x2="700" y1="130.0" y2="130.0"/>
+<text x="62" y="134.0" text-anchor="end">2</text>
+<line class="grid" x1="70" x2="700" y1="44.0" y2="44.0"/>
+<text x="62" y="48.0" text-anchor="end">4</text>
+<polyline class="line" points="227.5,216.0 542.5,216.0"/>
+<circle class="dot" cx="227.5" cy="216.0" r="3.5"/>
+<text x="227.5" y="244" text-anchor="middle">1.3.7</text>
+<text class="value" x="227.5" y="207.0" text-anchor="middle">0</text>
+<circle class="dot" cx="542.5" cy="216.0" r="3.5"/>
+<text x="542.5" y="244" text-anchor="middle">1.3.8</text>
+<text class="value" x="542.5" y="207.0" text-anchor="middle">0</text>
+</svg>

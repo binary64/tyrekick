@@ -15,6 +15,14 @@
     <summary>Same file, tested again with a newer analyser. New results from: accessibility, arm, behaviour, bundled_libs, clutter, desktop, distros, fuse, hardening, leftovers, licences, malware, network, offline, oldest, packager, privileges, runtime_libs, sbom, screenshot, signature, size, startup, updates, wayland. Nothing we track came out differently.</summary>
   </entry>
   <entry>
+    <title>Xournal++ 1.3.8: error-dialog</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.8/fda3587ace55/52347893957/2026-12-28T17:29:58Z</id>
+    <updated>2026-12-28T17:29:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
+    <category term="xournalpp"/>
+    <summary>Same file, tested again with a newer analyser. New results from: accessibility, arm, behaviour, bundled_libs, clutter, desktop, distros, fuse, hardening, leftovers, licences, malware, network, offline, oldest, packager, privileges, runtime_libs, sbom, screenshot, signature, size, startup, updates, wayland. Nothing we track came out differently.</summary>
+  </entry>
+  <entry>
     <title>Xournal++ 1.3.6: error-dialog</title>
     <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.6/4a28e81afd49/46597951233/2026-12-01T07:30:27Z</id>
     <updated>2026-12-01T07:30:27Z</updated>
@@ -36,6 +44,6 @@
     <updated>2026-12-01T07:23:59Z</updated>
     <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
     <category term="xournalpp"/>
-    <summary>Result on stock Ubuntu 24.04: error-dialog. Changed since 1.3.7: Download size: 40.0 MB → 40.1 MB (+32.8 kB, +0.1%); Programs started: added /usr/bin/dbus-send.</summary>
+    <summary>Result on stock Ubuntu 24.04: error-dialog. Changed since 1.3.7: Download size: 40.0 MB → 40.1 MB (+32.8 kB, +0.1%); Unpacked size: 144.6 MB → 144.7 MB (+89.9 kB, +0.1%); Size of component locales: 2.5 MB → 2.6 MB (+78.7 kB, +3.1%); Programs started: added /usr/bin/dbus-send.</summary>
   </entry>
 </feed>
