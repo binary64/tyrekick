@@ -164,6 +164,41 @@ written in the JavaScript), files}}, `scripts_read`, `archives`, `archives_unrea
 (`of` counts only files the protection applies to); `relro` {full, partial, none}; `worst`
 [{rank, file, missing}].
 
+### Packaging checks (schema 1)
+
+**`packager`** (phase `static`): `runtime` {kind: `AppImageKit` | `type2-runtime` | `uruntime` | `unknown`,
+version (the commit or build the runtime names, or null)}, `tools` [{tool, version (null if the tool
+left none), evidence (the trace that gave it away)}], `desktop_keys` {X-AppImage-*: value}.
+
+**`desktop`** (phase `static`): `desktop_file` (top level, or null), `desktop_files` (how many),
+`desktop_validation` and `appstream_validation` {tool, errors, warnings, notes, messages (5 most
+serious) [{rank, level, text}]} (null = no such file, or the validator wasn't installed),
+`appstream_file`, `appstream_files`, `icon` {name (`Icon=`), sizes (widths of the PNGs with that name in
+hicolor, read from the images), svg, wrong_size [{folder, width, height}], at_root, dir_icon
+{format, width, height} or null, dir_icon_broken}.
+
+**`updates`** (phase `job`, `check-updates.yml`): `info` (the `.upd_info` section, or null), `type`,
+`status` `none` (no update information) | `works` | `broken` (the `.zsync` file or its release doesn't
+exist) | `not-checked`, `zsync_url`, `http_status`, `release_tag`, `note`. Depends on the publisher's
+server on the day of the test.
+
+**`size`** (phase `static`, unpacked bytes): `total_bytes`, `files`, `components` {chromium, qt, gtk, python,
+icu, locales, libraries, shared_data, app: {bytes, files}} (every file is in exactly one), `largest`
+(10) [{rank, file, bytes}], `duplicate_groups`, `duplicates` (10) [{rank, bytes_each, copies, files}],
+`duplicates_stored_once` (the squashfs already stores identical files once; null = unknown), `savings`
+{duplicates, strip, locales}: estimated bytes, not overlapping.
+
+**`licences`** (phase `static`): `app` {licence, kind: `stated` | `proprietary` | `unknown`, source},
+`component_count`, `licences` {name: components}, `components` (up to 400) [{name, licences, source,
+strength}], `check` (purely GPL or AGPL parts, only filled if the app's own licence is proprietary or
+unknown), `mixed` (names where GPL or AGPL comes with
+an exception or is one of several, same condition), `not_recognised`,
+`not_recognised_count`. Names are SPDX where known. Recognised by wording, so not legal advice.
+
+**`clutter`** (phase `static`): `categories` {debug_info, symbol_tables, static_archives, headers,
+python_cache, tests, git: {files, bytes, largest (5)}}. For debug_info and symbol_tables, `bytes` is
+what `strip` would remove. Categories can overlap.
+
 ## Evidence bundle
 
 `evidence.tar.zst`, made in the sandbox after the app has been stopped, uploaded by the

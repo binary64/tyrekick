@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "updates check data (schema 1)",
+  "type": "object",
+  "required": [
+    "info",
+    "type",
+    "status",
+    "zsync_url",
+    "http_status",
+    "release_tag",
+    "note"
+  ],
+  "properties": {
+    "info": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40
+    },
+    "status": {
+      "enum": [
+        "none",
+        "works",
+        "broken",
+        "not-checked"
+      ]
+    },
+    "zsync_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "release_tag": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  }
+}

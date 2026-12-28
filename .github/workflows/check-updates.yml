@@ -1,0 +1,46 @@
+name: check-updates
+
+# Job check `updates` (checks/updates.py). Reads the update information in the AppImage's
+# runtime and asks the publisher's server whether the .zsync file it names exists. The
+# AppImage is downloaded but NEVER RUN or unpacked. Read-only token, no secrets.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  updates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Download (never run)
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: |
+          curl -fsSL --retry 3 --proto '=https' --max-filesize 2147483648 -o "$RUNNER_TEMP/app.AppImage" "$URL"
+          echo "$SHA256  $RUNNER_TEMP/app.AppImage" | sha256sum -c -
+
+      - name: Run the check
+        env:
+          GH_TOKEN: ${{ github.token }}   # read-only; raises the API limit for the release lookup
+        run: python3 scripts/run_checks.py --only updates --app "$RUNNER_TEMP/app.AppImage" --out check-out
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-updates
+          path: check-out/
+          retention-days: 7
