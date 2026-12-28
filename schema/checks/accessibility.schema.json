@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "accessibility check data (schema 1)",
+  "description": "What the AT-SPI tree of the first screen contains.",
+  "type": "object",
+  "required": [
+    "applications",
+    "exit_code",
+    "extra_args",
+    "interactive",
+    "interactive_named",
+    "named_percent",
+    "nodes",
+    "packages",
+    "registered",
+    "roles",
+    "truncated",
+    "unreadable",
+    "verdict",
+    "window"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {
+      "enum": [
+        "launched",
+        "error-dialog",
+        "running-no-window",
+        "exited-cleanly-no-window",
+        "crashed"
+      ]
+    },
+    "window": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "height",
+            "title",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "extra_args": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 101,
+        "pattern": "^[a-z0-9][a-z0-9+.-]{0,100}$"
+      }
+    },
+    "registered": {
+      "type": "boolean"
+    },
+    "applications": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "toolkit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "toolkit": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unreadable": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[a-z ]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "named",
+          "total"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "named": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "interactive": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "interactive_named": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "named_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

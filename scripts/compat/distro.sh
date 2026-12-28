@@ -70,4 +70,4 @@ echo "::endgroup::"
 sleep 1
 sudo cat "$WORK.strace" | grep -E '\.so|execve|writev\(2,|resumed' > "$OUT/trace/strace" || true
 run_json "$OUT/run.json" "os=$(sed -n 1p <<<"$FACTS")" "glibc=$(sed -n 2p <<<"$FACTS")" "image=$DIGEST"
-cat "$OUT/windows.tsv" "$OUT/trace/stderr"
+show "$OUT/windows.tsv" "$OUT/trace/stderr"

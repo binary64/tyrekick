@@ -1,0 +1,85 @@
+name: check-launches
+
+# Four job checks that share one VM: startup, offline, accessibility, screenshot
+# (checks/<name>.py). scripts/compat/launches.sh starts the app four times, each time with an
+# empty home folder. Libraries the deps check found missing are installed first. This job
+# RUNS THE APP: read-only token, no credentials persisted, no secrets.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+      apt:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  launches:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      APT: ${{ inputs.apt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Install the libraries the deps check found missing
+        if: inputs.apt != ''
+        run: |
+          read -ra pkgs <<< "$APT"
+          for p in "${pkgs[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,100}$ ]] || { echo "bad package $p"; exit 1; }; done
+          sudo apt-get install -y -qq --no-install-recommends "${pkgs[@]}"
+
+      - name: Start it four times
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: bash scripts/compat/launches.sh "$URL" "$SHA256" out
+
+      - name: Run the checks
+        if: ${{ !cancelled() }}
+        run: |
+          for name in startup offline accessibility screenshot; do
+            python3 scripts/run_checks.py --only "$name" --evidence out --param apt="$APT" --out "check-out/$name"
+            cat "check-out/$name/$name.json"
+          done
+          if [ -s out/hidpi/2x.png ]; then cp out/hidpi/2x.png check-out/screenshot/2x.png; fi
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-startup
+          path: check-out/startup/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-offline
+          path: check-out/offline/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-accessibility
+          path: check-out/accessibility/
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-screenshot
+          path: check-out/screenshot/
+          retention-days: 7

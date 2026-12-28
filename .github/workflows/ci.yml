@@ -44,7 +44,7 @@ jobs:
 
       - name: Every planted behaviour must be reported
         run: |
-          python3 scripts/run_checks.py --only behaviour --only privileges --app /tmp/tyrekick/app.AppImage \
+          python3 scripts/run_checks.py --only behaviour --only privileges --only leftovers --only network --app /tmp/tyrekick/app.AppImage \
             --root /tmp/tyrekick/squashfs-root --evidence out/evidence --out out/checks
           python3 tests/canary/expect.py out/checks
 
