@@ -43,7 +43,7 @@ finish() {  # <name> <display> [key=value...] ; window list, stop, run.json
   stop_app
   tail -c 3000 "$dir/trace/stderr" > "$dir/trace/tail"; mv "$dir/trace/tail" "$dir/trace/stderr"
   run_json "$dir/run.json" "$@"
-  cat "$dir/windows.tsv" "$dir/trace/stderr"
+  show "$dir/windows.tsv" "$dir/trace/stderr"
   echo "::endgroup::"
 }
 
@@ -51,7 +51,7 @@ finish() {  # <name> <display> [key=value...] ; window list, stop, run.json
 fresh startup
 CGROUP=/sys/fs/cgroup/tyrekick-app
 sudo mkdir -p "$CGROUP"
-sudo DISPLAY=:99 python3 "$COMPAT/startup.py" "$CGROUP" "$RUNTIME/exec-time" "$RUN_SECONDS" > "$OUT/startup/startup.json" & SAMPLER=$!
+sudo DISPLAY=:99 timeout $((RUN_SECONDS + 60)) python3 "$COMPAT/startup.py" "$CGROUP" "$RUNTIME/exec-time" "$RUN_SECONDS" > "$OUT/startup/startup.json" & SAMPLER=$!
 sleep 1
 # shellcheck disable=SC2016
 sudo sh -c 'echo $$ > "$0/cgroup.procs"; exec "$@"' "$CGROUP" \
@@ -92,5 +92,5 @@ fresh hidpi
 as_app_user DISPLAY=:98 GDK_SCALE=2 QT_SCALE_FACTOR=2 "${COMMON[@]}" \
   dbus-run-session -- "$ROOT/AppRun" "${EXTRA[@]}" >"$OUT/hidpi/trace/stdout" 2>"$OUT/hidpi/trace/stderr" & PID=$!
 wait_for_exit "$PID"
-DISPLAY=:98 import -window root -strip "$OUT/hidpi/2x.png" || echo "no screenshot"
+DISPLAY=:98 timeout 30 import -window root -strip "$OUT/hidpi/2x.png" || echo "no screenshot"
 finish hidpi :98

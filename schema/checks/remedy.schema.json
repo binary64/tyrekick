@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "remedy check data (schema 2)",
+  "description": "The app run again with the apt remedy installed. network and leftovers (null = could not be read) are new in schema 2 and copies of the schemas of those checks.",
+  "type": "object",
+  "required": [
+    "packages",
+    "screenshot",
+    "tested_at",
+    "verdict",
+    "windows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "packages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+.-]{0,100}$"
+      }
+    },
+    "verdict": {
+      "enum": [
+        "launched",
+        "error-dialog",
+        "running-no-window",
+        "exited-cleanly-no-window",
+        "crashed"
+      ]
+    },
+    "windows": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "maxLength": 500
+      }
+    },
+    "screenshot": {
+      "type": "boolean"
+    },
+    "tested_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 40
+    },
+    "network": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/network"
+        }
+      ]
+    },
+    "leftovers": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/leftovers"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "network": {
+      "type": "object",
+      "required": [
+        "attribution",
+        "destination_count",
+        "destinations",
+        "dns_names",
+        "http_requests",
+        "tracker_list",
+        "trackers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "enum": [
+            "uid",
+            "strace"
+          ]
+        },
+        "destinations": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": [
+              "address",
+              "connections",
+              "host",
+              "name_from",
+              "port",
+              "protocol",
+              "scope",
+              "tracker",
+              "transport"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "host": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 253,
+                "pattern": "^[a-z0-9_]([a-z0-9_.-]*[a-z0-9_])?$"
+              },
+              "address": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 45,
+                "pattern": "^[0-9a-f.:]+$"
+              },
+              "name_from": {
+                "enum": [
+                  "sni",
+                  "http",
+                  "dns",
+                  null
+                ]
+              },
+              "port": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "transport": {
+                "enum": [
+                  "tcp",
+                  "udp"
+                ]
+              },
+              "protocol": {
+                "enum": [
+                  "tls",
+                  "http",
+                  "quic",
+                  "dns",
+                  "tcp",
+                  "udp"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "internet",
+                  "local network"
+                ]
+              },
+              "tracker": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 253,
+                "pattern": "^[a-z0-9_]([a-z0-9_.-]*[a-z0-9_])?$"
+              },
+              "connections": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "destination_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "http_requests": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": [
+              "host",
+              "method",
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "method": {
+                "type": "string",
+                "maxLength": 10,
+                "pattern": "^[A-Z]+$"
+              },
+              "host": {
+                "type": "string",
+                "maxLength": 253,
+                "pattern": "^[a-z0-9_.:-]+$"
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "dns_names": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^[a-z0-9_]([a-z0-9_.-]*[a-z0-9_])?$"
+          }
+        },
+        "trackers": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 253,
+            "pattern": "^[a-z0-9_]([a-z0-9_.-]*[a-z0-9_])?$"
+          }
+        },
+        "tracker_list": {
+          "type": "object",
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "leftovers": {
+      "type": "object",
+      "required": [
+        "bytes",
+        "changed",
+        "files",
+        "folders",
+        "group_count",
+        "groups",
+        "not_listed",
+        "remove",
+        "shared"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "folders": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "groups": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "required": [
+              "bytes",
+              "files",
+              "folders",
+              "path"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "files": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "folders": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "group_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "remove": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "string",
+            "maxLength": 4096,
+            "pattern": "^~(/[^/'\"\\\\$`\\n]+)+$"
+          }
+        },
+        "shared": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "not_listed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -112,7 +112,9 @@ APPPID=$!
 
 EXIT_CODE=""
 for i in $(seq 1 "$RUN_SECONDS"); do
-  if ! kill -0 "$APPPID" 2>/dev/null; then
+  # Not `kill -0`: while sudo is switching users it fails with EPERM on a live process,
+  # and `wait` would then block for as long as the app runs.
+  if [ ! -d "/proc/$APPPID" ]; then
     wait "$APPPID" && EXIT_CODE=0 || EXIT_CODE=$?
     break
   fi

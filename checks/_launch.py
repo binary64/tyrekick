@@ -1,4 +1,8 @@
-"""One of the extra launches made by scripts/compat/launches.sh (helper, not a check)."""
+"""Helpers for checks about the app at work (not a check).
+
+launch() reads one of the extra launches made by scripts/compat/launches.sh. at_work() picks,
+for checks on the main sandbox run, the run that shows the app really working.
+"""
 from tyrekick.context import Context
 from tyrekick.registry import Skip, discover
 
@@ -21,3 +25,18 @@ def with_packages(data, md):
     if not data["packages"]:
         return ""
     return f" The missing libraries were installed first ({md.e(' '.join(data['packages']))})."
+
+
+def at_work(name, data, record, md):
+    """(data to show, sentence about it) for a check on the main sandbox run.
+
+    An app that stops at a missing library contacts nobody and leaves nothing behind, which
+    says nothing about the app. If the re-test with the libraries installed worked, use that."""
+    if record.get("verdict", "launched") == "launched":
+        return data, ""
+    remedy = (record.get("checks") or {}).get("remedy") or {}
+    fixed = remedy.get("data") if remedy.get("status") == "ok" else None
+    if fixed and fixed.get("verdict") == "launched" and fixed.get(name):
+        return fixed[name], (f"From the re-test with {md.e(' '.join(fixed['packages']))} installed, "
+                             "because the app didn't start properly without.")
+    return data, "⚠️ The app didn't start properly in this test, so this says little about normal use."

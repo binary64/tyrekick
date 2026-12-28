@@ -9,6 +9,7 @@ import json
 import os
 
 from checks import _net
+from checks._launch import at_work
 from tyrekick.registry import REPO, Skip
 
 NAME = "network"
@@ -65,6 +66,7 @@ def run(ctx):
 
 
 def render(data, md, record):
+    data, about = at_work(NAME, data, record, md)
     dest, trackers = data["destinations"], set(data["trackers"])
     names = {d["host"] for d in dest}
     if not dest and not data["dns_names"]:
@@ -83,6 +85,8 @@ def render(data, md, record):
         if data["http_requests"]:
             out += ["", "⚠️ Sent without encryption (plain HTTP):", ""]
             out += [f"- `{md.html(r['method'])} http://{md.html(r['host'])}{md.html(r['path'])}`" for r in data["http_requests"]]
+    if about:
+        out = [about, "", *out]
     how = ("Packets sent by the app's own user account; the test machine's traffic is not included."
            if data["attribution"] == "uid" else
            "Matched through the app's connect() calls; older runs have no separate capture.")

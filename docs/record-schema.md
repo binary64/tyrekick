@@ -120,7 +120,8 @@ failed, `windows` [{title, app_id}] seen by the compositor, `xwayland` (the seco
 
 **`remedy`** (phase `job`, `check-remedy.yml`, a second read-only sandbox): `packages`
 (the apt packages installed), `verdict`, `windows` (titles), `screenshot` (bool; the
-file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Skipped when the deps check
+file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Schema 2 adds `network` and `leftovers`:
+the data of those checks for this run (null = could not be read). Skipped when the deps check
 suggested no apt packages.
 
 ### Security checks (schema 1)

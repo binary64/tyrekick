@@ -7,6 +7,7 @@ The listing comes from the job that ran the app, so render() checks every line a
 """
 import re
 
+from checks._launch import at_work
 from checks.dynamic import group_key
 from tyrekick.registry import Skip
 
@@ -118,9 +119,11 @@ def size(n):
 
 
 def render(data, md, record):
+    data, about = at_work(NAME, data, record, md)
+    out = [about, ""] if about else []
     if not data["files"] and not data["folders"]:
-        return ["Nothing new in the home folder or `/tmp`.", ""]
-    out = [f"{int(data['files'])} new files in {int(data['folders'])} new folders, {size(data['bytes'])}.", "",
+        return [*out, "Nothing new in the home folder or `/tmp`.", ""]
+    out += [f"{int(data['files'])} new files in {int(data['folders'])} new folders, {size(data['bytes'])}.", "",
            "| Where | Files | Size |", "| --- | --: | --: |"]
     for g in sorted(data["groups"], key=lambda g: (-g["bytes"], g["path"])):
         out.append(f"| `{md.html(g['path']).replace('|', '¦')}` | {int(g['files'])} | {size(g['bytes'])} |")

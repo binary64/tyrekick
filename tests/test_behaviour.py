@@ -152,6 +152,35 @@ class Leftovers(Base):
             self.check("leftovers")
 
 
+class AfterTheFix(Base):
+    """An app that needs a library: the main run shows nothing, the re-test shows the app at work."""
+
+    def test_the_run_that_worked_is_shown(self):
+        idle = {"files": 0, "folders": 0, "bytes": 0, "groups": [], "group_count": 0, "changed": [], "remove": [], "shared": [],
+                "not_listed": 0}
+        self.write("windows.tsv", "1\tApp\tWIDTH=600 HEIGHT=400\n")
+        self.write("tree-before.txt", "f\t1\t1\t/home/kicker/.bashrc\0")
+        self.write("tree-after.txt", "f\t1\t1\t/home/kicker/.bashrc\0f\t1\t1\t/home/kicker/.app\0")
+        pcap(os.path.join(self.d, "app.pcap"), (6, ME, 9, "1.2.3.4", 443, 1, SYN, b""), link=239)
+        fixed, _ = self.check("remedy", apt="libjack0")
+        self.assertEqual((fixed["leftovers"]["remove"], fixed["network"]["destination_count"]), (["~/.app"], 1))
+        record = {"verdict": "error-dialog", "checks": {"remedy": {"status": "ok", "data": fixed}}}
+        for name, expected in (("leftovers", "~/.app"), ("network", "1.2.3.4")):
+            empty = idle if name == "leftovers" else {**fixed["network"], "destinations": [], "destination_count": 0}
+            page = "\n".join(CHECKS[name].render(empty, md, record))
+            self.assertIn(expected, page)
+            self.assertIn("re-test with libjack0", page)
+            self.assertIn("says little", "\n".join(CHECKS[name].render(empty, md, {**record, "checks": {}})))
+
+    def test_the_schema_copies_are_in_step(self):
+        def load(n):
+            with open(os.path.join(REPO, "schema", "checks", f"{n}.schema.json"), encoding="utf-8") as f:
+                return json.load(f)
+        for name in ("network", "leftovers"):
+            for key, value in load("remedy")["$defs"][name].items():
+                self.assertEqual(value, load(name)[key])
+
+
 class Launches(Base):
     def launch(self, name, window="1\tMy | App\tWIDTH=600 HEIGHT=400\n", **run):
         self.run_json(name, "run.json", **run)

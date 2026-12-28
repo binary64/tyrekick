@@ -48,4 +48,4 @@ def render(data, md, record):
         f"| CPU time | {data['cpu_seconds']:.1f} s in {int(data['observed_seconds'])} s |",
         f"| Processes | up to {int(data['peak_processes'])} |",
         "", f"<sub>One launch of the unpacked app with an empty home folder, on a {int(data['cpus'])}-core GitHub runner without a GPU, "
-        f"checked every {int(data['poll_ms'])} ms. Unpacking or mounting the AppImage is not included.{with_packages(data, md)}</sub>", ""]
+        f"checked every {int(data['poll_ms'])} ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache.{with_packages(data, md)}</sub>", ""]
