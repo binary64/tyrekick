@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img">
+<title>Download size: 1.3.6 40.0 MB, 1.3.7 40.0 MB, 1.3.8 40.1 MB</title>
+<style>
+  .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
+  .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
+  @media(prefers-color-scheme:dark){.bg{fill:#0d1117} text{fill:#8d96a0} .title,.value{fill:#e6edf3} .value{stroke:#0d1117}
+  .grid{stroke:#30363d} .line{stroke:#4493f8} .dot{fill:#4493f8}}
+</style>
+<rect class="bg" width="720" height="260" rx="6"/>
+<text class="title" x="70" y="24">Download size</text>
+<line class="grid" x1="70" x2="700" y1="216.0" y2="216.0"/>
+<text x="62" y="220.0" text-anchor="end">0 bytes</text>
+<line class="grid" x1="70" x2="700" y1="130.0" y2="130.0"/>
+<text x="62" y="134.0" text-anchor="end">25.0 MB</text>
+<line class="grid" x1="70" x2="700" y1="44.0" y2="44.0"/>
+<text x="62" y="48.0" text-anchor="end">50.0 MB</text>
+<polyline class="line" points="175.0,78.4 385.0,78.3 595.0,78.2"/>
+<circle class="dot" cx="175.0" cy="78.4" r="3.5"/>
+<text x="175.0" y="244" text-anchor="middle">1.3.6</text>
+<text class="value" x="175.0" y="69.4" text-anchor="middle">40.0 MB</text>
+<circle class="dot" cx="385.0" cy="78.3" r="3.5"/>
+<text x="385.0" y="244" text-anchor="middle">1.3.7</text>
+<text class="value" x="385.0" y="69.3" text-anchor="middle">40.0 MB</text>
+<circle class="dot" cx="595.0" cy="78.2" r="3.5"/>
+<text x="595.0" y="244" text-anchor="middle">1.3.8</text>
+<text class="value" x="595.0" y="69.2" text-anchor="middle">40.1 MB</text>
+</svg>
