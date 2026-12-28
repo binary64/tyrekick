@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "size check data (schema 1)",
+  "type": "object",
+  "required": [
+    "total_bytes",
+    "files",
+    "components",
+    "largest",
+    "duplicate_groups",
+    "duplicates",
+    "duplicates_stored_once",
+    "savings"
+  ],
+  "properties": {
+    "total_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "bytes",
+          "files"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "files": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "largest": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "rank",
+          "file",
+          "bytes"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "duplicate_groups": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duplicates": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "rank",
+          "bytes_each",
+          "copies",
+          "files"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes_each": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "copies": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "files": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    },
+    "duplicates_stored_once": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "savings": {
+      "type": "object",
+      "required": [
+        "duplicates",
+        "strip",
+        "locales"
+      ],
+      "properties": {
+        "duplicates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strip": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "locales": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

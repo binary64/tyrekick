@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clutter check data (schema 1)",
+  "type": "object",
+  "required": [
+    "categories"
+  ],
+  "properties": {
+    "categories": {
+      "type": "object",
+      "required": [
+        "debug_info",
+        "symbol_tables",
+        "static_archives",
+        "headers",
+        "python_cache",
+        "tests",
+        "git"
+      ],
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "files",
+          "bytes",
+          "largest"
+        ],
+        "properties": {
+          "files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "largest": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    }
+  }
+}

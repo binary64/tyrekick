@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "desktop check data (schema 1)",
+  "type": "object",
+  "required": [
+    "desktop_file",
+    "desktop_files",
+    "desktop_validation",
+    "icon",
+    "appstream_file",
+    "appstream_files",
+    "appstream_validation"
+  ],
+  "properties": {
+    "desktop_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "desktop_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "desktop_validation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "tool",
+        "errors",
+        "warnings",
+        "notes",
+        "messages"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "messages": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "rank",
+              "level",
+              "text"
+            ],
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "level": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "hint",
+                  "info",
+                  "pedantic"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      }
+    },
+    "icon": {
+      "type": "object",
+      "required": [
+        "name",
+        "sizes",
+        "svg",
+        "wrong_size",
+        "at_root",
+        "dir_icon",
+        "dir_icon_broken"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "sizes": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "svg": {
+          "type": "boolean"
+        },
+        "wrong_size": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "folder",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "folder": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "at_root": {
+          "type": "boolean"
+        },
+        "dir_icon": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "format",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "format": {
+              "enum": [
+                "png",
+                "svg",
+                "xpm",
+                "unknown"
+              ]
+            },
+            "width": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "height": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "dir_icon_broken": {
+          "type": "boolean"
+        }
+      }
+    },
+    "appstream_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "appstream_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "appstream_validation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "tool",
+        "errors",
+        "warnings",
+        "notes",
+        "messages"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "messages": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "rank",
+              "level",
+              "text"
+            ],
+            "properties": {
+              "rank": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "level": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "hint",
+                  "info",
+                  "pedantic"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
