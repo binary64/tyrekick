@@ -51,7 +51,7 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
    - runs the **static** checks (desktop entry, AppStream, Electron, AppRun kind, oldest
      Debian/Ubuntu/Fedora/RHEL that has the symbol versions it needs, every library a
      bundled ELF links against that the AppImage doesn't ship, package list, setuid files,
-     binary hardening) and the **evidence** checks (windows, processes, DNS, connections,
+     binary hardening, desktop file and icons, sizes, licences, packaging tool) and the **evidence** checks (windows, processes, DNS, connections,
      files written/deleted, libraries it looked for and didn't find, risky behaviour)
    - packs the raw evidence (strace, pcap, window list, file list, readelf output,
      screenshot) into `evidence.tar.zst`
@@ -71,6 +71,7 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
    - **arm**: the same sandbox on an ARM runner, if the yaml has `asset_aarch64`
    - **security** (never runs the app): signature and published checksum, known
      vulnerabilities (grype), ClamAV, Electron versions and settings
+   - **updates** (never runs the app): does the `.zsync` file named in the update information exist?
    - **virustotal**: looks up the file's sha256, never uploads it. The only job with a
      secret (`VT_API_KEY`); it doesn't touch the AppImage. Without the secret it's skipped
 4. **publish** (write access, never runs anything from the sandbox) treats the artifacts as
@@ -96,6 +97,19 @@ never gives a verdict: finding nothing in 40 seconds and a few databases proves 
 
 `tests/canary/` holds a fixture that does the bad things on purpose. CI runs it through the
 real sandbox script and fails unless every one of them is reported.
+
+## Packaging checks
+
+The **Packaging** section answers "is it well made?" from the file alone:
+
+| Check | Looks at | Limits |
+| --- | --- | --- |
+| Packaging tool | runtime version; traces of linuxdeploy, appimagetool, electron-builder, appimage-builder, go-appimage | most tools leave no version, some leave nothing |
+| Desktop integration | `desktop-file-validate`, icon sizes, `.DirIcon`, `appstreamcli validate --no-net` | |
+| Update information | the `.upd_info` section, and whether the `.zsync` file it points to exists | an app's own updater isn't tested |
+| Size | bytes per component (Chromium, Qt, GTK, ICU...), duplicate files, what `strip` and fewer translations would save | sorted by file name and place; unpacked sizes |
+| Licences | licence files, Debian copyright files, the package list; GPL parts in a closed app are marked "worth a check" | recognised by wording, not legal advice |
+| Development leftovers | debug information, static libraries, headers, bytecode, tests, `.git` | archives such as asar aren't opened |
 
 ## Records, history and evidence
 

@@ -130,6 +130,10 @@ jobs:
         continue-on-error: true
         run: bash scripts/get-tool.sh syft
 
+      - name: Install the desktop file and AppStream validators (after the run too)
+        continue-on-error: true
+        run: sudo apt-get install -y -qq --no-install-recommends desktop-file-utils appstream >/dev/null
+
       - name: Static and evidence checks
         env:
           CTX: ${{ needs.prepare.outputs.ctx }}
