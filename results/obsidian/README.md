@@ -1,8 +1,8 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T15:43:40Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52328837542)
+**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T16:31:11Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52337397470)
 
-<sub>Analyser 791512e (major 1) · ubuntu-24.04-xvfb · 4 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser e23c275 (major 2) · ubuntu-24.04-xvfb · 5 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -68,29 +68,13 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 - Needs glibc ≥ 2.34
 - Desktop entry: Obsidian · Obsidian · Office;
 
-## What it did in 40 seconds
+## What it did in 41 seconds
 
 Exit code: `None` (empty = still running when stopped) · launched with `--no-sandbox`
 
 **Windows**
 
 - Obsidian (800×650)
-
-**DNS lookups**
-
-- `glb-p4a577-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-prod-eus-02.githubapp.com`
-- `raw.githubusercontent.com`
-- `redirector.gvt1.com`
-- `releases.obsidian.md`
-- `rr3---sn-vgqskndz.gvt1.com`
-
-**Outbound connections**
-
-- `104.26.1.147:443`
-- `142.250.125.138:443`
-- `185.199.110.133:443`
-- `209.85.164.168:443`
 
 **Processes started**
 
@@ -100,21 +84,22 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 **Files written outside the app**
 
-- `/var/cache/fontconfig/ (7 files)`
-- `~/.cache/fontconfig/ (55 files)`
+- `/var/cache/fontconfig/ (3 files)`
+- `~/.cache/fontconfig/ (53 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
-- `~/.config/obsidian/ (69 files)`
+- `~/.config/obsidian/ (72 files)`
+- `~/.fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-12`
 - `~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12`
 - `~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12`
-- `~/.fontconfig/573ec803664ed168555e0e8b6d0f0c7f-le64.cache-12`
-- `~/.fontconfig/707971e003b4ae6c8121c3a920e507f5-le64.cache-12`
-- `~/.fontconfig/d82eb4fd963d448e2fcb7d7b793b5df3-le64.cache-12`
-- `~/.local/share/ (5 files)`
+- `~/.fontconfig/57e423e26b20ab21d0f2f29c145174c3-le64.cache-12`
+- `~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12`
+- `~/.local/share/pki/ (5 files)`
 
 **Files deleted in home**
 
 - `~/.cache/fontconfig/ (41 files)`
-- `~/.local/share/ (2 files)`
+- `~/.config/obsidian/ (1 file)`
+- `~/.local/share/pki/ (2 files)`
 
 <details><summary>stderr (last 3 KB)</summary>
 
@@ -122,6 +107,83 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 ```
 </details>
+
+## Behaviour
+
+Measured in short runs nobody touched, on a machine without a GPU.
+
+### Start-up, memory and CPU
+
+| | |
+| --- | --- |
+| First window after | **0.8 s** (Obsidian) |
+| Peak memory | **809 MB** resident, 345 MB with shared memory counted once |
+| CPU time | 0.8 s in 40 s |
+| Processes | up to 7 |
+
+<sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache.</sub>
+
+### Network
+
+| Server | Port | Protocol | On the tracker list |
+| --- | --- | --- | --- |
+| `raw.githubusercontent.com` | 443 | tls | no |
+| `redirector.gvt1.com` | 443 | tls | no |
+| `releases.obsidian.md` | 443 | tls | no |
+| `rr2---sn-2op5q5-52.gvt1.com` | 443 | quic | no |
+| `rr2---sn-2op5q5-52.gvt1.com` | 443 | tls | no |
+
+<sub>Packets sent by the app's own user account; the test machine's traffic is not included. Names come from TLS, HTTP or DNS; for QUIC only from DNS. Tracker list: The Block List Project, tracking v2026.10.26. A server on it isn't proof of tracking.</sub>
+
+### Without a network
+
+✅ Starts offline: Obsidian
+
+<sub>First start with an empty home folder and no network interface.</sub>
+
+### What it leaves behind
+
+104 new files in 41 new folders, 4.4 MB.
+
+| Where | Files | Size |
+| --- | --: | --: |
+| `~/.config/obsidian` | 68 | 2.8 MB |
+| `~/.cache/mesa_shader_cache` | 7 | 1.3 MB |
+| `~/.cache/fontconfig` | 24 | 0.2 MB |
+| `~/.local/share/pki` | 3 | 66.0 kB |
+| `/tmp/scoped_dirXXXXXX` | 2 | 19 bytes |
+
+To remove it all, **including your settings and anything the app keeps there**, close the app, leave out anything another program of yours also uses, and run:
+
+```bash
+rm -rf -- ~/'.config/obsidian'
+```
+
+Not in that list, because other programs or you use them too: `~/.cache/fontconfig`, `~/.cache/mesa_shader_cache`, `~/.local/share/pki`
+
+<sub>From one short run nobody touched, ended by force, so temporary files it would tidy up on a normal exit are included. Use may create more.</sub>
+
+### Accessibility
+
+- Registers with the accessibility bus (Chromium): 105 elements
+- **96%** of buttons, menu items, fields and other controls have a name (55 of 57)
+
+| Control | With a name |
+| --- | --- |
+| combo box | 0 of 1 |
+| menu | 0 of 1 |
+| menu item | 51 of 51 |
+| push button | 4 of 4 |
+
+<sub>First screen only, read over AT-SPI. A name can still be a bad name.</sub>
+
+### On a 2x (HiDPI) screen
+
+| 1x | 2x |
+| --- | --- |
+| ![at 1x](screenshot.png) | ![at 2x](screenshot-2x.png) |
+
+<sub>1x is the main test. 2x is a separate launch on a 2560×1600 screen; sharp text and the same layout mean it scales, tiny or blurry means it doesn't.</sub>
 
 ## Missing libraries
 
