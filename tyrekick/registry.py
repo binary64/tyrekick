@@ -11,6 +11,8 @@ A check is one file `checks/<name>.py` defining:
     def render(data, md, record) -> list[str]   # optional: Markdown lines for the app page
                                 # (md = tyrekick.md escape helpers; data is untrusted text)
     ORDER = 50                  # optional: position on the app page (lower = higher up)
+    SECTION = "Security"        # optional: group checks with neighbouring ORDERs under one heading...
+    TITLE = "ClamAV scan"       # ...with this sub-heading each
 
 Files starting with "_" are helpers, not checks. No registry file to edit: dropping a
 new file into checks/ is enough for static and evidence checks.

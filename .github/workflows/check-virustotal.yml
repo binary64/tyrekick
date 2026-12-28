@@ -1,0 +1,44 @@
+name: check-virustotal
+
+# Job check `virustotal` (checks/virustotal.py): looks up the AppImage's sha256, never
+# uploads anything. The only job that gets the VT_API_KEY secret, so it touches nothing
+# from the AppImage: no download, no sandbox artifact, just the hash from the prepare job.
+# Without the secret (or on a fork's pull request) the check records "skipped".
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+    secrets:
+      VT_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  virustotal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Look up the hash
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          CTX: ${{ inputs.ctx }}
+        run: |
+          printf '%s' "$CTX" > "$RUNNER_TEMP/meta.json"
+          python3 scripts/run_checks.py --only virustotal --meta "$RUNNER_TEMP/meta.json" --out check-out
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-virustotal
+          path: check-out/
+          retention-days: 7

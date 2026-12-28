@@ -10,7 +10,8 @@ name: job-checks
 #     scripts/run_checks.py (plus optional *.png, published as <name>-<file>.png)
 #   - if it runs the app: permissions contents: read, persist-credentials: false and no
 #     `secrets.` anywhere in the file (CI enforces this)
-#   - if it needs a secret and never runs the app: add `secrets: inherit` to its line
+#   - if it needs a secret and never runs the app: pass exactly that secret on its line
+#   - several checks may share one workflow: it uploads one artifact per check
 # Publish waits for all of them; a check that fails or produces nothing is recorded as
 # status "error", so one broken check never loses the others.
 
@@ -20,12 +21,17 @@ on:
       ctx:
         type: string
         required: true
+    secrets:
+      VT_API_KEY:
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   deps: { uses: ./.github/workflows/check-deps.yml, with: { ctx: "${{ inputs.ctx }}" } }
+  security: { uses: ./.github/workflows/check-security.yml, with: { ctx: "${{ inputs.ctx }}" } }
+  virustotal: { uses: ./.github/workflows/check-virustotal.yml, with: { ctx: "${{ inputs.ctx }}" }, secrets: { VT_API_KEY: "${{ secrets.VT_API_KEY }}" } }
   remedy: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-remedy.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
   distros: { uses: ./.github/workflows/check-distros.yml, with: { ctx: "${{ inputs.ctx }}" } }
   fuse: { uses: ./.github/workflows/check-fuse.yml, with: { ctx: "${{ inputs.ctx }}" } }

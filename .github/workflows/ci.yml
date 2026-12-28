@@ -17,6 +17,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Proves the behaviour check works: a fixture that opens planted SSH and browser canaries,
+  # adds itself to autostart and so on goes through the real sandbox script and must be flagged.
+  canary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Build the fixture
+        run: bash tests/canary/build.sh "$RUNNER_TEMP/canary.AppImage"
+
+      - name: Run it in the sandbox
+        env:
+          RUN_SECONDS: "8"
+        run: |
+          bash scripts/kick.sh "file://$RUNNER_TEMP/canary.AppImage" \
+            "$(sha256sum "$RUNNER_TEMP/canary.AppImage" | cut -d' ' -f1)" /tmp/tyrekick out
+
+      - name: Every planted behaviour must be reported
+        run: |
+          python3 scripts/run_checks.py --only behaviour --only privileges --app /tmp/tyrekick/app.AppImage \
+            --root /tmp/tyrekick/squashfs-root --evidence out/evidence --out out/checks
+          python3 tests/canary/expect.py out/checks
+
   ci:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
