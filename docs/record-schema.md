@@ -101,7 +101,8 @@ null}, `table` (the date `data/distro-versions.json` was measured). Covers every
 side tools included.
 
 **`distros`** (phase `job`, `check-distros.yml`, one container per distro): `distros` {id: {verdict,
-loader_error, missing_libs, libs_not_found, windows, exit_code, os, glibc, image}}. `verdict` is one
+loader_error, missing_libs, libs_not_found, windows, exit_code,
+stderr_tail (empty if launched), os, glibc, image}}. `verdict` is one
 of the `dynamic` verdicts, or `missing-libs` / `system-too-old` when the loader said so, or
 `not-tested` with a `reason`. `image` is the exact container digest.
 

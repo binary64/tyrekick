@@ -37,6 +37,8 @@ attempt() {  # <name> [runtime args...]
   list_windows :99 > "$dir/windows.tsv"
   kill "$watcher" 2>/dev/null || true
   stop_app
+  # Killing the app leaves its mount behind, which the next attempt would mistake for its own.
+  awk '$2 ~ "^/tmp/[.]mount_" {print $2}' /proc/mounts | xargs -r -n1 sudo umount -l
   run_json "$dir/run.json" "mounted=$([ -e "$dir/mounted" ] && echo yes || echo no)" "started=$([ -e "$dir/started" ] && echo yes || echo no)"
   rm -f "$dir/mounted" "$dir/started"
   tail -c 3000 "$dir/trace/stderr" | tee "$dir/trace/tail"; mv "$dir/trace/tail" "$dir/trace/stderr"

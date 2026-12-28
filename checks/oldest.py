@@ -118,9 +118,11 @@ def render(data, md, record):
             more = f" and {s['files'] - 1} more" if s["files"] > 1 else ""
             out.append(f"| {PROVIDER[family]}{' (bundled, so no limit)' if s['bundled'] else ''} | "
                        f"`{family}_{md.html(s['version'])}` | `{cell(s['needed_by'][0])}`{more} |")
-    for t in data["toolkits"]:
-        label = {"gtk": "GTK", "qt": "Qt"}.get(t["toolkit"], "")
-        out.append(f"| {label} {md.e(t['major'])}{' (bundled, so no limit)' if t['bundled'] else ''} | - | - |")
+    toolkits = [f"{ {'gtk': 'GTK', 'qt': 'Qt'}.get(t['toolkit'], '') } {md.e(t['major'])}".strip()
+                + (" (bundled, so no limit)" if t["bundled"] else "")
+                for t in sorted(data["toolkits"], key=lambda t: (t["toolkit"], t["major"]))]
+    if toolkits:
+        out += ["", f"Links against {', '.join(toolkits)}."]
     out += ["", f"<sub>From the symbol versions of every bundled ELF, against what each release ships "
             f"([table](../../data/distro-versions.json), measured {md.e(data['table'])}, starting at Debian 10, "
             "Ubuntu 18.04, Fedora 36 and RHEL 8). If only a side tool needs the newest version, the main program may start on something older; "

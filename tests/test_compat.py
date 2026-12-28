@@ -98,6 +98,9 @@ class Distros(Base):
         for component in data["components"]:
             self.assertEqual(set(component["packages"]), set(matrix), component["id"])
         self.assertNotIn("libjack", baseline.dockerfile(data, "ubuntu-24.04"))
+        for distro in ("ubuntu-22.04", "ubuntu-24.04"):
+            # Ubuntu's GTK defaults to the Yaru icons and aborts some apps when they are absent
+            self.assertIn("yaru-theme-icon", baseline.packages(data, distro))
 
 
 class Oldest(unittest.TestCase):
@@ -162,6 +165,16 @@ class Resolve(Base):
         write(self.dir, {"runtime_libs.json": {"data": {"not_found": [
             {"soname": "libva.so.2"}, {"soname": "x; rm -rf /"}, {"soname": "libjack.so.0"}, "junk"]}}})
         self.assertEqual(resolve.runtime_misses(os.path.join(self.dir, "static.json"), {"libjack.so.0": []}), ["libva.so.2"])
+
+    def test_libraries_nobody_ships_are_listed_once(self):
+        lib = {"soname": "libodd.so.1", "providers": {"arch": [], "fedora": []}}
+        remedies = [{"id": "arch", "label": "Arch", "command": None, "notes": ["no arch package ships libodd.so.1"]}]
+        render = CHECKS["deps"].render_optional
+        self.assertNotIn("Arch", "\n".join(render({"libraries": [lib], "remedies": remedies}, md)))
+        both = [lib, {"soname": "libva.so.2", "providers": {"arch": ["libva"]}}]
+        remedies[0]["command"] = "sudo pacman -S --needed libva"
+        page = "\n".join(render({"libraries": both, "remedies": remedies}, md))
+        self.assertEqual((page.count("libodd.so.1"), page.count("pacman")), (2, 1))
 
 
 if __name__ == "__main__":

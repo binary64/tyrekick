@@ -33,10 +33,15 @@ def render_optional(section, md):
     out = ["## Optional at runtime", "",
            "While running, it also tried to load " + ", ".join(f"`{md.html(m.get('soname'))}`" for m in libs)
            + " and didn't find it anywhere. If the app works, you only need these for optional features.", ""]
+    nowhere = {str(m.get("soname")) for m in libs if not any((m.get("providers") or {}).values())}
+    if nowhere:
+        out += ["No distro we look at packages " + ", ".join(f"`{md.html(so)}`" for so in sorted(nowhere)) + ".", ""]
+    if len(nowhere) == len(libs):
+        return out
     remedies = sorted(section.get("remedies") or [],
                       key=lambda r: ORDER_IDS.index(r.get("id")) if r.get("id") in ORDER_IDS else 99)
     for r in remedies:
-        notes = "; ".join(r.get("notes") or [])
+        notes = "; ".join(n for n in r.get("notes") or [] if not any(n.endswith(f" {so}") for so in nowhere))
         out.append(f"- {md.e(r.get('label'))}: " + (f"`{md.html(r['command'])}`" if r.get("command") else "nothing to install")
                    + (f" ({md.e(notes)})" if notes else ""))
     return out + [""]

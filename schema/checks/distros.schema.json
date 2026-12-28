@@ -58,7 +58,8 @@
           "maxItems": 5,
           "items": {"type": "string", "maxLength": 200}
         },
-        "exit_code": {
+        "stderr_tail": {"type": "string", "maxLength": 600},
+          "exit_code": {
           "type": ["integer", "null"]
         },
         "os": {"type": "string", "maxLength": 100},

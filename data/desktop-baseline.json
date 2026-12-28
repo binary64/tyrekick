@@ -107,11 +107,11 @@
   },
   {
    "id": "gtk",
-   "why": "GTK 3 and 4 with settings, icons and MIME data (Electron links GTK 3)",
+   "why": "GTK 3 and 4 with settings, MIME data and the icon theme the distro's GTK defaults to (Electron links GTK 3)",
    "packages": {
     "debian-12": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
-    "ubuntu-22.04": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
-    "ubuntu-24.04": ["libgtk-3-0t64", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
+    "ubuntu-22.04": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info", "yaru-theme-icon"],
+    "ubuntu-24.04": ["libgtk-3-0t64", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info", "yaru-theme-icon"],
     "fedora": ["gtk3", "gtk4", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
     "arch": ["gtk3", "gtk4", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
     "opensuse-tumbleweed": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"]

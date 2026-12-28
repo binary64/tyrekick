@@ -45,6 +45,7 @@ def judge(ctx, dynamic):
         "libs_not_found": libraries_not_found(paths)[:50],
         "windows": [w["title"] for w in seen["windows"]][:5],
         "exit_code": seen["exit_code"],
+        "stderr_tail": "" if verdict == "launched" else seen["stderr_tail"][-600:],
         "os": str(info.get("os", ""))[:100],
         "glibc": str(info.get("glibc", ""))[:20],
         "image": str(info.get("image", ""))[:200],
