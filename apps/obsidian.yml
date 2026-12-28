@@ -2,3 +2,4 @@ name: Obsidian
 github: obsidianmd/obsidian-releases
 asset: ^Obsidian-[0-9.]+\.AppImage$
 homepage: https://obsidian.md
+asset_aarch64: ^Obsidian-[0-9.]+-arm64\.AppImage$
