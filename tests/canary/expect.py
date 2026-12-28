@@ -9,7 +9,7 @@ from tyrekick import md  # noqa: E402
 from tyrekick.registry import discover  # noqa: E402
 
 out = {}
-for name in ("behaviour", "privileges"):
+for name in ("behaviour", "privileges", "leftovers", "network"):
     with open(os.path.join(sys.argv[1], f"{name}.json"), encoding="utf-8") as f:
         env = json.load(f)
     assert env["status"] == "ok", env
@@ -35,5 +35,15 @@ if [x["path"] for x in p["setuid_setgid"]] != ["setuid-tool"]:
     problems.append(f"setuid: {p['setuid_setgid']}")
 if p["capabilities"] != [{"path": "raw-net-tool", "capabilities": "cap_net_raw=ep"}]:
     problems.append(f"capabilities: {p['capabilities']}")
+left, net = out["leftovers"], out["network"]
+if left["remove"] != ["~/.config/autostart/canary.desktop", "~/.config/systemd/user/canary.service",
+                      "~/.local/share/applications/canary.desktop"]:
+    problems.append(f"leftovers to remove: {left['remove']}")
+if "~/.bashrc" not in left["changed"]:
+    problems.append(f"changed files: {left['changed']}")
+if net["attribution"] != "uid" or [(d["host"], d["protocol"], d["scope"]) for d in net["destinations"]] != [("canary.example", "http", "local network")]:
+    problems.append(f"network: {net}")
+if net["http_requests"] != [{"method": "GET", "host": "canary.example", "path": "/hello"}]:
+    problems.append(f"plain HTTP: {net['http_requests']}")
 print("\n".join(problems) or "every planted behaviour was reported")
 sys.exit(bool(problems))

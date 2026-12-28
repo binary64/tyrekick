@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "startup check data (schema 1)",
+  "description": "Time to the first window, peak memory and CPU time of one launch.",
+  "type": "object",
+  "required": [
+    "cpu_seconds",
+    "cpus",
+    "exit_code",
+    "extra_args",
+    "first_window_ms",
+    "observed_seconds",
+    "packages",
+    "peak_processes",
+    "peak_pss_bytes",
+    "peak_rss_bytes",
+    "poll_ms",
+    "verdict",
+    "window",
+    "windows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {
+      "enum": [
+        "launched",
+        "error-dialog",
+        "running-no-window",
+        "exited-cleanly-no-window",
+        "crashed"
+      ]
+    },
+    "window": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "height",
+            "title",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "extra_args": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 101,
+        "pattern": "^[a-z0-9][a-z0-9+.-]{0,100}$"
+      }
+    },
+    "first_window_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "windows": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "height",
+          "ms",
+          "title",
+          "width"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "peak_rss_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "peak_pss_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "peak_processes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cpu_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cpus": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observed_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "poll_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

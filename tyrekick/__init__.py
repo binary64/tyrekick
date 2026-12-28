@@ -13,7 +13,7 @@ The exact analyser build is the tyrekick git commit SHA recorded as `analyser_ve
 """
 
 RECORD_SCHEMA = 1
-ANALYSER_MAJOR = 1
+ANALYSER_MAJOR = 2      # 2: dynamic.dns_lookups holds only the app's lookups, not the runner's
 
 # The sandbox the app runs in (.github/workflows/kick.yml, scripts/kick.sh). Records are
 # only comparable within one environment; reanalysed records say "reanalysis".

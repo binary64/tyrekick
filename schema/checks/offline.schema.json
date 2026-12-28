@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "offline check data (schema 1)",
+  "description": "Result of a launch without a network.",
+  "type": "object",
+  "required": [
+    "exit_code",
+    "extra_args",
+    "packages",
+    "stderr_tail",
+    "verdict",
+    "window"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {
+      "enum": [
+        "launched",
+        "error-dialog",
+        "running-no-window",
+        "exited-cleanly-no-window",
+        "crashed"
+      ]
+    },
+    "window": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "height",
+            "title",
+            "width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "extra_args": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "packages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 101,
+        "pattern": "^[a-z0-9][a-z0-9+.-]{0,100}$"
+      }
+    },
+    "stderr_tail": {
+      "type": "string",
+      "maxLength": 600
+    }
+  }
+}

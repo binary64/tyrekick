@@ -139,6 +139,7 @@ def make_record(a, registry):
 
 SECTIONS = {
     "Security": "What was observed in one short run and in the files, and what was not checked. Not a verdict.",
+    "Behaviour": "Measured in short runs nobody touched, on a machine without a GPU.",
     "Packaging": "How the AppImage is put together, read from the file without running it.",
 }
 
