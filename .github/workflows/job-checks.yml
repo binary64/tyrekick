@@ -37,4 +37,5 @@ jobs:
   distros: { uses: ./.github/workflows/check-distros.yml, with: { ctx: "${{ inputs.ctx }}" } }
   fuse: { uses: ./.github/workflows/check-fuse.yml, with: { ctx: "${{ inputs.ctx }}" } }
   wayland: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-wayland.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
+  launches: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-launches.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
   arm: { uses: ./.github/workflows/check-arm.yml, with: { ctx: "${{ inputs.ctx }}" } }

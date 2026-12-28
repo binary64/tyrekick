@@ -37,11 +37,10 @@ make_user() {
   sudo install -d -o "$SANDBOX_USER" -m 700 "$RUNTIME"
 }
 
-as_app_user() {  # env assignments and command
-  sudo -u "$SANDBOX_USER" -H env -i HOME="/home/$SANDBOX_USER" USER="$SANDBOX_USER" \
-    PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$RUNTIME" \
-    GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1 "$@"
-}
+AS_APP_USER=(sudo -u "$SANDBOX_USER" -H env -i HOME="/home/$SANDBOX_USER" USER="$SANDBOX_USER"
+  PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$RUNTIME"
+  GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1)
+as_app_user() { "${AS_APP_USER[@]}" "$@"; }   # env assignments and command
 
 start_x() {
   Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &

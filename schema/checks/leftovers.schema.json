@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "leftovers check data (schema 1)",
+  "description": "Files and folders that exist after the run and did not before.",
+  "type": "object",
+  "required": [
+    "bytes",
+    "changed",
+    "files",
+    "folders",
+    "group_count",
+    "groups",
+    "not_listed",
+    "remove",
+    "shared"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "folders": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "required": [
+          "bytes",
+          "files",
+          "folders",
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "folders": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "group_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "changed": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "remove": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "string",
+        "maxLength": 4096,
+        "pattern": "^~(/[^/'\"\\\\$`\\n]+)+$"
+      }
+    },
+    "shared": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "not_listed": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

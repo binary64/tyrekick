@@ -1,12 +1,13 @@
 """What the app did while it ran: windows, processes, DNS, connections, files.
 
-Reads only the raw evidence captured in the sandbox (strace log, tcpdump text, window
+Reads only the raw evidence captured in the sandbox (strace log, packet captures, window
 list, stderr), so it can be re-run later from an evidence bundle without the app.
 """
 import glob
 import os
 import re
 
+from checks import _net
 from tyrekick.registry import Skip
 
 NAME = "dynamic"
@@ -20,13 +21,16 @@ def read_lines(path):
         yield from f
 
 
+def group_key(path):
+    """The folder a path is reported under: ~/.cache/fontconfig, /tmp/x, /var/cache/fontconfig."""
+    return "/".join(path.split("/")[:3 if path.startswith(("~", "/tmp/")) else 4])
+
+
 def collapse(paths, limit=40):
     """Group to folder level: ~/.cache/fontconfig/abc.cache -> ~/.cache/fontconfig/ (n files)."""
     groups = {}
     for x in paths:
-        parts = x.split("/")
-        key = "/".join(parts[:3]) if x.startswith("~") else "/".join(parts[:4])
-        groups.setdefault(key, set()).add(x)
+        groups.setdefault(group_key(x), set()).add(x)
     out = []
     for key in sorted(groups):
         n = len(groups[key])
@@ -79,12 +83,10 @@ def run(ctx):
                 if m and m.group(1).startswith(home):
                     deleted.add("~" + m.group(1)[len(home):])
 
-    dns = set()
-    if ctx.has("net.txt"):
-        for line in read_lines(ctx.path("net.txt")):
-            m = re.search(r" (A|AAAA)\? ([^ ]+?)\.? \(", line)
-            if m:
-                dns.add(m.group(2))
+    try:
+        dns = (_net.app_traffic(ctx) or {}).get("dns_names", [])
+    except ValueError:               # a damaged capture must not cost us the verdict; `network` reports it
+        dns = []
 
     stderr_tail = ""
     if ctx.has("trace", "stderr"):
@@ -126,6 +128,10 @@ def verdict(data):
 def render(data, md, record):
     dy = data
     windows = sorted(dy.get("windows") or [], key=lambda w: -(w.get("width", 0) * w.get("height", 0)))
+    network = []
+    if ((record.get("checks") or {}).get("network") or {}).get("status") != "ok":     # it has a section of its own
+        network = ["**DNS lookups**", "", md.bullets(dy.get("dns_lookups")), "",
+                   "**Outbound connections**", "", md.bullets(dy.get("outbound_connections")), ""]
     return [
         f"## What it did in {md.e(dy.get('observed_seconds'))} seconds",
         "",
@@ -136,8 +142,7 @@ def render(data, md, record):
         "",
         "\n".join(f"- {md.e(w['title'])} ({w['width']}×{w['height']})" for w in windows) or "_no window appeared_",
         "",
-        "**DNS lookups**", "", md.bullets(dy.get("dns_lookups")), "",
-        "**Outbound connections**", "", md.bullets(dy.get("outbound_connections")), "",
+        *network,
         "**Processes started**", "", md.bullets(dy.get("processes_started")), "",
         "**Files written outside the app**", "", md.bullets(dy.get("files_written")), "",
         "**Files deleted in home**", "", md.bullets(dy.get("files_deleted")), "",
