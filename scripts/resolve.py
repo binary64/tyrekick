@@ -4,7 +4,7 @@ desktop does not have, and how to install them on each distro.
 
 This is the engine of the `deps` check (checks/deps.py), run step by step by
 .github/workflows/check-deps.yml: a clean VM that never executes the AppImage. Its only
-input from the sandbox is the `static` check's output (checks/static.json), treated as
+input from the sandbox is the output of the `static` and `runtime_libs` checks, treated as
 untrusted data (every soname is validated before it reaches a command line or a lookup).
 
   resolve.py ubuntu <static.json> <work>   stock Ubuntu 24.04 desktop + apt
@@ -16,6 +16,8 @@ untrusted data (every soname is validated before it reaches a command line or a 
 Output (deps.json):
   missing:  [{soname, needed_by, appimage_excludelist, providers: {ubuntu-24.04, nix, fedora, arch}}]
   remedies: [{id, label, packages, command, snippet?, snippet_lang?, notes, checked}]
+  optional_at_runtime: {libraries: [{soname, appimage_excludelist, providers}], remedies: [...]}
+                       libraries the app dlopen()ed without success (checks/runtime_libs.py)
 """
 import gzip
 import json
@@ -30,6 +32,8 @@ PKG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.+-]{0,100}$")
 FILE = re.compile(r"[^A-Za-z0-9._+-]")
 UBUNTU = "http://archive.ubuntu.com/ubuntu/dists"
 LIBDIRS = {"usr/lib/x86_64-linux-gnu", "lib/x86_64-linux-gnu", "usr/lib64", "lib64", "usr/lib", "lib"}
+OTHERS = [("fedora", "Fedora (dnf)", "sudo dnf install"),
+          ("arch", "Arch, Manjaro (pacman)", "sudo pacman -S --needed")]
 EXCLUDELIST = "https://raw.githubusercontent.com/AppImageCommunity/pkg2appimage/master/excludelist"
 
 
@@ -68,6 +72,23 @@ def run(cmd, timeout=600):
     return p.returncode, p.stdout, p.stderr
 
 
+def nix_expr(attrs):
+    """appimage-run with extra libraries in its environment."""
+    return ("(builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}"
+            f".appimage-run.override {{ extraPkgs = p: [ {' '.join('p.' + a for a in attrs)} ]; }}")
+
+
+def runtime_misses(static_path, linked):
+    """Sonames from the runtime_libs check, next to static.json. Linked ones are covered already."""
+    path = os.path.join(os.path.dirname(static_path), "runtime_libs.json")
+    if not os.path.exists(path) or os.path.getsize(path) > 1024 * 1024:
+        return []
+    with open(path, encoding="utf-8") as f:
+        found = (json.load(f).get("data") or {}).get("not_found") or []
+    names = {x.get("soname") for x in found[:100] if isinstance(x, dict)}
+    return sorted(so for so in names if isinstance(so, str) and SONAME.match(so) and so not in linked)
+
+
 # ------------------------------------------------------------------ ubuntu
 def phase_ubuntu(static_path, work):
     os.makedirs(work, exist_ok=True)
@@ -80,6 +101,7 @@ def phase_ubuntu(static_path, work):
     for so, by in list(raw.items())[:300]:
         if isinstance(so, str) and SONAME.match(so):
             needs[so] = [str(b)[:200] for b in (by or [])[:5]]
+    runtime = runtime_misses(static_path, needs)
     src = os.environ.get("SOURCE_URL") or ""
     appfile = FILE.sub("", src.rsplit("/", 1)[-1])[:120] or "app.AppImage"
 
@@ -94,7 +116,7 @@ def phase_ubuntu(static_path, work):
     # Which package ships each soname, from the archive's Contents index.
     cache = os.environ.get("CONTENTS_CACHE", work)
     os.makedirs(cache, exist_ok=True)
-    providers = {so: {} for so in needs}       # soname -> {pkg: component}
+    providers = {so: {} for so in [*needs, *runtime]}       # soname -> {pkg: component}
     for suite in ("noble", "noble-updates"):
         path = fetch(f"{UBUNTU}/{suite}/Contents-amd64.gz", os.path.join(cache, f"Contents-{suite}.gz"))
         with gzip.open(path, "rt", encoding="utf-8", errors="replace") as f:
@@ -111,20 +133,23 @@ def phase_ubuntu(static_path, work):
     excluded = {line.split()[0] for line in fetch(EXCLUDELIST).splitlines()
                 if line.strip() and not line.startswith("#")}
     rank = {"main": 0, "restricted": 1, "universe": 2, "multiverse": 3}
-    missing = {}
-    for so, by in needs.items():
+
+    def lookup(so):
+        """None if a stock desktop already has it."""
         pk = providers[so]
         if any(p in manifest for p in pk):
-            continue                                       # a stock desktop already has it
+            return None
         best = sorted(pk, key=lambda p: (rank.get(pk[p], 9), "-dbg" in p, len(p), p))
-        missing[so] = {"soname": so, "needed_by": by, "appimage_excludelist": so in excluded,
-                       "providers": {"ubuntu-24.04": best[:4]}}
+        return {"soname": so, "appimage_excludelist": so in excluded, "providers": {"ubuntu-24.04": best[:4]}}
+
+    missing = {so: {**m, "needed_by": by} for so, by in needs.items() if (m := lookup(so))}
+    optional = {so: m for so in runtime if (m := lookup(so))}
 
     state = {"appfile": appfile, "manifest": manifest_name, "all_needs": sorted(needs),
-             "missing": missing}
+             "missing": missing, "optional": optional}
     save(work, state)
     apt = sorted({m["providers"]["ubuntu-24.04"][0] for m in missing.values() if m["providers"]["ubuntu-24.04"]})
-    output(missing=len(missing), apt=" ".join(apt))
+    output(missing=len(missing), lookups=len(missing) + len(optional), apt=" ".join(apt))
 
 
 # ------------------------------------------------------------------ nix
@@ -148,7 +173,7 @@ def phase_nix(work):
     print("appimage-run", ar.strip(), "closure", len(closure), flush=True)
 
     attrs, in_env = {}, {}
-    for so in state["all_needs"]:
+    for so in [*state["all_needs"], *state["optional"]]:
         rc, o, err = run([locate, "--minimal", "--whole-name", "--at-root", f"/lib/{so}"], 120)
         print(f"nix-locate {so}: rc={rc} {o.split()[:6]} {err.strip()[-200:]}", flush=True)
         cands = sorted({re.sub(r"\.(out|lib)$", "", a) for a in o.split()},
@@ -172,27 +197,33 @@ def phase_nix(work):
         if so in in_env or so not in attrs:
             continue
         nix_missing[so] = attrs[so][0]
-    for so, m in state["missing"].items():
+    for so, m in [*state["missing"].items(), *state["optional"].items()]:
         m["providers"]["nix"] = [in_env[so]] if so in in_env else attrs.get(so, [])[:4]
+    state["optional_nix_extra"] = sorted({attrs[so][0] for so in state["optional"] if so in attrs and so not in in_env})
+    state["optional_in_appimage_run"] = {so: in_env.pop(so) for so in state["optional"] if so in in_env}
     state["nix"] = {"in_appimage_run": in_env, "extra": nix_missing,
                     "unknown": sorted(so for so in state["all_needs"] if so not in attrs)}
 
     extra = sorted(set(nix_missing.values()))
     if extra:
-        expr = ("(builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}"
-                f".appimage-run.override {{ extraPkgs = p: [ {' '.join('p.' + a for a in extra)} ]; }}")
+        expr = nix_expr(extra)
         rc, _, err = run(["nix", "eval", "--impure", "--raw", "--expr", f"({expr}).drvPath"], 600)
         state["nix"]["expr"] = expr
         state["nix"]["evaluates"] = rc == 0
         if rc:
             state["nix"]["eval_error"] = err[-400:]
+    if state["optional_nix_extra"]:
+        both = nix_expr(sorted({*extra, *state["optional_nix_extra"]}))
+        rc, _, _ = run(["nix", "eval", "--impure", "--raw", "--expr", f"({both}).drvPath"], 600)
+        state["optional_nix_expr"] = both if rc == 0 else None
     save(work, state)
 
 
 # ------------------------------------------------------------------ fedora / arch
 def phase_others(work):
     state = load(work)
-    sos = sorted(state["missing"])
+    wanted = {**state["missing"], **state["optional"]}
+    sos = sorted(wanted)
     if not sos:
         return
     fedora = "; ".join(
@@ -213,7 +244,7 @@ def phase_others(work):
                 if PKG.match(name) and name not in found[cur]:
                     found[cur].append(name)
         for so in sos:
-            state["missing"][so]["providers"][distro] = sorted(found.get(so, []), key=len)[:4]
+            wanted[so]["providers"][distro] = sorted(found.get(so, []), key=len)[:4]
         state[f"{distro}_image"] = image
     save(work, state)
 
@@ -225,6 +256,33 @@ def pick(missing, distro):
         c = m["providers"].get(distro) or []
         (pkgs.append(c[0]) if c else unresolved.append(so))
     return sorted(set(pkgs)), unresolved
+
+
+def optional_section(state):
+    """The same per-distro remedies for libraries the app tried to dlopen() and didn't find."""
+    libs, app, remedies = state["optional"], state["appfile"], []
+
+    def add(rid, label, pkgs, command, notes, checked):
+        remedies.append({"id": rid, "label": label, "packages": pkgs, "command": command,
+                         "notes": notes, "checked": checked})
+
+    if libs:
+        pk, un = pick(libs, "ubuntu-24.04")
+        add("ubuntu-24.04", "Ubuntu 24.04, Mint 22, Pop!_OS (apt)", pk, f"sudo apt install {' '.join(pk)}" if pk else None,
+            [f"no Ubuntu package ships {so}" for so in un], "packages resolved from the Ubuntu archive Contents index")
+    if libs and "nix" in state:
+        in_env, extra, expr = state["optional_in_appimage_run"], state["optional_nix_extra"], state.get("optional_nix_expr")
+        add("nix", "Nix, any distro (appimage-run)", extra,
+            f"nix shell --impure --expr '{expr}' -c appimage-run ./{app}" if expr else None,
+            [f"{so} comes from {a}, already in appimage-run's environment" for so, a in sorted(in_env.items())]
+            + [f"no nixpkgs package found for {so}" for so in sorted(libs) if not libs[so]["providers"].get("nix")],
+            "the expression evaluates against nixpkgs" if expr else "looked up with nix-locate")
+    for distro, label, tool in OTHERS:
+        if libs and f"{distro}_image" in state:
+            pk, un = pick(libs, distro)
+            add(distro, label, pk, f"{tool} {' '.join(pk)}" if pk else None,
+                [f"no {distro} package ships {so}" for so in un], f"queried in the {state[distro + '_image']} container")
+    return {"libraries": [libs[so] for so in sorted(libs)], "remedies": remedies}
 
 
 def phase_finish(work, out):
@@ -279,8 +337,7 @@ def phase_finish(work, out):
         remedies.append({"id": "nix", "label": "Nix, any distro (appimage-run)", "packages": [],
                          "command": None, "notes": ["Nix lookup failed in CI"], "checked": "failed"})
 
-    for distro, label, tool in (("fedora", "Fedora (dnf)", "sudo dnf install"),
-                                ("arch", "Arch, Manjaro (pacman)", "sudo pacman -S --needed")):
+    for distro, label, tool in OTHERS:
         if missing and f"{distro}_image" in state:
             pk, un = pick(missing, distro)
             remedies.append({"id": distro, "label": label, "packages": pk,
@@ -289,13 +346,15 @@ def phase_finish(work, out):
                              "checked": f"queried in the {state[distro + '_image']} container"})
 
     deps = {
-        "schema": 1,
+        "schema": 2,
         "method": ("readelf DT_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, "
-                   "minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not seen."),
+                   "minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: "
+                   "optional_at_runtime has the ones the app looked for during the run."),
         "baseline": state["manifest"],
         "missing": [missing[so] for so in sorted(missing)],
         "nix_only_missing": sorted(set((nix or {}).get("extra", {})) - set(missing)),
         "remedies": remedies,
+        "optional_at_runtime": optional_section(state),
         "nix_check": {k: v for k, v in (nix or {}).items() if k in ("in_appimage_run", "extra", "unknown", "evaluates")},
     }
     with open(out, "w", encoding="utf-8") as f:

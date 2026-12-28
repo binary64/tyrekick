@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fuse check data (schema 1)",
+  "description": "How the AppImage's own runtime starts it. An attempt is null if it wasn't needed.",
+  "type": "object",
+  "required": ["runtime", "without_libfuse2", "extract_and_run", "with_libfuse2"],
+  "additionalProperties": false,
+  "properties": {
+    "runtime": {
+      "type": "object",
+      "required": [
+        "type",
+        "needed",
+        "loads_libfuse2",
+        "size_bytes",
+        "supports_extract_and_run",
+        "commit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["static", "dynamic-libfuse2", "dynamic"]
+        },
+        "needed": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {"type": "string", "maxLength": 200}
+        },
+        "loads_libfuse2": {"type": "boolean"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "supports_extract_and_run": {"type": "boolean"},
+        "commit": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{7,40}$"
+        }
+      }
+    },
+    "without_libfuse2": {"$ref": "#/$defs/attempt"},
+    "extract_and_run": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/attempt"}
+      ]
+    },
+    "with_libfuse2": {
+      "anyOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/attempt"}
+      ]
+    }
+  },
+  "$defs": {
+    "attempt": {
+      "type": "object",
+      "required": ["mounted", "started", "verdict", "exit_code", "windows", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "mounted": {"type": "boolean"},
+        "started": {"type": "boolean"},
+        "verdict": {
+          "enum": [
+            "launched",
+            "error-dialog",
+            "running-no-window",
+            "exited-cleanly-no-window",
+            "crashed"
+          ]
+        },
+        "exit_code": {
+          "type": ["integer", "null"]
+        },
+        "windows": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"type": "string", "maxLength": 200}
+        },
+        "error": {
+          "type": ["string", "null"],
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}
