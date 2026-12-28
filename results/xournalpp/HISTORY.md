@@ -1,18 +1,18 @@
 # Xournal++: what changed between versions
 
-3 versions, 6 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
+4 versions, 7 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
 
 ## Since when?
 
 Things that were not right in at least one version. Only tested versions count.
 
-- ❌ **Launches on stock Ubuntu 24.04**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Launches on ubuntu-24.04 (container)**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **ARM build launches**: broken in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Native Wayland window**: not there in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **libjack.so.0 on stock Ubuntu 24.04**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Embedded signature**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
-- ❌ **Published checksum**: missing in all 3 versions measured (1.3.6 to 1.3.8), no good version on record
+- ❌ **Launches on stock Ubuntu 24.04**: broken in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **Launches on ubuntu-24.04 (container)**: broken in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **ARM build launches**: broken in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **Native Wayland window**: not there in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **libjack.so.0 on stock Ubuntu 24.04**: missing in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **Embedded signature**: missing in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
+- ❌ **Published checksum**: missing in all 4 versions measured (1.3.5 to 1.3.8), no good version on record
 
 ## Trends
 
@@ -66,10 +66,29 @@ Compared with 1.3.6. Both versions were tested by the same analyser version.
 
 released 2026-07-14 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52347893957)
 
-The oldest version on record, so there is nothing to compare it with.
+Compared with 1.3.5. Both versions were tested by the same analyser version.
+
+- **Unpacked size**: `144.3 MB` → `144.3 MB` (+15.3 kB, +0.0%)
+- **AppImage runtime build**: `3d17002` → `75849dc`
+- **Programs started**: added `/usr/bin/tail`
+
+<details><summary>Other recorded changes (2)</summary>
+
+- **fuse.runtime.commit**: `3d17002` → `75849dc`
+- **size.savings.locales**: `2495950` → `2498675`
+
+</details>
+
+<sub>Not compared, no result for both versions: electron, virustotal, vulnerabilities</sub>
 
 <details><summary>Same file, tested 2 times: what differs between the first and the last test (analyser changes and chance)</summary>
 
 - **Programs started**: added `/usr/bin/tail`
 
 </details>
+
+### 1.3.5
+
+released 2026-06-08 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52347893957)
+
+The oldest version on record, so there is nothing to compare it with.

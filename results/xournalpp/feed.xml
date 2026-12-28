@@ -4,8 +4,16 @@
   <id>https://binary64.github.io/tyrekick/results/xournalpp/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://binary64.github.io/tyrekick/results/xournalpp/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
-  <updated>2026-12-28T17:38:15Z</updated>
+  <updated>2026-12-28T17:40:45Z</updated>
   <author><name>Tyre Kicker</name></author>
+  <entry>
+    <title>Xournal++ 1.3.5: error-dialog</title>
+    <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.5/535cc737d7bb/52347893957/2026-12-28T17:40:45Z</id>
+    <updated>2026-12-28T17:40:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
+    <category term="xournalpp"/>
+    <summary>First version on record. Result on stock Ubuntu 24.04: error-dialog. Size 40.0 MB.</summary>
+  </entry>
   <entry>
     <title>Xournal++ 1.3.6: error-dialog</title>
     <id>tag:binary64.github.io,2026-12-01:tyrekick/xournalpp/1.3.6/4a28e81afd49/52347893957/2026-12-28T17:38:15Z</id>
@@ -36,7 +44,7 @@
     <updated>2026-12-01T07:30:27Z</updated>
     <link rel="alternate" type="text/html" href="https://binary64.github.io/tyrekick/results/xournalpp/HISTORY.html"/>
     <category term="xournalpp"/>
-    <summary>First version on record. Result on stock Ubuntu 24.04: error-dialog. Size 40.0 MB.</summary>
+    <summary>Result on stock Ubuntu 24.04: error-dialog. Changed since 1.3.5: Unpacked size: 144.3 MB → 144.3 MB (+15.3 kB, +0.0%); AppImage runtime build: 3d17002 → 75849dc; Programs started: added /usr/bin/tail.</summary>
   </entry>
   <entry>
     <title>Xournal++ 1.3.7: error-dialog</title>

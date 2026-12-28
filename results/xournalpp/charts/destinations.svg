@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img">
-<title>Network destinations: 1.3.6 0, 1.3.7 0, 1.3.8 0</title>
+<title>Network destinations: 1.3.5 0, 1.3.6 0, 1.3.7 0, 1.3.8 0</title>
 <style>
   .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
   .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -14,14 +14,17 @@
 <text x="62" y="134.0" text-anchor="end">2</text>
 <line class="grid" x1="70" x2="700" y1="44.0" y2="44.0"/>
 <text x="62" y="48.0" text-anchor="end">4</text>
-<polyline class="line" points="175.0,216.0 385.0,216.0 595.0,216.0"/>
-<circle class="dot" cx="175.0" cy="216.0" r="3.5"/>
-<text x="175.0" y="244" text-anchor="middle">1.3.6</text>
-<text class="value" x="175.0" y="207.0" text-anchor="middle">0</text>
-<circle class="dot" cx="385.0" cy="216.0" r="3.5"/>
-<text x="385.0" y="244" text-anchor="middle">1.3.7</text>
-<text class="value" x="385.0" y="207.0" text-anchor="middle">0</text>
-<circle class="dot" cx="595.0" cy="216.0" r="3.5"/>
-<text x="595.0" y="244" text-anchor="middle">1.3.8</text>
-<text class="value" x="595.0" y="207.0" text-anchor="middle">0</text>
+<polyline class="line" points="148.8,216.0 306.2,216.0 463.8,216.0 621.2,216.0"/>
+<circle class="dot" cx="148.8" cy="216.0" r="3.5"/>
+<text x="148.8" y="244" text-anchor="middle">1.3.5</text>
+<text class="value" x="148.8" y="207.0" text-anchor="middle">0</text>
+<circle class="dot" cx="306.2" cy="216.0" r="3.5"/>
+<text x="306.2" y="244" text-anchor="middle">1.3.6</text>
+<text class="value" x="306.2" y="207.0" text-anchor="middle">0</text>
+<circle class="dot" cx="463.8" cy="216.0" r="3.5"/>
+<text x="463.8" y="244" text-anchor="middle">1.3.7</text>
+<text class="value" x="463.8" y="207.0" text-anchor="middle">0</text>
+<circle class="dot" cx="621.2" cy="216.0" r="3.5"/>
+<text x="621.2" y="244" text-anchor="middle">1.3.8</text>
+<text class="value" x="621.2" y="207.0" text-anchor="middle">0</text>
 </svg>
