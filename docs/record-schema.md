@@ -233,6 +233,9 @@ an exception or is one of several, same condition), `not_recognised`,
 python_cache, tests, git: {files, bytes, largest (5)}}. For debug_info and symbol_tables, `bytes` is
 what `strip` would remove. Categories can overlap.
 
+**`bundled_libs`** (phase `static`): `count`, `libraries` (up to 1500) [{name, version}] for every
+`lib*.so*` in the AppImage, version as in the file name (`libpango-1.0.so.0.5000.6` is 0.5000.6), null if it has none.
+
 ## Evidence bundle
 
 `evidence.tar.zst`, made in the sandbox after the app has been stopped, uploaded by the

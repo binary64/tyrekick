@@ -1,0 +1,56 @@
+name: pages
+
+# Publish the site: the README, app pages, history pages, badges and Atom feeds, copied from
+# main to the gh-pages branch, which GitHub Pages serves. Never runs an app and never reads
+# an artifact; it only copies what is already committed on main.
+#
+# Commits made by the publish job don't start `push` workflows (GitHub's rule for its own
+# token), hence workflow_run.
+
+on:
+  push:
+    branches: [main]
+    paths: ["results/**", "badges/**", "docs/**", "data/history-fields.json", "README.md", "feed.xml", "scripts/build_site.py", "scripts/views.py", "tyrekick/**", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: [test, backfill, watch]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          python3 scripts/views.py --root-feed
+          python3 scripts/build_site.py "$RUNNER_TEMP/site"
+
+      - name: Push to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from=$(git rev-parse --short HEAD)
+          cd "$RUNNER_TEMP/site"
+          git init -q -b gh-pages
+          git config user.name "tyrekick-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Site from main at $from"
+          # one commit, replaced each time: the history is on main
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

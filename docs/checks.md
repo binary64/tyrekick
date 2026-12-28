@@ -51,6 +51,8 @@ Rules:
 - A check may store raw evidence for later checks: `ctx.add_evidence("sbom.cdx.json")`
   returns a path that ends up in the evidence bundle.
 - Optional data schema: `schema/checks/<name>.schema.json`, enforced at publish time.
+- To have a field named properly on the history page, add it to `data/history-fields.json`
+  ([history.md](history.md#adding-fields-for-a-check)). Without that it is still compared.
 - If you change what an existing field *means*, bump `ANALYSER_MAJOR` in
   `tyrekick/__init__.py`.
 

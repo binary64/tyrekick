@@ -122,6 +122,7 @@ The **Packaging** section answers "is it well made?" from the file alone:
 | Update information | the `.upd_info` section, and whether the `.zsync` file it points to exists | an app's own updater isn't tested |
 | Size | bytes per component (Chromium, Qt, GTK, ICU...), duplicate files, what `strip` and fewer translations would save | sorted by file name and place; unpacked sizes |
 | Licences | licence files, Debian copyright files, the package list; GPL parts in a closed app are marked "worth a check" | recognised by wording, not legal advice |
+| Bundled libraries | every `.so` and the version in its file name | that is the library's ABI number, not always its release |
 | Development leftovers | debug information, static libraries, headers, bytecode, tests, `.git` | archives such as asar aren't opened |
 
 ## Records, history and evidence
@@ -148,6 +149,14 @@ More data over time:
   `ANALYSER_MAJOR` (bumped in `tyrekick/__init__.py` when a check's output changes meaning).
 - A manual **test** run on `main` appends to `main`'s history too. Parallel runs retry their
   push on top of the newest `main`, so none are lost.
+
+## Changes between versions
+
+Each app has a `HISTORY.md` next to its page: what changed from release to release (libraries,
+network destinations, files, size, glibc, results), since which version something is broken,
+and charts. There are also README badges for maintainers and [Atom feeds](https://binary64.github.io/tyrekick/feed.xml).
+[docs/history.md](docs/history.md) explains how app changes are kept apart from changes in our
+own checks. Website: <https://binary64.github.io/tyrekick/>.
 
 ## Licence
 

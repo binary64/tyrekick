@@ -10,7 +10,8 @@ name: kick
 #   job-checks  checks that need their own VM (job-checks.yml, one line per check).
 #   publish     write token, never executes anything from the sandbox: validates the
 #               artifacts as data, uploads the evidence bundle to the `evidence-<slug>`
-#               release, appends the record to results/<slug>/history.jsonl on `target`.
+#               release, appends the record to results/<slug>/history.jsonl on `target` and
+#               regenerates the history page, charts, badges and feeds from it.
 
 on:
   workflow_call:
@@ -250,7 +251,14 @@ jobs:
             python3 ../code/scripts/publish.py write --artifacts "$RUNNER_TEMP/artifacts" --key "$KEY" \
               --identity "$RUNNER_TEMP/identity.json" --repo . "${flags[@]}"
             python3 ../code/scripts/index.py .
-            git add "results/$SLUG" README.md
+            # history page, charts, badges, feeds. The feed of all apps only on main, or every
+            # open pull request would conflict over it.
+            root_feed=(); [ "$TARGET" = main ] && root_feed=(--root-feed)
+            # They can be regenerated at any time, so a failure here must not cost the record.
+            python3 ../code/scripts/views.py "$SLUG" --repo . "${root_feed[@]}" || echo "::warning::history views failed"
+            for path in "results/$SLUG" "badges/$SLUG" README.md feed.xml; do
+              if [ -e "$path" ]; then git add "$path"; fi
+            done
             if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
             git commit -q -m "results: $SLUG $VERSION ($TRIGGER)"
             if git push -q origin "HEAD:$TARGET"; then
