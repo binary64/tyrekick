@@ -1,7 +1,7 @@
 {
   "analyser_major": 2,
   "analyser_ref": "refs/pull/1/merge",
-  "analyser_version": "d5873499fa9862d138d39ffbcf18627b049cf0ce",
+  "analyser_version": "458a1900f60a01f1addf9747d72f5ac0d42e1193",
   "app": "xournalpp",
   "app_version": "1.3.8",
   "arch": "x86_64",
@@ -90,7 +90,7 @@
         "sha256": "b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441",
         "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage",
         "stderr_tail": "",
-        "tested_at": "2026-12-28T16:34:02Z",
+        "tested_at": "2026-12-28T17:33:14Z",
         "verdict": "error-dialog",
         "windows": [
           "Crash report"
@@ -178,6 +178,555 @@
           "services started for it over D-Bus (they are outside the trace)"
         ],
         "syscalls_read": 834
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "bundled_libs": {
+      "data": {
+        "count": 135,
+        "libraries": [
+          {
+            "name": "libFLAC",
+            "version": "8"
+          },
+          {
+            "name": "libFcitx5GClient",
+            "version": "2"
+          },
+          {
+            "name": "libXau",
+            "version": "6"
+          },
+          {
+            "name": "libXcomposite",
+            "version": "1"
+          },
+          {
+            "name": "libXcursor",
+            "version": "1"
+          },
+          {
+            "name": "libXdamage",
+            "version": "1"
+          },
+          {
+            "name": "libXdmcp",
+            "version": "6"
+          },
+          {
+            "name": "libXext",
+            "version": "6"
+          },
+          {
+            "name": "libXfixes",
+            "version": "3"
+          },
+          {
+            "name": "libXi",
+            "version": "6"
+          },
+          {
+            "name": "libXinerama",
+            "version": "1"
+          },
+          {
+            "name": "libXrandr",
+            "version": "2"
+          },
+          {
+            "name": "libXrender",
+            "version": "1"
+          },
+          {
+            "name": "libatk-1.0",
+            "version": "0"
+          },
+          {
+            "name": "libatk-bridge-2.0",
+            "version": "0"
+          },
+          {
+            "name": "libatspi",
+            "version": "0"
+          },
+          {
+            "name": "libavahi-client",
+            "version": "3"
+          },
+          {
+            "name": "libavahi-common",
+            "version": "3"
+          },
+          {
+            "name": "libblkid",
+            "version": "1"
+          },
+          {
+            "name": "libbrotlicommon",
+            "version": "1"
+          },
+          {
+            "name": "libbrotlidec",
+            "version": "1"
+          },
+          {
+            "name": "libbsd",
+            "version": "0"
+          },
+          {
+            "name": "libbz2",
+            "version": "1.0"
+          },
+          {
+            "name": "libcairo",
+            "version": "2"
+          },
+          {
+            "name": "libcairo-gobject",
+            "version": "2"
+          },
+          {
+            "name": "libcap",
+            "version": "2"
+          },
+          {
+            "name": "libcolord",
+            "version": "2"
+          },
+          {
+            "name": "libcrypto",
+            "version": "3"
+          },
+          {
+            "name": "libcups",
+            "version": "2"
+          },
+          {
+            "name": "libdatrie",
+            "version": "1"
+          },
+          {
+            "name": "libdb",
+            "version": "5.3"
+          },
+          {
+            "name": "libdbus-1",
+            "version": "3"
+          },
+          {
+            "name": "libdeflate",
+            "version": "0"
+          },
+          {
+            "name": "libepoxy",
+            "version": "0"
+          },
+          {
+            "name": "libfcitx-gclient",
+            "version": "1"
+          },
+          {
+            "name": "libfcitx-utils",
+            "version": "0"
+          },
+          {
+            "name": "libffi",
+            "version": "8"
+          },
+          {
+            "name": "libgcin-im-client",
+            "version": "1"
+          },
+          {
+            "name": "libgcroots",
+            "version": "0"
+          },
+          {
+            "name": "libgcrypt",
+            "version": "20"
+          },
+          {
+            "name": "libgdk-3",
+            "version": "0"
+          },
+          {
+            "name": "libgdk_pixbuf",
+            "version": "2.0"
+          },
+          {
+            "name": "libgdk_pixbuf-2.0",
+            "version": "0.4200.8"
+          },
+          {
+            "name": "libgio",
+            "version": "2.0"
+          },
+          {
+            "name": "libgio-2.0",
+            "version": "0.7200.4"
+          },
+          {
+            "name": "libglib-2.0",
+            "version": "0"
+          },
+          {
+            "name": "libgmodule-2.0",
+            "version": "0"
+          },
+          {
+            "name": "libgnutls",
+            "version": "30"
+          },
+          {
+            "name": "libgobject",
+            "version": "2.0"
+          },
+          {
+            "name": "libgobject-2.0",
+            "version": "0.7200.4"
+          },
+          {
+            "name": "libgraphite2",
+            "version": "3"
+          },
+          {
+            "name": "libgssapi_krb5",
+            "version": "2"
+          },
+          {
+            "name": "libgtk-3",
+            "version": "0"
+          },
+          {
+            "name": "libgtksourceview-4",
+            "version": "0"
+          },
+          {
+            "name": "libhogweed",
+            "version": "6"
+          },
+          {
+            "name": "libibus-1.0",
+            "version": "5"
+          },
+          {
+            "name": "libicudata",
+            "version": "70"
+          },
+          {
+            "name": "libicuuc",
+            "version": "70"
+          },
+          {
+            "name": "libidn2",
+            "version": "0"
+          },
+          {
+            "name": "libjbig",
+            "version": "0"
+          },
+          {
+            "name": "libjpeg",
+            "version": "8"
+          },
+          {
+            "name": "libk5crypto",
+            "version": "3"
+          },
+          {
+            "name": "libkeyutils",
+            "version": "1"
+          },
+          {
+            "name": "libkrb5",
+            "version": "3"
+          },
+          {
+            "name": "libkrb5support",
+            "version": "0"
+          },
+          {
+            "name": "liblcms2",
+            "version": "2"
+          },
+          {
+            "name": "liblua5.3",
+            "version": "0"
+          },
+          {
+            "name": "liblz4",
+            "version": "1"
+          },
+          {
+            "name": "liblzma",
+            "version": "5"
+          },
+          {
+            "name": "libmd",
+            "version": "0"
+          },
+          {
+            "name": "libmount",
+            "version": "1"
+          },
+          {
+            "name": "libnettle",
+            "version": "8"
+          },
+          {
+            "name": "libnspr4",
+            "version": null
+          },
+          {
+            "name": "libnss3",
+            "version": null
+          },
+          {
+            "name": "libnssutil3",
+            "version": null
+          },
+          {
+            "name": "libogg",
+            "version": "0"
+          },
+          {
+            "name": "libopenjp2",
+            "version": "7"
+          },
+          {
+            "name": "libopus",
+            "version": "0"
+          },
+          {
+            "name": "libp11-kit",
+            "version": "0"
+          },
+          {
+            "name": "libpango",
+            "version": "1.0"
+          },
+          {
+            "name": "libpango-1.0",
+            "version": "0.5000.6"
+          },
+          {
+            "name": "libpangocairo",
+            "version": "1.0"
+          },
+          {
+            "name": "libpangocairo-1.0",
+            "version": "0.5000.6"
+          },
+          {
+            "name": "libpangoft2",
+            "version": "1.0"
+          },
+          {
+            "name": "libpangoft2-1.0",
+            "version": "0.5000.6"
+          },
+          {
+            "name": "libpcre",
+            "version": "3"
+          },
+          {
+            "name": "libpcre2-8",
+            "version": "0"
+          },
+          {
+            "name": "libpixbufloader-ani",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-bmp",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-gif",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-icns",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-ico",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-pnm",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-qtif",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-svg",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-tga",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-tiff",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-xbm",
+            "version": null
+          },
+          {
+            "name": "libpixbufloader-xpm",
+            "version": null
+          },
+          {
+            "name": "libpixman-1",
+            "version": "0"
+          },
+          {
+            "name": "libplc4",
+            "version": null
+          },
+          {
+            "name": "libplds4",
+            "version": null
+          },
+          {
+            "name": "libpng16",
+            "version": "16"
+          },
+          {
+            "name": "libpoppler",
+            "version": "118"
+          },
+          {
+            "name": "libpoppler-glib",
+            "version": "8"
+          },
+          {
+            "name": "libportaudio",
+            "version": "2"
+          },
+          {
+            "name": "libportaudiocpp",
+            "version": "0"
+          },
+          {
+            "name": "libprintbackend-cups",
+            "version": null
+          },
+          {
+            "name": "libprintbackend-file",
+            "version": null
+          },
+          {
+            "name": "libprintbackend-lpr",
+            "version": null
+          },
+          {
+            "name": "libprintbackend-test",
+            "version": null
+          },
+          {
+            "name": "libqpdf",
+            "version": "28"
+          },
+          {
+            "name": "librsvg-2",
+            "version": "2.48.0"
+          },
+          {
+            "name": "libselinux",
+            "version": "1"
+          },
+          {
+            "name": "libsmime3",
+            "version": null
+          },
+          {
+            "name": "libsndfile",
+            "version": "1"
+          },
+          {
+            "name": "libsystemd",
+            "version": "0"
+          },
+          {
+            "name": "libtasn1",
+            "version": "6"
+          },
+          {
+            "name": "libthai",
+            "version": "0"
+          },
+          {
+            "name": "libtiff",
+            "version": "5"
+          },
+          {
+            "name": "libudev",
+            "version": "1"
+          },
+          {
+            "name": "libuim",
+            "version": "8"
+          },
+          {
+            "name": "libuim-scm",
+            "version": "0"
+          },
+          {
+            "name": "libunistring",
+            "version": "2"
+          },
+          {
+            "name": "libvorbis",
+            "version": "0"
+          },
+          {
+            "name": "libvorbisenc",
+            "version": "2"
+          },
+          {
+            "name": "libwayland-cursor",
+            "version": "0"
+          },
+          {
+            "name": "libwayland-egl",
+            "version": "1"
+          },
+          {
+            "name": "libwebp",
+            "version": "7"
+          },
+          {
+            "name": "libxcb-render",
+            "version": "0"
+          },
+          {
+            "name": "libxcb-shm",
+            "version": "0"
+          },
+          {
+            "name": "libxkbcommon",
+            "version": "0"
+          },
+          {
+            "name": "libxml2",
+            "version": "2"
+          },
+          {
+            "name": "libzip",
+            "version": "4"
+          },
+          {
+            "name": "libzstd",
+            "version": "1"
+          }
+        ]
       },
       "schema": 1,
       "status": "ok"
@@ -1838,7 +2387,7 @@
           "libjack-jackd2-0"
         ],
         "screenshot": true,
-        "tested_at": "2026-12-28T16:36:41Z",
+        "tested_at": "2026-12-28T17:36:48Z",
         "verdict": "launched",
         "windows": [
           "Unsaved Document - Xournal++"
@@ -2133,18 +2682,18 @@
     },
     "startup": {
       "data": {
-        "cpu_seconds": 0.3,
+        "cpu_seconds": 0.4,
         "cpus": 4,
         "exit_code": null,
         "extra_args": null,
-        "first_window_ms": 401,
-        "observed_seconds": 41,
+        "first_window_ms": 505,
+        "observed_seconds": 40,
         "packages": [
           "libjack-jackd2-0"
         ],
-        "peak_processes": 2,
-        "peak_pss_bytes": 91826176,
-        "peak_rss_bytes": 137789440,
+        "peak_processes": 3,
+        "peak_pss_bytes": 91353088,
+        "peak_rss_bytes": 137457664,
         "poll_ms": 100,
         "verdict": "launched",
         "window": {
@@ -2155,7 +2704,7 @@
         "windows": [
           {
             "height": 600,
-            "ms": 401,
+            "ms": 505,
             "title": "Unsaved Document - Xournal++",
             "width": 800
           }
@@ -2336,7 +2885,7 @@
           "libjack-jackd2-0"
         ],
         "result": "needs-xwayland",
-        "stderr_tail": "\n(AppRun.wrapped:4529): Gtk-WARNING **: 16:36:14.414: cannot open display: \n",
+        "stderr_tail": "\n(AppRun.wrapped:4535): Gtk-WARNING **: 17:37:00.505: cannot open display: \n",
         "windows": [],
         "xwayland": {
           "exit_code": null,
@@ -2352,19 +2901,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.3.8-fda3587ace55-d587349.tar.zst",
+    "asset": "1.3.8-fda3587ace55-458a190.tar.zst",
     "release": "evidence-xournalpp"
   },
   "record_schema": 1,
   "release_published_at": "2026-09-26T06:23:53Z",
   "release_tag": "v1.3.8",
-  "run_id": "52337408812",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52337408812",
+  "run_id": "52347897399",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52347897399",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
   "size_bytes": 40053240,
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
-  "tested_at": "2026-12-28T16:31:08Z",
+  "tested_at": "2026-12-28T17:29:54Z",
   "trigger": "pr",
   "verdict": "error-dialog"
 }

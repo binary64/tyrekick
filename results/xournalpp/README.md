@@ -1,8 +1,8 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T16:31:08Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52337408812)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T17:29:54Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52347897399)
 
-<sub>Analyser d587349 (major 2) · ubuntu-24.04-xvfb · 8 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser 458a190 (major 2) · ubuntu-24.04-xvfb · 9 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -111,10 +111,10 @@ Measured in short runs nobody touched, on a machine without a GPU.
 
 | | |
 | --- | --- |
-| First window after | **0.4 s** (Unsaved Document - Xournal++) |
-| Peak memory | **138 MB** resident, 92 MB with shared memory counted once |
-| CPU time | 0.3 s in 41 s |
-| Processes | up to 2 |
+| First window after | **0.5 s** (Unsaved Document - Xournal++) |
+| Peak memory | **137 MB** resident, 91 MB with shared memory counted once |
+| CPU time | 0.4 s in 40 s |
+| Processes | up to 3 |
 
 <sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache. The missing libraries were installed first (libjack-jackd2-0).</sub>
 
@@ -496,3 +496,164 @@ What could go (estimates, unpacked):
 | Static libraries (`.a`) | 1 | 0.1 MB | `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/io-wmf.a` |
 
 None found: programs and libraries with debug information; programs and libraries with a symbol table (not stripped); C and C++ headers; Python bytecode (`.pyc`); test folders; Git data.
+
+### Bundled libraries
+
+135 libraries, versions as in their file names.
+
+<details><summary>List</summary>
+
+- `libFLAC` 8
+- `libFcitx5GClient` 2
+- `libXau` 6
+- `libXcomposite` 1
+- `libXcursor` 1
+- `libXdamage` 1
+- `libXdmcp` 6
+- `libXext` 6
+- `libXfixes` 3
+- `libXi` 6
+- `libXinerama` 1
+- `libXrandr` 2
+- `libXrender` 1
+- `libatk-1.0` 0
+- `libatk-bridge-2.0` 0
+- `libatspi` 0
+- `libavahi-client` 3
+- `libavahi-common` 3
+- `libblkid` 1
+- `libbrotlicommon` 1
+- `libbrotlidec` 1
+- `libbsd` 0
+- `libbz2` 1.0
+- `libcairo` 2
+- `libcairo-gobject` 2
+- `libcap` 2
+- `libcolord` 2
+- `libcrypto` 3
+- `libcups` 2
+- `libdatrie` 1
+- `libdb` 5.3
+- `libdbus-1` 3
+- `libdeflate` 0
+- `libepoxy` 0
+- `libfcitx-gclient` 1
+- `libfcitx-utils` 0
+- `libffi` 8
+- `libgcin-im-client` 1
+- `libgcroots` 0
+- `libgcrypt` 20
+- `libgdk-3` 0
+- `libgdk_pixbuf` 2.0
+- `libgdk_pixbuf-2.0` 0.4200.8
+- `libgio` 2.0
+- `libgio-2.0` 0.7200.4
+- `libglib-2.0` 0
+- `libgmodule-2.0` 0
+- `libgnutls` 30
+- `libgobject` 2.0
+- `libgobject-2.0` 0.7200.4
+- `libgraphite2` 3
+- `libgssapi_krb5` 2
+- `libgtk-3` 0
+- `libgtksourceview-4` 0
+- `libhogweed` 6
+- `libibus-1.0` 5
+- `libicudata` 70
+- `libicuuc` 70
+- `libidn2` 0
+- `libjbig` 0
+- `libjpeg` 8
+- `libk5crypto` 3
+- `libkeyutils` 1
+- `libkrb5` 3
+- `libkrb5support` 0
+- `liblcms2` 2
+- `liblua5.3` 0
+- `liblz4` 1
+- `liblzma` 5
+- `libmd` 0
+- `libmount` 1
+- `libnettle` 8
+- `libnspr4`
+- `libnss3`
+- `libnssutil3`
+- `libogg` 0
+- `libopenjp2` 7
+- `libopus` 0
+- `libp11-kit` 0
+- `libpango` 1.0
+- `libpango-1.0` 0.5000.6
+- `libpangocairo` 1.0
+- `libpangocairo-1.0` 0.5000.6
+- `libpangoft2` 1.0
+- `libpangoft2-1.0` 0.5000.6
+- `libpcre` 3
+- `libpcre2-8` 0
+- `libpixbufloader-ani`
+- `libpixbufloader-bmp`
+- `libpixbufloader-gif`
+- `libpixbufloader-icns`
+- `libpixbufloader-ico`
+- `libpixbufloader-pnm`
+- `libpixbufloader-qtif`
+- `libpixbufloader-svg`
+- `libpixbufloader-tga`
+- `libpixbufloader-tiff`
+- `libpixbufloader-xbm`
+- `libpixbufloader-xpm`
+- `libpixman-1` 0
+- `libplc4`
+- `libplds4`
+- `libpng16` 16
+- `libpoppler` 118
+- `libpoppler-glib` 8
+- `libportaudio` 2
+- `libportaudiocpp` 0
+- `libprintbackend-cups`
+- `libprintbackend-file`
+- `libprintbackend-lpr`
+- `libprintbackend-test`
+- `libqpdf` 28
+- `librsvg-2` 2.48.0
+- `libselinux` 1
+- `libsmime3`
+- `libsndfile` 1
+- `libsystemd` 0
+- `libtasn1` 6
+- `libthai` 0
+- `libtiff` 5
+- `libudev` 1
+- `libuim` 8
+- `libuim-scm` 0
+- `libunistring` 2
+- `libvorbis` 0
+- `libvorbisenc` 2
+- `libwayland-cursor` 0
+- `libwayland-egl` 1
+- `libwebp` 7
+- `libxcb-render` 0
+- `libxcb-shm` 0
+- `libxkbcommon` 0
+- `libxml2` 2
+- `libzip` 4
+- `libzstd` 1
+
+</details>
+
+## Badges
+
+[![Launches on Ubuntu 24.04](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Flaunches.json)](https://binary64.github.io/tyrekick/results/xournalpp/) [![Launches on n of 6 distros](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fdistros.json)](https://binary64.github.io/tyrekick/results/xournalpp/) [![Known vulnerabilities](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fcves.json)](https://binary64.github.io/tyrekick/results/xournalpp/) [![AppImage size](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fsize.json)](https://binary64.github.io/tyrekick/results/xournalpp/)
+
+<details><summary>For your README</summary>
+
+```markdown
+[![Launches on Ubuntu 24.04](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Flaunches.json)](https://binary64.github.io/tyrekick/results/xournalpp/)
+[![Launches on n of 6 distros](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fdistros.json)](https://binary64.github.io/tyrekick/results/xournalpp/)
+[![Known vulnerabilities](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fcves.json)](https://binary64.github.io/tyrekick/results/xournalpp/)
+[![AppImage size](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbinary64%2Ftyrekick%2Fmain%2Fbadges%2Fxournalpp%2Fsize.json)](https://binary64.github.io/tyrekick/results/xournalpp/)
+```
+
+They follow the newest version tested on the main branch, and work once the app is merged there.
+
+</details>
