@@ -1,8 +1,8 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T17:29:54Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52347897399)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T18:02:30Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52353594513)
 
-<sub>Analyser 458a190 (major 2) · ubuntu-24.04-xvfb · 9 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser 00ee188 (major 2) · ubuntu-24.04-xvfb · 16 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -111,10 +111,10 @@ Measured in short runs nobody touched, on a machine without a GPU.
 
 | | |
 | --- | --- |
-| First window after | **0.5 s** (Unsaved Document - Xournal++) |
-| Peak memory | **137 MB** resident, 91 MB with shared memory counted once |
-| CPU time | 0.4 s in 40 s |
-| Processes | up to 3 |
+| First window after | **0.6 s** (Unsaved Document - Xournal++) |
+| Peak memory | **138 MB** resident, 92 MB with shared memory counted once |
+| CPU time | 0.2 s in 40 s |
+| Processes | up to 2 |
 
 <sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache. The missing libraries were installed first (libjack-jackd2-0).</sub>
 
@@ -262,7 +262,7 @@ What was observed in one short run and in the files, and what was not checked. N
 ### Signature and checksum
 
 - Embedded signature: not signed (the signature section is empty)
-- Compared with earlier versions: no earlier version on record to compare the key with
+- Compared with earlier versions: 1.3.7 was not signed either
 - Published checksum: none found in the release
 
 ### Recognised packages (SBOM)

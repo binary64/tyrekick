@@ -1,7 +1,7 @@
 {
   "analyser_major": 2,
   "analyser_ref": "refs/pull/1/merge",
-  "analyser_version": "458a1900f60a01f1addf9747d72f5ac0d42e1193",
+  "analyser_version": "00ee188d78ec8219e14b4b32653bd77d08a47a82",
   "app": "xournalpp",
   "app_version": "1.3.8",
   "arch": "x86_64",
@@ -90,7 +90,7 @@
         "sha256": "b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441",
         "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage",
         "stderr_tail": "",
-        "tested_at": "2026-12-28T17:33:14Z",
+        "tested_at": "2026-12-28T18:05:42Z",
         "verdict": "error-dialog",
         "windows": [
           "Crash report"
@@ -2387,7 +2387,7 @@
           "libjack-jackd2-0"
         ],
         "screenshot": true,
-        "tested_at": "2026-12-28T17:36:48Z",
+        "tested_at": "2026-12-28T18:07:33Z",
         "verdict": "launched",
         "windows": [
           "Unsaved Document - Xournal++"
@@ -2463,8 +2463,8 @@
         },
         "key_history": {
           "previous_fingerprint": null,
-          "previous_version": null,
-          "status": "no-earlier-version"
+          "previous_version": "1.3.7",
+          "status": "still-unsigned"
         }
       },
       "schema": 1,
@@ -2682,18 +2682,18 @@
     },
     "startup": {
       "data": {
-        "cpu_seconds": 0.4,
+        "cpu_seconds": 0.23,
         "cpus": 4,
         "exit_code": null,
         "extra_args": null,
-        "first_window_ms": 505,
+        "first_window_ms": 593,
         "observed_seconds": 40,
         "packages": [
           "libjack-jackd2-0"
         ],
-        "peak_processes": 3,
-        "peak_pss_bytes": 91353088,
-        "peak_rss_bytes": 137457664,
+        "peak_processes": 2,
+        "peak_pss_bytes": 91719680,
+        "peak_rss_bytes": 137789440,
         "poll_ms": 100,
         "verdict": "launched",
         "window": {
@@ -2704,7 +2704,7 @@
         "windows": [
           {
             "height": 600,
-            "ms": 505,
+            "ms": 593,
             "title": "Unsaved Document - Xournal++",
             "width": 800
           }
@@ -2885,7 +2885,7 @@
           "libjack-jackd2-0"
         ],
         "result": "needs-xwayland",
-        "stderr_tail": "\n(AppRun.wrapped:4535): Gtk-WARNING **: 17:37:00.505: cannot open display: \n",
+        "stderr_tail": "\n(AppRun.wrapped:4524): Gtk-WARNING **: 18:07:53.276: cannot open display: \n",
         "windows": [],
         "xwayland": {
           "exit_code": null,
@@ -2901,19 +2901,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.3.8-fda3587ace55-458a190.tar.zst",
+    "asset": "1.3.8-fda3587ace55-00ee188.tar.zst",
     "release": "evidence-xournalpp"
   },
   "record_schema": 1,
   "release_published_at": "2026-09-26T06:23:53Z",
   "release_tag": "v1.3.8",
-  "run_id": "52347897399",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52347897399",
+  "run_id": "52353594513",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52353594513",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
   "size_bytes": 40053240,
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
-  "tested_at": "2026-12-28T17:29:54Z",
+  "tested_at": "2026-12-28T18:02:30Z",
   "trigger": "pr",
   "verdict": "error-dialog"
 }
