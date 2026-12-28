@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "licences check data (schema 1)",
+  "type": "object",
+  "required": [
+    "app",
+    "component_count",
+    "licences",
+    "components",
+    "check",
+    "mixed",
+    "not_recognised",
+    "not_recognised_count"
+  ],
+  "properties": {
+    "app": {
+      "type": "object",
+      "required": [
+        "licence",
+        "kind",
+        "source"
+      ],
+      "properties": {
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "kind": {
+          "enum": [
+            "stated",
+            "proprietary",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        }
+      }
+    },
+    "component_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "licences": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "licences",
+          "source",
+          "strength"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "licences": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "strength": {
+            "enum": [
+              "strong",
+              "mixed",
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "check": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "licences",
+          "source",
+          "strength"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "licences": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "strength": {
+            "enum": [
+              "strong",
+              "mixed",
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "mixed": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "not_recognised": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "not_recognised_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

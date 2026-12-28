@@ -11,13 +11,13 @@ import hashlib
 import json
 import os
 import re
-import struct
 import subprocess
 import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 
+from checks._files import elf_sections
 from tyrekick.record import read_history
 from tyrekick.registry import REPO, Skip
 
@@ -39,29 +39,10 @@ MAX_SUMS = 1024 * 1024
 
 def sections(path, names):
     """{name: (offset, size)} of ELF sections in the AppImage runtime."""
-    with open(path, "rb") as f:
-        head = f.read(64)
-        if head[:4] != b"\x7fELF" or head[5] != 1:
-            raise Skip("not a little-endian ELF AppImage")
-        if head[4] == 2:
-            shoff, (entsize, count, strndx) = struct.unpack("<Q", head[0x28:0x30])[0], struct.unpack("<HHH", head[0x3A:0x40])
-            pick, fmt = slice(0, 40), "<IIQQQQ"
-        else:
-            shoff, (entsize, count, strndx) = struct.unpack("<I", head[0x20:0x24])[0], struct.unpack("<HHH", head[0x2E:0x34])
-            pick, fmt = slice(0, 24), "<IIIIII"
-        f.seek(shoff)
-        table = f.read(entsize * count)
-        rows = [struct.unpack(fmt, table[i * entsize:][pick]) for i in range(count)]
-        if strndx >= len(rows):
-            return {}
-        f.seek(rows[strndx][4])
-        strings = f.read(min(rows[strndx][5], 1 << 20))
-    out = {}
-    for row in rows:
-        name = strings[row[0]:].split(b"\0", 1)[0].decode("ascii", "replace")
-        if name in names:
-            out[name] = (row[4], row[5])
-    return out
+    rows = elf_sections(path)
+    if rows is None:
+        raise Skip("not a little-endian ELF AppImage")
+    return {name: (offset, size) for name, _, offset, size in rows if name in names}
 
 
 def digest_without(path, holes):

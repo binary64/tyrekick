@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "packager check data (schema 1)",
+  "type": "object",
+  "required": [
+    "runtime",
+    "tools",
+    "desktop_keys"
+  ],
+  "properties": {
+    "runtime": {
+      "type": "object",
+      "required": [
+        "kind",
+        "version"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "AppImageKit",
+            "type2-runtime",
+            "uruntime",
+            "unknown"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "version",
+          "evidence"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      }
+    },
+    "desktop_keys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 200
+      }
+    }
+  }
+}

@@ -33,6 +33,7 @@ jobs:
   security: { uses: ./.github/workflows/check-security.yml, with: { ctx: "${{ inputs.ctx }}" } }
   virustotal: { uses: ./.github/workflows/check-virustotal.yml, with: { ctx: "${{ inputs.ctx }}" }, secrets: { VT_API_KEY: "${{ secrets.VT_API_KEY }}" } }
   remedy: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-remedy.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
+  updates: { uses: ./.github/workflows/check-updates.yml, with: { ctx: "${{ inputs.ctx }}" } }
   distros: { uses: ./.github/workflows/check-distros.yml, with: { ctx: "${{ inputs.ctx }}" } }
   fuse: { uses: ./.github/workflows/check-fuse.yml, with: { ctx: "${{ inputs.ctx }}" } }
   wayland: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-wayland.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
