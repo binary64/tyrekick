@@ -1,7 +1,7 @@
 {
   "analyser_major": 1,
   "analyser_ref": "refs/pull/1/merge",
-  "analyser_version": "fe79fd3a3ed1a7551b440a865642ac064e3b8e26",
+  "analyser_version": "675f607c19dde3922d8863237ec097af07705cb9",
   "app": "xournalpp",
   "app_version": "1.3.8",
   "arch": "x86_64",
@@ -18,11 +18,94 @@
         "sha256": "b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441",
         "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage",
         "stderr_tail": "",
-        "tested_at": "2026-12-28T14:45:34Z",
+        "tested_at": "2026-12-28T15:18:57Z",
         "verdict": "error-dialog",
         "windows": [
           "Crash report"
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "behaviour": {
+      "data": {
+        "bound_without_listening": [],
+        "canaries_opened": [],
+        "canaries_planted": 8,
+        "categories": {
+          "applications_write": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Added a menu entry (normal for apps that integrate themselves)"
+          },
+          "autostart_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to the autostart folder"
+          },
+          "browser_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened browser profile or cookie paths"
+          },
+          "crontab": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Changed or tried to change a crontab"
+          },
+          "listening": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Listened for network connections"
+          },
+          "privilege_exec": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Ran or looked for sudo, pkexec or similar"
+          },
+          "shell_startup_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to shell or session startup files"
+          },
+          "ssh_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened files in ~/.ssh"
+          },
+          "systemd_user_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote systemd user units"
+          }
+        },
+        "disk_compared": true,
+        "flagged": [],
+        "listening": [],
+        "not_covered": [
+          "anything the app would do after the run ended or only when used",
+          "paths given relative to an already opened folder, unless the path itself is telling",
+          "services started for it over D-Bus (they are outside the trace)"
+        ],
+        "syscalls_read": 834
       },
       "schema": 1,
       "status": "ok"
@@ -316,8 +399,7 @@
       "data": {
         "dns_lookups": [
           "glb-2a3c35-public-internal.githubapp.com",
-          "hosted-compute-request-orchestrator-prod-iad-02.githubapp.com",
-          "ip-10-0-140-58.ec2.internal"
+          "hosted-compute-request-orchestrator-gccus02-02.githubapp.com"
         ],
         "exit_code": null,
         "extra_args": null,
@@ -333,8 +415,7 @@
           "/usr/bin/dbus-send",
           "/usr/bin/dirname",
           "/usr/bin/gsettings",
-          "/usr/bin/readlink",
-          "/usr/bin/tail"
+          "/usr/bin/readlink"
         ],
         "stderr_tail": "",
         "windows": [
@@ -347,6 +428,13 @@
       },
       "schema": 1,
       "status": "ok"
+    },
+    "electron": {
+      "data": {
+        "reason": "not an Electron app (no Electron binary found)"
+      },
+      "schema": 1,
+      "status": "skipped"
     },
     "fuse": {
       "data": {
@@ -379,6 +467,126 @@
             "Crash report"
           ]
         }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "hardening": {
+      "data": {
+        "canary": {
+          "of": 165,
+          "yes": 154
+        },
+        "elf_files": 165,
+        "fortify": {
+          "of": 128,
+          "yes": 90
+        },
+        "nx": {
+          "of": 165,
+          "yes": 165
+        },
+        "pie": {
+          "of": 3,
+          "yes": 3
+        },
+        "relro": {
+          "full": 123,
+          "none": 0,
+          "partial": 42
+        },
+        "unreadable": 0,
+        "worst": [
+          {
+            "file": "usr/bin/xournalpp-thumbnailer",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 6
+          },
+          {
+            "file": "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-bmp.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 7
+          },
+          {
+            "file": "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-gif.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 8
+          },
+          {
+            "file": "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-icns.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 9
+          },
+          {
+            "file": "usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-ico.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 10
+          },
+          {
+            "file": "usr/lib/libogg.so.0",
+            "missing": [
+              "FORTIFY",
+              "canary"
+            ],
+            "rank": 1
+          },
+          {
+            "file": "usr/lib/libplc4.so",
+            "missing": [
+              "FORTIFY",
+              "canary"
+            ],
+            "rank": 2
+          },
+          {
+            "file": "usr/lib/librsvg-2.so",
+            "missing": [
+              "FORTIFY",
+              "canary"
+            ],
+            "rank": 3
+          },
+          {
+            "file": "usr/lib/librsvg-2.so.2",
+            "missing": [
+              "FORTIFY",
+              "canary"
+            ],
+            "rank": 4
+          },
+          {
+            "file": "usr/lib/librsvg-2.so.2.48.0",
+            "missing": [
+              "FORTIFY",
+              "canary"
+            ],
+            "rank": 5
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "malware": {
+      "data": {
+        "database": "28224",
+        "database_date": "Mon Dec 28 06:25:39 2026",
+        "engine": "ClamAV 1.5.5",
+        "errors": 0,
+        "files_scanned": 739,
+        "match_count": 0,
+        "matches": [],
+        "signatures": 3628216
       },
       "schema": 1,
       "status": "ok"
@@ -433,13 +641,23 @@
       "schema": 1,
       "status": "ok"
     },
+    "privileges": {
+      "data": {
+        "capabilities": [],
+        "capabilities_note": null,
+        "setuid_setgid": [],
+        "setuid_setgid_count": 0
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "remedy": {
       "data": {
         "packages": [
           "libjack-jackd2-0"
         ],
         "screenshot": true,
-        "tested_at": "2026-12-28T14:47:54Z",
+        "tested_at": "2026-12-28T15:28:24Z",
         "verdict": "launched",
         "windows": [
           "Unsaved Document - Xournal++"
@@ -460,6 +678,41 @@
             "soname": "libjack.so.0"
           }
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "sbom": {
+      "data": {
+        "file": "sbom.cdx.json",
+        "kinds": {},
+        "package_count": 0,
+        "packages": [],
+        "tool": "syft 1.58.0"
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "signature": {
+      "data": {
+        "checksum": {
+          "matches": null,
+          "note": null,
+          "published": false,
+          "sources": []
+        },
+        "detached_signature_files": [],
+        "embedded": {
+          "fingerprint": null,
+          "note": null,
+          "signed": false,
+          "valid": null
+        },
+        "key_history": {
+          "previous_fingerprint": null,
+          "previous_version": null,
+          "status": "no-earlier-version"
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -601,6 +854,20 @@
       "schema": 1,
       "status": "ok"
     },
+    "virustotal": {
+      "data": {
+        "reason": "no VT_API_KEY secret is available to this run, so VirusTotal was not asked"
+      },
+      "schema": 1,
+      "status": "skipped"
+    },
+    "vulnerabilities": {
+      "data": {
+        "reason": "no packages were recognised in this AppImage, so there was nothing to look up"
+      },
+      "schema": 1,
+      "status": "skipped"
+    },
     "wayland": {
       "data": {
         "compositor": "weston 13.0.0",
@@ -609,7 +876,7 @@
           "libjack-jackd2-0"
         ],
         "result": "needs-xwayland",
-        "stderr_tail": "\n(AppRun.wrapped:4517): Gtk-WARNING **: 14:47:50.911: cannot open display: \n",
+        "stderr_tail": "\n(AppRun.wrapped:4665): Gtk-WARNING **: 15:21:46.071: cannot open display: \n",
         "windows": [],
         "xwayland": {
           "exit_code": null,
@@ -625,19 +892,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.3.8-fda3587ace55-fe79fd3.tar.zst",
+    "asset": "1.3.8-fda3587ace55-675f607.tar.zst",
     "release": "evidence-xournalpp"
   },
   "record_schema": 1,
   "release_published_at": "2026-09-26T06:23:53Z",
   "release_tag": "v1.3.8",
-  "run_id": "52317798197",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52317798197",
+  "run_id": "52323835104",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52323835104",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
   "size_bytes": 40053240,
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
-  "tested_at": "2026-12-28T14:42:34Z",
+  "tested_at": "2026-12-28T15:16:05Z",
   "trigger": "pr",
   "verdict": "error-dialog"
 }

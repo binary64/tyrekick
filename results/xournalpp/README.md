@@ -1,8 +1,8 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T14:42:34Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52317798197)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T15:16:05Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52323835104)
 
-<sub>Analyser fe79fd3 (major 1) · ubuntu-24.04-xvfb · 5 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser 675f607 (major 1) · ubuntu-24.04-xvfb · 6 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -80,8 +80,7 @@ Exit code: `None` (empty = still running when stopped)
 **DNS lookups**
 
 - `glb-2a3c35-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-prod-iad-02.githubapp.com`
-- `ip-10-0-140-58.ec2.internal`
+- `hosted-compute-request-orchestrator-gccus02-02.githubapp.com`
 
 **Outbound connections**
 
@@ -97,7 +96,6 @@ _none seen_
 - `/usr/bin/dirname`
 - `/usr/bin/gsettings`
 - `/usr/bin/readlink`
-- `/usr/bin/tail`
 
 **Files written outside the app**
 
@@ -172,3 +170,87 @@ While running, it also tried to load `libGLX.so.1` and didn't find it anywhere. 
 No distro we look at packages `libGLX.so.1`.
 
 <sub>readelf DT\_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: optional\_at\_runtime has the ones the app looked for during the run.</sub>
+
+## Security
+
+What was observed in one short run and in the files, and what was not checked. Not a verdict.
+
+### Behaviour while running
+
+| Looked for | Seen in this run |
+| --- | --- |
+| Wrote to the autostart folder | not seen |
+| Wrote to shell or session startup files | not seen |
+| Wrote systemd user units | not seen |
+| Changed or tried to change a crontab | not seen |
+| Added a menu entry (normal for apps that integrate themselves) | not seen |
+| Opened files in ~/.ssh | not seen |
+| Opened browser profile or cookie paths | not seen |
+| Ran or looked for sudo, pkexec or similar | not seen |
+| Listened for network connections | not seen |
+
+8 canary files (fake SSH keys and browser profiles) were planted; the app opened 0.
+
+<sub>Not covered: anything the app would do after the run ended or only when used; paths given relative to an already opened folder, unless the path itself is telling; services started for it over D-Bus (they are outside the trace).</sub>
+
+### Signature and checksum
+
+- Embedded signature: not signed (the signature section is empty)
+- Compared with earlier versions: no earlier version on record to compare the key with
+- Published checksum: none found in the release
+
+### Recognised packages (SBOM)
+
+syft 1.58.0 recognised no packages. Bundled libraries that carry no package metadata can't be identified, so they can't be matched against vulnerability databases either.
+
+### Known vulnerabilities
+
+_Skipped: no packages were recognised in this AppImage, so there was nothing to look up_
+
+### ClamAV scan
+
+ClamAV 1.5.5 (database 28224, Mon Dec 28 06:25:39 2026) scanned 739 files: no file matched a signature.
+
+<sub>Signature scanners miss new malware and sometimes flag harmless files.</sub>
+
+### VirusTotal
+
+_Skipped: no VT\_API\_KEY secret is available to this run, so VirusTotal was not asked_
+
+### Electron
+
+_Skipped: not an Electron app (no Electron binary found)_
+
+### setuid files and capabilities
+
+- setuid/setgid files: none found
+- Files with capabilities: none found
+
+### Binary hardening
+
+165 ELF files read.
+
+| Protection | Files that have it |
+| --- | --- |
+| PIE (executables) | 100% (3 of 3) |
+| RELRO | full 74% (123), partial 25% (42), none 0% (0) |
+| Non-executable stack (NX) | 100% (165 of 165) |
+| Stack canary | 93% (154 of 165) |
+| FORTIFY (files that call fortifiable functions) | 70% (90 of 128) |
+
+<details><summary>Files missing the most</summary>
+
+- `usr/lib/libogg.so.0`: no FORTIFY, canary
+- `usr/lib/libplc4.so`: no FORTIFY, canary
+- `usr/lib/librsvg-2.so`: no FORTIFY, canary
+- `usr/lib/librsvg-2.so.2`: no FORTIFY, canary
+- `usr/lib/librsvg-2.so.2.48.0`: no FORTIFY, canary
+- `usr/bin/xournalpp-thumbnailer`: no FORTIFY
+- `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-bmp.so`: no FORTIFY
+- `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-gif.so`: no FORTIFY
+- `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-icns.so`: no FORTIFY
+- `usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-ico.so`: no FORTIFY
+
+</details>
+
+<sub>A missing canary or FORTIFY can be normal: a small library may have nothing to protect, and Rust and Go code doesn't use them.</sub>
