@@ -37,11 +37,10 @@ make_user() {
   sudo install -d -o "$SANDBOX_USER" -m 700 "$RUNTIME"
 }
 
-as_app_user() {  # env assignments and command
-  sudo -u "$SANDBOX_USER" -H env -i HOME="/home/$SANDBOX_USER" USER="$SANDBOX_USER" \
-    PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$RUNTIME" \
-    GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1 "$@"
-}
+AS_APP_USER=(sudo -u "$SANDBOX_USER" -H env -i HOME="/home/$SANDBOX_USER" USER="$SANDBOX_USER"
+  PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 XDG_RUNTIME_DIR="$RUNTIME"
+  GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1)
+as_app_user() { "${AS_APP_USER[@]}" "$@"; }   # env assignments and command
 
 start_x() {
   Xvfb :99 -screen 0 1280x800x24 -nolisten tcp >/dev/null 2>&1 &
@@ -50,11 +49,15 @@ start_x() {
   DISPLAY=:99 xhost +local: >/dev/null
 }
 
+show() {          # <file...> ; print the app's output without letting it talk to the terminal or the runner
+  cat -v "$@" | cut -c1-500 | sed 's/##\[/## [/g; s/^/| /'
+}
+
 list_windows() {  # <display> > windows.tsv (format of kick.sh)
   local w n g
-  DISPLAY="$1" xdotool search --onlyvisible --name '.' 2>/dev/null | while read -r w; do
-    n=$(DISPLAY="$1" xdotool getwindowname "$w" 2>/dev/null || true)
-    g=$(DISPLAY="$1" xdotool getwindowgeometry --shell "$w" 2>/dev/null | tr '\n' ' ' || true)
+  DISPLAY="$1" timeout 20 xdotool search --onlyvisible --name '.' 2>/dev/null | while read -r w; do
+    n=$(DISPLAY="$1" timeout 5 xdotool getwindowname "$w" 2>/dev/null || true)
+    g=$(DISPLAY="$1" timeout 5 xdotool getwindowgeometry --shell "$w" 2>/dev/null | tr '\n' ' ' || true)
     printf '%s\t%s\t%s\n' "$w" "$n" "$g"
   done || true
 }
@@ -62,7 +65,9 @@ list_windows() {  # <display> > windows.tsv (format of kick.sh)
 wait_for_exit() {  # <pid> ; sets EXIT_CODE (empty = still running after RUN_SECONDS) and ELAPSED
   local start; start=$(date +%s); EXIT_CODE=""
   for _ in $(seq 1 "$RUN_SECONDS"); do
-    if ! kill -0 "$1" 2>/dev/null; then
+    # Not `kill -0`: while sudo is switching users it fails with EPERM on a live process,
+    # and `wait` would then block for as long as the app runs.
+    if [ ! -d "/proc/$1" ]; then
       wait "$1" && EXIT_CODE=0 || EXIT_CODE=$?
       break
     fi

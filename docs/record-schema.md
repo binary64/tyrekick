@@ -79,7 +79,7 @@ AppImage ships).
 **`dynamic`** (phase `evidence`, reads the sandbox evidence): `observed_seconds`,
 `exit_code` (null = still running when stopped), `extra_args`, `windows`
 [{title, width, height}] (≥ 100×100, up to 10), `processes_started`, `dns_lookups`
-(runner-wide, so includes runner traffic), `outbound_connections`, `files_written` and
+(the app's own; before analyser major 2 they were runner-wide), `outbound_connections`, `files_written` and
 `files_deleted` (grouped by folder, `~` = the sandbox home), `stderr_tail` (last 3 KB).
 
 **`deps`** (phase `job`, `check-deps.yml`, clean VM): `missing` [{soname, needed_by,
@@ -120,7 +120,8 @@ failed, `windows` [{title, app_id}] seen by the compositor, `xwayland` (the seco
 
 **`remedy`** (phase `job`, `check-remedy.yml`, a second read-only sandbox): `packages`
 (the apt packages installed), `verdict`, `windows` (titles), `screenshot` (bool; the
-file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Skipped when the deps check
+file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Schema 2 adds `network` and `leftovers`:
+the data of those checks for this run (null = could not be read). Skipped when the deps check
 suggested no apt packages.
 
 ### Security checks (schema 1)
@@ -163,6 +164,39 @@ written in the JavaScript), files}}, `scripts_read`, `archives`, `archives_unrea
 **`hardening`** (phase `static`): `elf_files`; `pie`, `nx`, `canary`, `fortify` as {yes, of}
 (`of` counts only files the protection applies to); `relro` {full, partial, none}; `worst`
 [{rank, file, missing}].
+
+### Behaviour checks (schema 1)
+
+`startup`, `offline`, `accessibility` and `screenshot` are `job` checks that share one VM
+(`check-launches.yml`). Each is a launch of its own with an empty home folder, and has `verdict`
+(as in `dynamic`), `window` {title, width, height} (the largest, or null), `exit_code`,
+`extra_args` and `packages` (installed first, from the deps check).
+
+**`startup`**: `first_window_ms` (from exec of AppRun to the first visible window of at least 100×100;
+null = none), `windows` (10) [{ms, title, width, height}], `peak_rss_bytes` (sum over all processes, counts
+shared memory once per process), `peak_pss_bytes` (shared memory counted once, sampled every second),
+`peak_processes`, `cpu_seconds` (from the cgroup), `cpus`, `observed_seconds`, `poll_ms`. The numbers
+vary between runs.
+
+**`network`** (phase `evidence`): `attribution` `uid` (packets sent by the app's user) or `strace` (older
+evidence: the machine's capture matched with the app's connect() calls), `destinations` (100) [{host, address
+(only without a host), name_from: `sni` | `http` | `dns` | null, port, transport, protocol: `tls` | `http` | `quic` |
+`dns` | `tcp` | `udp`, scope, tracker (the list entry that matches, or null), connections}], `destination_count`,
+`http_requests` (50) [{method, host, path}] (plain HTTP, without the query), `dns_names`, `trackers`,
+`tracker_list` {name, version}. The list is `data/trackers.txt.gz`; `scripts/update-trackers.py` replaces it.
+
+**`offline`**: the common fields and `stderr_tail` (empty if it launched). Only a loopback interface.
+
+**`leftovers`** (phase `evidence`): `files`, `folders`, `bytes` (all that is new in the home folder and `/tmp`),
+`groups` (60) [{path, files, folders, bytes}], `group_count`, `changed` (files that existed before), `remove`
+(paths for the delete list: new, inside the home folder, not shared with other programs), `shared` (left out
+of it for that reason), `not_listed` (left out because of unusual names or the limit).
+
+**`accessibility`**: `registered`, `applications` [{name, toolkit}], `nodes`, `unreadable`, `truncated`, `roles`
+{role: {total, named}} for interactive roles, `interactive`, `interactive_named`, `named_percent` (null if
+there are none).
+
+**`screenshot`**: `scale` (2), `screen`, `saved` (the file is `results/<slug>/screenshot-2x.png`).
 
 ### Packaging checks (schema 1)
 
@@ -212,6 +246,8 @@ check reads, and never the AppImage or its extracted files (re-download from
 | `trace/strace` | `strace -f -tt` of execve, connect, bind, listen, open*, creat, unlink*, rename*, link*, symlink* |
 | `trace/stdout`, `trace/stderr` | the app's output |
 | `net.pcap`, `net.txt` | tcpdump capture (all interfaces, runner-wide) and its text rendering |
+| `app.pcap` | only the packets sent by the app's user (iptables owner match, NFLOG) |
+| `tree-before.txt`, `tree-after.txt` | everything in the home folder and the app user's files in `/tmp`, before and after: type, size, mtime, path, NUL-terminated |
 | `windows.tsv` | xdotool: window id, title, geometry |
 | `home-files.tsv` | every file left in the sandbox home: path, size, mtime, type |
 | `readelf-dynamic.txt` | `readelf -dW` of every bundled x86-64 ELF (written by the `static` check) |

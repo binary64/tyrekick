@@ -46,7 +46,7 @@ stop_app; kill "$WESTON"; wait "$WESTON" 2>/dev/null || true
 run_json "$OUT/native/run.json"
 grep -aE 'get_xdg_surface|get_toplevel|set_title|set_app_id|wl_surface[@#][0-9]+\.attach' "$WORK.native.log" | head -c 2000000 > "$OUT/native/protocol" || true
 grep -avE '\.attach' "$OUT/native/protocol" | head -20 || true
-cat "$OUT/native/trace/stderr"
+show "$OUT/native/trace/stderr"
 echo "::endgroup::"
 
 if ! grep -q 'get_toplevel' "$OUT/native/protocol"; then
@@ -58,6 +58,6 @@ if ! grep -q 'get_toplevel' "$OUT/native/protocol"; then
   list_windows "$XDISPLAY" > "$OUT/xwayland/windows.tsv"
   stop_app; kill "$WESTON"; wait "$WESTON" 2>/dev/null || true
   run_json "$OUT/xwayland/run.json"
-  cat "$OUT/xwayland/windows.tsv" "$OUT/xwayland/trace/stderr"
+  show "$OUT/xwayland/windows.tsv" "$OUT/xwayland/trace/stderr"
   echo "::endgroup::"
 fi
