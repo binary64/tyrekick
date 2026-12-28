@@ -1,8 +1,8 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T14:42:39Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52317815720)
+**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T15:16:05Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52323839224)
 
-<sub>Analyser be099a5 (major 1) · ubuntu-24.04-xvfb · 2 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser 4a6cedb (major 1) · ubuntu-24.04-xvfb · 3 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -68,7 +68,7 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 - Needs glibc ≥ 2.34
 - Desktop entry: Obsidian · Obsidian · Office;
 
-## What it did in 40 seconds
+## What it did in 41 seconds
 
 Exit code: `None` (empty = still running when stopped) · launched with `--no-sandbox`
 
@@ -78,40 +78,39 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 **DNS lookups**
 
-- `glb-p4a577-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-prod-eus-02.githubapp.com`
+- `glb-2a3c35-public-internal.githubapp.com`
+- `hosted-compute-request-orchestrator-gccus02-02.githubapp.com`
 - `raw.githubusercontent.com`
 - `redirector.gvt1.com`
 - `releases.obsidian.md`
-- `rr4---sn-o097znsz.gvt1.com`
+- `rr3---sn-2onx5c-5x.gvt1.com`
 
 **Outbound connections**
 
-- `104.26.0.147:443`
-- `142.251.214.46:443`
-- `185.199.111.133:443`
-- `74.125.166.233:443`
+- `104.26.1.147:443`
+- `185.199.110.133:443`
+- `74.125.195.101:443`
+- `74.125.5.3:443`
 
 **Processes started**
 
 - `$APPDIR/AppRun`
 - `$APPDIR/obsidian`
+- `/proc/self/exe`
 - `/usr/bin/bash`
 
 **Files written outside the app**
 
-- `/var/cache/fontconfig/ (3 files)`
-- `~/.cache/fontconfig/ (51 files)`
+- `/var/cache/fontconfig/ (1 file)`
+- `~/.cache/fontconfig/ (49 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
 - `~/.config/obsidian/ (72 files)`
-- `~/.fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-12`
-- `~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12`
-- `~/.fontconfig/fe547fea3a41b43a38975d292a2b19c7-le64.cache-12`
+- `~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12`
 - `~/.local/share/ (5 files)`
 
 **Files deleted in home**
 
-- `~/.cache/fontconfig/ (40 files)`
+- `~/.cache/fontconfig/ (46 files)`
 - `~/.config/obsidian/ (1 file)`
 - `~/.local/share/ (2 files)`
 
@@ -174,3 +173,120 @@ While running, it also tried to load `libva.so.2` and didn't find it anywhere. I
 <sub>readelf DT\_NEEDED of every bundled x86-64 ELF, minus what the AppImage ships, minus what a stock Ubuntu 24.04 desktop has. Libraries loaded with dlopen() are not in it: optional\_at\_runtime has the ones the app looked for during the run.</sub>
 
 <sub>Check `remedy`: skipped: the deps check suggested no apt packages</sub>
+
+## Security
+
+What was observed in one short run and in the files, and what was not checked. Not a verdict.
+
+### Behaviour while running
+
+| Looked for | Seen in this run |
+| --- | --- |
+| Wrote to the autostart folder | not seen |
+| Wrote to shell or session startup files | not seen |
+| Wrote systemd user units | not seen |
+| Changed or tried to change a crontab | not seen |
+| Added a menu entry (normal for apps that integrate themselves) | not seen |
+| Opened files in ~/.ssh | not seen |
+| Opened browser profile or cookie paths | not seen |
+| Ran or looked for sudo, pkexec or similar | not seen |
+| Listened for network connections | not seen |
+
+8 canary files (fake SSH keys and browser profiles) were planted; the app opened 0.
+
+<sub>Not covered: anything the app would do after the run ended or only when used; paths given relative to an already opened folder, unless the path itself is telling; services started for it over D-Bus (they are outside the trace).</sub>
+
+### Signature and checksum
+
+- Embedded signature: not signed (the signature section is empty)
+- Compared with earlier versions: no earlier version on record to compare the key with
+- Published checksum: none found in the release
+
+### Recognised packages (SBOM)
+
+syft 1.58.0 recognised 4 packages (4 npm). Bundled libraries without package metadata are not in this list.
+
+<details><summary>Packages</summary>
+
+`@electron/remote 2.1.2`, `btime 1.0.0`, `electron 45.3.4`, `get-fonts 1.0.0`
+
+</details>
+
+<sub>Full list: `sbom.cdx.json` in the evidence bundle.</sub>
+
+### Known vulnerabilities
+
+grype 0.124.0, database of 2026-12-28, looked up the 4 recognised packages. No known vulnerabilities were listed for them.
+
+<sub>A listed vulnerability is in the bundled version of a package. Whether this app can be attacked through it was not checked. Bundled libraries that could not be identified were not looked up.</sub>
+
+### ClamAV scan
+
+ClamAV 1.5.5 (database 28224, Mon Dec 28 06:25:39 2026) scanned 97 files: no file matched a signature.
+
+<sub>Signature scanners miss new malware and sometimes flag harmless files.</sub>
+
+### VirusTotal
+
+_Skipped: no VT\_API\_KEY secret is available to this run, so VirusTotal was not asked_
+
+### Electron
+
+- Electron 45.3.4, Chromium 156.0.8078.100: 3 major versions behind the stable release at test time (159.0.8154.112)
+- Window options found in the app's JavaScript:
+
+| Option | `true` | `false` | Weaker setting |
+| --- | --- | --- | --- |
+| `nodeIntegration` | 3 | 0 | ⚠️ `true`, found |
+| `nodeIntegrationInWorker` | 2 | 0 | ⚠️ `true`, found |
+| `contextIsolation` | 0 | 3 | ⚠️ `false`, found |
+| `sandbox` | 1 | 0 | `false`, not found |
+| `webviewTag` | 2 | 0 | ⚠️ `true`, found |
+
+<details><summary>Electron fuses</summary>
+
+- `EnableCookieEncryption`: on
+- `EnableEmbeddedAsarIntegrityValidation`: off (the app code archive is not integrity-checked)
+- `EnableNodeCliInspectArguments`: off
+- `EnableNodeOptionsEnvironmentVariable`: off
+- `GrantFileProtocolExtraPrivileges`: on
+- `LoadBrowserProcessSpecificV8Snapshot`: off
+- `OnlyLoadAppFromAsar`: off (app code can be loaded from outside the archive)
+- `RunAsNode`: off
+- `WasmTrapHandlers`: on
+
+</details>
+
+<sub>Text matches only: options set at run time are not seen, and a match doesn't show which window uses it. Electron backports some Chromium fixes, so the version gap alone doesn't show what is unpatched.</sub>
+
+### setuid files and capabilities
+
+- setuid/setgid files: none found
+- Files with capabilities: none found
+
+### Binary hardening
+
+15 ELF files read.
+
+| Protection | Files that have it |
+| --- | --- |
+| PIE (executables) | 100% (4 of 4) |
+| RELRO | full 46% (7), partial 53% (8), none 0% (0) |
+| Non-executable stack (NX) | 100% (15 of 15) |
+| Stack canary | 73% (11 of 15) |
+| FORTIFY (files that call fortifiable functions) | 63% (7 of 11) |
+
+<details><summary>Files missing the most</summary>
+
+- `libffmpeg.so`: no FORTIFY
+- `libvk_swiftshader.so`: no FORTIFY
+- `libvulkan.so.1`: no FORTIFY
+- `resources/app.asar.unpacked/node_modules/btime/binding.node`: no FORTIFY
+- `usr/lib/libXss.so.1`: no canary
+- `usr/lib/libappindicator.so.1`: no canary
+- `usr/lib/libindicator.so.7`: no canary
+- `usr/lib/libnotify.so.4`: no canary
+
+</details>
+
+<sub>A missing canary or FORTIFY can be normal: a small library may have nothing to protect, and Rust and Go code doesn't use them.</sub>

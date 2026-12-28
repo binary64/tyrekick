@@ -1,7 +1,7 @@
 {
   "analyser_major": 1,
   "analyser_ref": "refs/pull/2/merge",
-  "analyser_version": "be099a5a76bcf0d34ac6b6ad999d5eb8c0d054f3",
+  "analyser_version": "4a6cedb7dcdd1251151f5d8b230a92766a0d14e9",
   "app": "obsidian",
   "app_version": "1.16.2",
   "arch": "x86_64",
@@ -16,12 +16,136 @@
         "screenshot": true,
         "sha256": "c51b0cc379c66987be663c8fd0e6bb6a7555cabe9051f290dc7a6b2e2cf5975d",
         "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2-arm64.AppImage",
-        "stderr_tail": "dbus-daemon[3465]: [session uid=1002 pid=3465] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3469 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3465]: [session uid=1002 pid=3465] Successfully activated service 'org.a11y.Bus'\n",
-        "tested_at": "2026-12-28T14:45:14Z",
+        "stderr_tail": "dbus-daemon[3723]: [session uid=1002 pid=3723] Activating service name='org.a11y.Bus' requested by ':1.1' (uid=1002 pid=3727 comm=\"/tmp/tyrekick/squashfs-root/obsidian --no-sandbox\" label=\"unconfined\")\ndbus-daemon[3723]: [session uid=1002 pid=3723] Successfully activated service 'org.a11y.Bus'\n",
+        "tested_at": "2026-12-28T15:18:35Z",
         "verdict": "launched",
         "windows": [
           "Obsidian"
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "behaviour": {
+      "data": {
+        "bound_without_listening": [
+          {
+            "address": "0.0.0.0",
+            "port": 15953,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 20920,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 42345,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 45276,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 52257,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 54062,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 61607,
+            "scope": "the network"
+          },
+          {
+            "address": "0.0.0.0",
+            "port": 7454,
+            "scope": "the network"
+          }
+        ],
+        "canaries_opened": [],
+        "canaries_planted": 8,
+        "categories": {
+          "applications_write": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Added a menu entry (normal for apps that integrate themselves)"
+          },
+          "autostart_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to the autostart folder"
+          },
+          "browser_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened browser profile or cookie paths"
+          },
+          "crontab": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Changed or tried to change a crontab"
+          },
+          "listening": {
+            "count": 0,
+            "items": [],
+            "level": "info",
+            "seen": false,
+            "what": "Listened for network connections"
+          },
+          "privilege_exec": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Ran or looked for sudo, pkexec or similar"
+          },
+          "shell_startup_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote to shell or session startup files"
+          },
+          "ssh_read": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Opened files in ~/.ssh"
+          },
+          "systemd_user_write": {
+            "count": 0,
+            "items": [],
+            "level": "flag",
+            "seen": false,
+            "what": "Wrote systemd user units"
+          }
+        },
+        "disk_compared": true,
+        "flagged": [],
+        "listening": [],
+        "not_covered": [
+          "anything the app would do after the run ended or only when used",
+          "paths given relative to an already opened folder, unless the path itself is telling",
+          "services started for it over D-Bus (they are outside the trace)"
+        ],
+        "syscalls_read": 3606
       },
       "schema": 1,
       "status": "ok"
@@ -345,40 +469,39 @@
     "dynamic": {
       "data": {
         "dns_lookups": [
-          "glb-p4a577-public-internal.githubapp.com",
-          "hosted-compute-request-orchestrator-prod-eus-02.githubapp.com",
+          "glb-2a3c35-public-internal.githubapp.com",
+          "hosted-compute-request-orchestrator-gccus02-02.githubapp.com",
           "raw.githubusercontent.com",
           "redirector.gvt1.com",
           "releases.obsidian.md",
-          "rr4---sn-o097znsz.gvt1.com"
+          "rr3---sn-2onx5c-5x.gvt1.com"
         ],
         "exit_code": null,
         "extra_args": "--no-sandbox",
         "files_deleted": [
-          "~/.cache/fontconfig/ (40 files)",
+          "~/.cache/fontconfig/ (46 files)",
           "~/.config/obsidian/ (1 file)",
           "~/.local/share/ (2 files)"
         ],
         "files_written": [
-          "/var/cache/fontconfig/ (3 files)",
-          "~/.cache/fontconfig/ (51 files)",
+          "/var/cache/fontconfig/ (1 file)",
+          "~/.cache/fontconfig/ (49 files)",
           "~/.cache/mesa_shader_cache/ (7 files)",
           "~/.config/obsidian/ (72 files)",
-          "~/.fontconfig/32b6488e5b8292a2e95c79d947e009e8-le64.cache-12",
-          "~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12",
-          "~/.fontconfig/fe547fea3a41b43a38975d292a2b19c7-le64.cache-12",
+          "~/.fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-12",
           "~/.local/share/ (5 files)"
         ],
-        "observed_seconds": 40,
+        "observed_seconds": 41,
         "outbound_connections": [
-          "104.26.0.147:443",
-          "142.251.214.46:443",
-          "185.199.111.133:443",
-          "74.125.166.233:443"
+          "104.26.1.147:443",
+          "185.199.110.133:443",
+          "74.125.195.101:443",
+          "74.125.5.3:443"
         ],
         "processes_started": [
           "$APPDIR/AppRun",
           "$APPDIR/obsidian",
+          "/proc/self/exe",
           "/usr/bin/bash"
         ],
         "stderr_tail": "",
@@ -389,6 +512,75 @@
             "width": 800
           }
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "electron": {
+      "data": {
+        "archives": [
+          "resources/app.asar",
+          "resources/obsidian.asar"
+        ],
+        "archives_unreadable": [],
+        "binary": "obsidian",
+        "chromium": "156.0.8078.100",
+        "chromium_majors_behind": 3,
+        "chromium_stable": {
+          "major": 159,
+          "version": "159.0.8154.112"
+        },
+        "electron": "45.3.4",
+        "fuse_version": 1,
+        "fuses": {
+          "EnableCookieEncryption": "on",
+          "EnableEmbeddedAsarIntegrityValidation": "off",
+          "EnableNodeCliInspectArguments": "off",
+          "EnableNodeOptionsEnvironmentVariable": "off",
+          "GrantFileProtocolExtraPrivileges": "on",
+          "LoadBrowserProcessSpecificV8Snapshot": "off",
+          "OnlyLoadAppFromAsar": "off",
+          "RunAsNode": "off",
+          "WasmTrapHandlers": "on"
+        },
+        "scripts_read": 31,
+        "window_options": {
+          "contextIsolation": {
+            "false": 3,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 0
+          },
+          "nodeIntegration": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 3
+          },
+          "nodeIntegrationInWorker": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 2
+          },
+          "sandbox": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 1
+          },
+          "webviewTag": {
+            "false": 0,
+            "files": [
+              "resources/obsidian.asar: main.js"
+            ],
+            "true": 2
+          }
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -436,6 +628,107 @@
           "verdict": "crashed",
           "windows": []
         }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "hardening": {
+      "data": {
+        "canary": {
+          "of": 15,
+          "yes": 11
+        },
+        "elf_files": 15,
+        "fortify": {
+          "of": 11,
+          "yes": 7
+        },
+        "nx": {
+          "of": 15,
+          "yes": 15
+        },
+        "pie": {
+          "of": 4,
+          "yes": 4
+        },
+        "relro": {
+          "full": 7,
+          "none": 0,
+          "partial": 8
+        },
+        "unreadable": 0,
+        "worst": [
+          {
+            "file": "libffmpeg.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 1
+          },
+          {
+            "file": "libvk_swiftshader.so",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 2
+          },
+          {
+            "file": "libvulkan.so.1",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 3
+          },
+          {
+            "file": "resources/app.asar.unpacked/node_modules/btime/binding.node",
+            "missing": [
+              "FORTIFY"
+            ],
+            "rank": 4
+          },
+          {
+            "file": "usr/lib/libXss.so.1",
+            "missing": [
+              "canary"
+            ],
+            "rank": 5
+          },
+          {
+            "file": "usr/lib/libappindicator.so.1",
+            "missing": [
+              "canary"
+            ],
+            "rank": 6
+          },
+          {
+            "file": "usr/lib/libindicator.so.7",
+            "missing": [
+              "canary"
+            ],
+            "rank": 7
+          },
+          {
+            "file": "usr/lib/libnotify.so.4",
+            "missing": [
+              "canary"
+            ],
+            "rank": 8
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "malware": {
+      "data": {
+        "database": "28224",
+        "database_date": "Mon Dec 28 06:25:39 2026",
+        "engine": "ClamAV 1.5.5",
+        "errors": 0,
+        "files_scanned": 97,
+        "match_count": 0,
+        "matches": [],
+        "signatures": 3628216
       },
       "schema": 1,
       "status": "ok"
@@ -493,6 +786,16 @@
       "schema": 1,
       "status": "ok"
     },
+    "privileges": {
+      "data": {
+        "capabilities": [],
+        "capabilities_note": null,
+        "setuid_setgid": [],
+        "setuid_setgid_count": 0
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "remedy": {
       "data": {
         "reason": "the deps check suggested no apt packages"
@@ -508,6 +811,64 @@
             "soname": "libva.so.2"
           }
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "sbom": {
+      "data": {
+        "file": "sbom.cdx.json",
+        "kinds": {
+          "npm": 4
+        },
+        "package_count": 4,
+        "packages": [
+          {
+            "kind": "npm",
+            "name": "@electron/remote",
+            "version": "2.1.2"
+          },
+          {
+            "kind": "npm",
+            "name": "btime",
+            "version": "1.0.0"
+          },
+          {
+            "kind": "npm",
+            "name": "electron",
+            "version": "45.3.4"
+          },
+          {
+            "kind": "npm",
+            "name": "get-fonts",
+            "version": "1.0.0"
+          }
+        ],
+        "tool": "syft 1.58.0"
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "signature": {
+      "data": {
+        "checksum": {
+          "matches": null,
+          "note": null,
+          "published": false,
+          "sources": []
+        },
+        "detached_signature_files": [],
+        "embedded": {
+          "fingerprint": null,
+          "note": null,
+          "signed": false,
+          "valid": null
+        },
+        "key_history": {
+          "previous_fingerprint": null,
+          "previous_version": null,
+          "status": "no-earlier-version"
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -704,13 +1065,40 @@
       "schema": 1,
       "status": "ok"
     },
+    "virustotal": {
+      "data": {
+        "reason": "no VT_API_KEY secret is available to this run, so VirusTotal was not asked"
+      },
+      "schema": 1,
+      "status": "skipped"
+    },
+    "vulnerabilities": {
+      "data": {
+        "database_built": "2026-12-28T06:27:11Z",
+        "packages_checked": 4,
+        "severities": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "negligible": 0,
+          "unknown": 0
+        },
+        "tool": "grype 0.124.0",
+        "top": [],
+        "total": 0,
+        "with_fix": 0
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "wayland": {
       "data": {
         "compositor": "weston 13.0.0",
         "exit_code": null,
         "packages": [],
         "result": "native",
-        "stderr_tail": "[4654:1228/144814.271107:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Invalid argument (22)\n[4690:1228/144815.184931:ERROR:ui/ozone/platform/wayland/common/drm_render_node_path_finder.cc:40] drmGetDevices2() has not found any devices: Success (0)\n",
+        "stderr_tail": "",
         "windows": [
           {
             "app_id": "md.obsidian.Obsidian",
@@ -725,19 +1113,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.16.2-f864abc0c824-be099a5.tar.zst",
+    "asset": "1.16.2-f864abc0c824-4a6cedb.tar.zst",
     "release": "evidence-obsidian"
   },
   "record_schema": 1,
   "release_published_at": "2026-12-22T21:52:36Z",
   "release_tag": "v1.16.2",
-  "run_id": "52317815720",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52317815720",
+  "run_id": "52323839224",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52323839224",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "f864abc0c82497b1487ba764f1b5332beb1673cd37ceb76c948f4d71fc73b8b5",
   "size_bytes": 134831776,
   "source_url": "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.AppImage",
-  "tested_at": "2026-12-28T14:42:39Z",
+  "tested_at": "2026-12-28T15:16:05Z",
   "trigger": "pr",
   "verdict": "launched"
 }
