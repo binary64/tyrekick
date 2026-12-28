@@ -1,6 +1,6 @@
 # Obsidian: what changed between versions
 
-2 versions, 6 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
+2 versions, 7 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
 
 ## Since when?
 
@@ -20,7 +20,7 @@ Things that were not right in at least one version. Only tested versions count.
 
 ### 1.16.2
 
-released 2026-12-22 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52347903571)
+released 2026-12-22 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52353603676)
 
 Compared with 1.15.1. The analyser versions differ; their results are comparable (same analyser major and check schema), except deps.
 
@@ -36,10 +36,12 @@ Compared with 1.15.1. The analyser versions differ; their results are comparable
 
 <sub>Not compared, no result for both versions: accessibility, arm, behaviour, bundled\_libs, clutter, desktop, distros, electron, fuse, hardening, leftovers, licences, malware, network, offline, oldest, packager, privileges, remedy, runtime\_libs, sbom, screenshot, signature, size, startup, updates, virustotal, vulnerabilities, wayland</sub>
 
-<details><summary>Same file, tested 5 times: what differs between the first and the last test (analyser changes and chance)</summary>
+<details><summary>Same file, tested 6 times: what differs between the first and the last test (analyser changes and chance)</summary>
 
 - **Paths written**: added `~/.local/share/pki/`; removed `~/.local/share/`
 - **Paths deleted**: added `~/.local/share/pki/`; removed `~/.local/share/`
+- **Programs started**: added `/proc/self/exe`
+- **Time to first window**: `797 ms` → `2.0 s`
 
 </details>
 

@@ -1,8 +1,8 @@
 # Obsidian
 
-**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T17:29:53Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52347903571)
+**Verdict:** ✅ `launched` · version 1.16.2 · tested 2026-12-28T18:02:39Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52353603676)
 
-<sub>Analyser 87c1307 (major 2) · ubuntu-24.04-xvfb · 7 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
+<sub>Analyser d193dee (major 2) · ubuntu-24.04-xvfb · 8 records in [history.jsonl](history.jsonl) · [changes between versions](HISTORY.md) · [raw evidence](../../releases/tag/evidence-obsidian)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -68,7 +68,7 @@ Runtime: old dynamic runtime, needs `libfuse.so.2` from the system.
 - Needs glibc ≥ 2.34
 - Desktop entry: Obsidian · Obsidian · Office;
 
-## What it did in 41 seconds
+## What it did in 40 seconds
 
 Exit code: `None` (empty = still running when stopped) · launched with `--no-sandbox`
 
@@ -80,21 +80,21 @@ Exit code: `None` (empty = still running when stopped) · launched with `--no-sa
 
 - `$APPDIR/AppRun`
 - `$APPDIR/obsidian`
+- `/proc/self/exe`
 - `/usr/bin/bash`
 
 **Files written outside the app**
 
-- `/var/cache/fontconfig/ (5 files)`
-- `~/.cache/fontconfig/ (51 files)`
+- `/var/cache/fontconfig/ (2 files)`
+- `~/.cache/fontconfig/ (49 files)`
 - `~/.cache/mesa_shader_cache/ (7 files)`
-- `~/.config/obsidian/ (71 files)`
+- `~/.config/obsidian/ (70 files)`
 - `~/.fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-12`
-- `~/.fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-12`
 - `~/.local/share/pki/ (5 files)`
 
 **Files deleted in home**
 
-- `~/.cache/fontconfig/ (39 files)`
+- `~/.cache/fontconfig/ (42 files)`
 - `~/.config/obsidian/ (1 file)`
 - `~/.local/share/pki/ (2 files)`
 
@@ -113,9 +113,9 @@ Measured in short runs nobody touched, on a machine without a GPU.
 
 | | |
 | --- | --- |
-| First window after | **1.4 s** (Obsidian) |
-| Peak memory | **815 MB** resident, 347 MB with shared memory counted once |
-| CPU time | 1.0 s in 40 s |
+| First window after | **2.0 s** (Obsidian) |
+| Peak memory | **814 MB** resident, 346 MB with shared memory counted once |
+| CPU time | 0.9 s in 40 s |
 | Processes | up to 7 |
 
 <sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache.</sub>
@@ -127,8 +127,8 @@ Measured in short runs nobody touched, on a machine without a GPU.
 | `raw.githubusercontent.com` | 443 | tls | no |
 | `redirector.gvt1.com` | 443 | tls | no |
 | `releases.obsidian.md` | 443 | tls | no |
-| `rr1---sn-q4fzenlz.gvt1.com` | 443 | quic | no |
-| `rr1---sn-q4fzenlz.gvt1.com` | 443 | tls | no |
+| `rr1---sn-2op5q5-5u.gvt1.com` | 443 | quic | no |
+| `rr1---sn-2op5q5-5u.gvt1.com` | 443 | tls | no |
 
 <sub>Packets sent by the app's own user account; the test machine's traffic is not included. Names come from TLS, HTTP or DNS; for QUIC only from DNS. Tracker list: The Block List Project, tracking v2026.10.26. A server on it isn't proof of tracking.</sub>
 
