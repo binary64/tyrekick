@@ -5,13 +5,14 @@ apps/<slug>.yml is flat `key: value` YAML. Recognised keys:
   name:         display name (required)
   github:       owner/repo whose releases carry the AppImage
   asset:        regex for the release asset name (default: x86_64\\.AppImage$)
+  asset_aarch64: regex for the ARM release asset; also runs the sandbox on an ARM runner (optional)
   prereleases:  true to include pre-releases (default false)
   tag_regex:    regex with one group extracting the version from the tag (default: strip a leading "v")
   url:          a fixed https AppImage URL instead of `github`
   version:      the version of that fixed URL (default "unversioned")
   homepage:     shown on the page
 
-Unknown keys are kept (plug-ins may add their own, e.g. asset_aarch64); nested YAML is
+Unknown keys are kept (plug-ins may add their own, of their own); nested YAML is
 not supported. Command line:
 
   python3 -m tyrekick.source resolve apps/x.yml [--version V] [--download]
@@ -61,6 +62,8 @@ def load_app(path):
         raise ValueError(f"{path}: bad github repo")
     if app.get("url") and not str(app["url"]).startswith("https://"):
         raise ValueError(f"{path}: url must be https")
+    if app.get("asset_aarch64") and not app.get("github"):
+        raise ValueError(f"{path}: asset_aarch64 needs `github` releases")
     return app
 
 

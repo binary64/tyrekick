@@ -88,6 +88,35 @@ appimage_excludelist, providers {ubuntu-24.04, nix, fedora, arch}}], `nix_only_m
 `baseline` (Ubuntu desktop manifest), `method`, `nix_check`. Commands are restricted to a
 safe character set by `schema/checks/deps.schema.json`.
 
+Schema 2 adds `optional_at_runtime` {libraries, remedies}: the same lookups for the libraries
+`runtime_libs` reports that are not already in `missing`.
+
+**`runtime_libs`** (phase `evidence`): `not_found` [{soname, how}], libraries the loader searched for
+all the way to the system directories without any process finding them. `how` is `linked` (an ELF
+names it in DT_NEEDED) or `dlopen`.
+
+**`oldest`** (phase `static`): `symbols` {GLIBC, GLIBCXX, CXXABI: {version, bundled, needed_by (max 5),
+files}}, `toolkits` [{toolkit, major, bundled}], `oldest` {debian, ubuntu, fedora, rhel: release or
+null}, `table` (the date `data/distro-versions.json` was measured). Covers every bundled ELF,
+side tools included.
+
+**`distros`** (phase `job`, `check-distros.yml`, one container per distro): `distros` {id: {verdict,
+loader_error, missing_libs, libs_not_found, windows, exit_code, os, glibc, image}}. `verdict` is one
+of the `dynamic` verdicts, or `missing-libs` / `system-too-old` when the loader said so, or
+`not-tested` with a `reason`. `image` is the exact container digest.
+
+**`fuse`** (phase `job`, `check-fuse.yml`): `runtime` {type: static | dynamic-libfuse2 | dynamic, needed,
+loads_libfuse2, size_bytes, supports_extract_and_run, commit}, and three attempts at starting the file
+itself: `without_libfuse2`, `extract_and_run`, `with_libfuse2` (null if the first one mounted).
+Each has `mounted`, `started`, `verdict`, `exit_code`, `windows`, `error`.
+
+**`wayland`** (phase `job`, `check-wayland.yml`): `result` native | needs-xwayland | error-dialog |
+failed, `windows` [{title, app_id}] seen by the compositor, `xwayland` (the second run, or null),
+`exit_code`, `stderr_tail`, `compositor`, `packages` (installed first, from the deps check).
+
+**`arm`** (phase `job`, `check-arm.yml`): the `dynamic` verdict for the aarch64 build, with its own
+`source_url` and `sha256`. Skipped unless the app yaml has `asset_aarch64`.
+
 **`remedy`** (phase `job`, `check-remedy.yml`, a second read-only sandbox): `packages`
 (the apt packages installed), `verdict`, `windows` (titles), `screenshot` (bool; the
 file is `results/<slug>/remedy-screenshot.png`), `tested_at`. Skipped when the deps check

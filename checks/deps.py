@@ -8,10 +8,10 @@ import json
 import os
 
 NAME = "deps"
-SCHEMA = 1
+SCHEMA = 2          # 2: added optional_at_runtime
 PHASE = "job"
 WORKFLOW = "check-deps.yml"
-REQUIRES = ["static"]
+REQUIRES = ["static", "runtime_libs"]
 ORDER = 30
 
 ORDER_IDS = ["ubuntu-24.04", "nix", "nixos", "fedora", "arch"]
@@ -23,6 +23,23 @@ def run(ctx):
         raise FileNotFoundError("resolve.py produced no deps.json")
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def render_optional(section, md):
+    """Libraries the app dlopen()ed in vain, and the packages that have them."""
+    libs = sorted(section.get("libraries") or [], key=lambda m: str(m.get("soname")))
+    if not libs:
+        return []
+    out = ["## Optional at runtime", "",
+           "While running, it also tried to load " + ", ".join(f"`{md.html(m.get('soname'))}`" for m in libs)
+           + " and didn't find it anywhere. If the app works, you only need these for optional features.", ""]
+    remedies = sorted(section.get("remedies") or [],
+                      key=lambda r: ORDER_IDS.index(r.get("id")) if r.get("id") in ORDER_IDS else 99)
+    for r in remedies:
+        notes = "; ".join(r.get("notes") or [])
+        out.append(f"- {md.e(r.get('label'))}: " + (f"`{md.html(r['command'])}`" if r.get("command") else "nothing to install")
+                   + (f" ({md.e(notes)})" if notes else ""))
+    return out + [""]
 
 
 def render(data, md, record):
@@ -70,5 +87,6 @@ def render(data, md, record):
         out += [f"<sub>{md.e(r.get('checked'))}</sub>", ""]
         if v and v.get("screenshot"):
             out += ["![with the fix](remedy-screenshot.png)", ""]
+    out += render_optional(deps.get("optional_at_runtime") or {}, md)
     out += [f"<sub>{md.e(deps.get('method'))}</sub>", ""]
     return out

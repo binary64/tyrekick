@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wayland check data (schema 1)",
+  "description": "Result of running under a headless Wayland compositor without DISPLAY.",
+  "type": "object",
+  "required": ["result", "windows", "exit_code", "stderr_tail", "xwayland", "compositor", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "result": {
+      "enum": ["native", "needs-xwayland", "error-dialog", "failed"]
+    },
+    "windows": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["title", "app_id"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": ["string", "null"],
+            "maxLength": 200
+          },
+          "app_id": {
+            "type": ["string", "null"],
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "exit_code": {
+      "type": ["integer", "null"]
+    },
+    "stderr_tail": {"type": "string", "maxLength": 600},
+    "xwayland": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["verdict", "windows", "exit_code"],
+          "additionalProperties": false,
+          "properties": {
+            "verdict": {
+              "enum": [
+                "launched",
+                "error-dialog",
+                "running-no-window",
+                "exited-cleanly-no-window",
+                "crashed"
+              ]
+            },
+            "windows": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {"type": "string", "maxLength": 200}
+            },
+            "exit_code": {
+              "type": ["integer", "null"]
+            }
+          }
+        }
+      ]
+    },
+    "compositor": {"type": "string", "maxLength": 100},
+    "packages": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+.-]{0,100}$"
+      }
+    }
+  }
+}
