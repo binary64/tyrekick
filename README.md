@@ -16,6 +16,7 @@ or deleted in your home directory.
 | App | Version | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Missing libs | Tested |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Obsidian](results/obsidian/) | 1.16.2 | ✅ launched | 135 MB | 2.34 | 6 | 8 | libdbusmenu-gtk.so.4 | 2026-12-28 |
+| [Xournal++](results/xournalpp/) | 1.3.8 | ❌ error-dialog | 40 MB | 2.35 | 1 | 0 | libjack.so.0 (fix works ✅) | 2026-12-28 |
 <!-- results:end -->
 
 ## Add an app
