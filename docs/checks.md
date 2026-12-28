@@ -22,7 +22,9 @@ SCHEMA = 1                  # version of `data`; bump on any shape change
 PHASE = "static"            # "static" | "evidence" | "job"
 REQUIRES = ["static"]       # optional: other checks this reads via ctx.result(name)
 ORDER = 50                  # optional: position on the page (static 10, dynamic 20, deps 30)
-WORKFLOW = "check-x.yml"    # job checks only
+WORKFLOW = "check-x.yml"    # job checks only (several checks may share a workflow)
+SECTION = "Security"        # optional: group neighbours (by ORDER) under one "##" heading;
+TITLE = "ClamAV scan"       # render() then writes only what goes below this "###" heading
 
 from tyrekick.registry import Skip
 
@@ -69,8 +71,9 @@ as `results/<slug>/<name>-<file>.png`.
 
 If the job **runs the app**: `permissions: contents: read`, `persist-credentials: false`
 on every checkout, and no `secrets.` anywhere in the file. `tests/test_core.py` fails the
-build otherwise. If it **needs a secret**, it must never run the app; add
-`secrets: inherit` to its line in `job-checks.yml`.
+build otherwise. If it **needs a secret**, it must never run the app or unpack it; pass that
+one secret by name on its line in `job-checks.yml` (see `virustotal`). `tests/test_security.py`
+fails if any other job reads a secret.
 
 ## Trying it locally
 

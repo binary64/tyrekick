@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "privileges check data (schema 1)",
+  "description": "Comes from the job that ran the app, so the shapes the page relies on are enforced when publishing.",
+  "type": "object",
+  "required": [
+    "setuid_setgid",
+    "setuid_setgid_count",
+    "capabilities"
+  ],
+  "properties": {
+    "setuid_setgid": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "mode",
+          "kind"
+        ]
+      }
+    },
+    "setuid_setgid_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "capabilities": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "capabilities"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

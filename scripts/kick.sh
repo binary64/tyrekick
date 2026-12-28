@@ -105,7 +105,8 @@ sudo -u "$SANDBOX_USER" -H env -i \
   LANG=C.UTF-8 APPIMAGE="$APP" APPDIR="$ROOT" ARGV0="$APP" \
   XDG_RUNTIME_DIR="/tmp/kicker-run" GTK_IM_MODULE=gtk-im-context-simple QT_IM_MODULE=compose XMODIFIERS= NO_AT_BRIDGE=1 \
   dbus-run-session -- strace -f -qq -tt -s 256 -o "$TRACE/strace" \
-    -e trace=execve,connect,openat,unlink,unlinkat,rename,renameat,renameat2 -e signal=none \
+    -e 'trace=execve,connect,bind,listen,openat,?open,?creat,?unlink,unlinkat,?rename,?renameat,renameat2,?link,linkat,?symlink,symlinkat' \
+    -e signal=none \
     "$ROOT/AppRun" "${EXTRA[@]}" >"$TRACE/stdout" 2>"$TRACE/stderr" &
 APPPID=$!
 

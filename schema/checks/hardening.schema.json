@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hardening check data (schema 1)",
+  "description": "Comes from the job that ran the app, so the shapes the page relies on are enforced when publishing.",
+  "type": "object",
+  "required": [
+    "elf_files",
+    "pie",
+    "nx",
+    "canary",
+    "fortify",
+    "relro",
+    "worst"
+  ],
+  "properties": {
+    "elf_files": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pie": {
+      "$ref": "#/$defs/share"
+    },
+    "nx": {
+      "$ref": "#/$defs/share"
+    },
+    "canary": {
+      "$ref": "#/$defs/share"
+    },
+    "fortify": {
+      "$ref": "#/$defs/share"
+    },
+    "relro": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "worst": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "rank",
+          "file",
+          "missing"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer"
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "share": {
+      "type": "object",
+      "required": [
+        "yes",
+        "of"
+      ],
+      "properties": {
+        "yes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "of": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
