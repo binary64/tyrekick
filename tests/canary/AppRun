@@ -13,4 +13,8 @@ exec python3 -c '
 import socket, time
 a = socket.create_server(("0.0.0.0", 48123))
 b = socket.create_server(("127.0.0.1", 48124))
+probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+probe.connect(("192.0.2.1", 9))      # sends nothing, only picks the address of this machine
+c = socket.create_connection((probe.getsockname()[0], 48123))
+c.sendall(b"GET /hello?token=1 HTTP/1.1\r\nHost: canary.example\r\n\r\n")
 time.sleep(60)'

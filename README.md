@@ -68,6 +68,8 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
    - **fuse**: starts the AppImage file itself without libfuse2, with
      `--appimage-extract-and-run`, and if needed again with libfuse2
    - **wayland**: runs it under headless weston, with XWayland only if no native window appears
+   - **launches**: four more launches, each with an empty home folder: untraced for start-up time,
+     memory and CPU; without a network; with accessibility on; on a 2x screen
    - **arm**: the same sandbox on an ARM runner, if the yaml has `asset_aarch64`
    - **security** (never runs the app): signature and published checksum, known
      vulnerabilities (grype), ClamAV, Electron versions and settings
@@ -97,6 +99,17 @@ never gives a verdict: finding nothing in 40 seconds and a few databases proves 
 
 `tests/canary/` holds a fixture that does the bad things on purpose. CI runs it through the
 real sandbox script and fails unless every one of them is reported.
+
+## Behaviour checks
+
+| Check | Looks at | Limits |
+| --- | --- | --- |
+| Start-up, memory and CPU | time to the first window, peak memory, CPU time | a shared runner without a GPU; numbers vary |
+| Network | servers by TLS name, HTTP host or DNS, plain-HTTP requests, a [pinned tracker list](data/trackers.json) | encrypted contents aren't read |
+| Without a network | does it still open its window? | first start only |
+| What it leaves behind | new files in the home folder and `/tmp`, with a delete list | use may create more |
+| Accessibility | does it register with AT-SPI, and do its controls have names? | first screen only |
+| 2x screen | a second screenshot at twice the scale | nobody judges it but you |
 
 ## Packaging checks
 

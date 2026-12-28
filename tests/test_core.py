@@ -11,7 +11,9 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
+sys.path.insert(0, os.path.join(REPO, "tests"))
 
+from pcaps import dns_answer, pcap  # noqa: E402
 from tyrekick import ANALYSER_MAJOR, ENVIRONMENT  # noqa: E402
 from tyrekick.canonical import canonical, line  # noqa: E402
 from tyrekick.context import Context  # noqa: E402
@@ -44,8 +46,9 @@ def make_evidence(d, appdir="/tmp/tyrekick.abc/squashfs-root"):
         f.write("Gtk-WARNING: something\n")
     with open(os.path.join(d, "windows.tsv"), "w") as f:
         f.write("123\tCrash report\tWINDOW=1 X=0 Y=0 WIDTH=600 HEIGHT=400 \n456\t\tWIDTH=10 HEIGHT=10\n")
-    with open(os.path.join(d, "net.txt"), "w") as f:
-        f.write("06:00:03.0 IP 10.1.0.4.5555 > 127.0.0.53.53: 1234+ A? example.org. (29)\n")
+    pcap(os.path.join(d, "net.pcap"),
+         (17, "127.0.0.53", 53, "10.1.0.4", 5555, 0, 0, dns_answer("example.org", "1.2.3.4")),
+         (17, "127.0.0.53", 53, "10.1.0.4", 5556, 0, 0, dns_answer("runner.example", "9.9.9.9")))
 
 
 class Canonical(unittest.TestCase):

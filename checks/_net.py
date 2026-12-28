@@ -154,7 +154,8 @@ def sni(stream):
             kind, size = struct.unpack_from(">HH", hello, at)
             if kind == 0:
                 n = struct.unpack_from(">H", hello, at + 7)[0]
-                return hostname(hello[at + 9:at + 9 + n])
+                name = hello[at + 9:at + 9 + n]
+                return hostname(name) if len(name) == n else None
             at += 4 + size
     except (IndexError, struct.error):
         pass
@@ -229,7 +230,7 @@ def app_traffic(ctx):
         if scope(dst) == "this computer" or (wanted is not None and (dst, dport) not in wanted):
             continue
         flow = flows.setdefault((proto, src, sport, dst, dport), {"parts": {}, "first": None, "size": 0})
-        if flags & 2:
+        if flags & 0x12 == 2:             # SYN without ACK
             flow["first"] = (seq + 1) & 0xFFFFFFFF
         if data and flow["size"] < 4 * MAX_STREAM:
             if len(data) > len(flow["parts"].get(seq, b"")):
@@ -242,6 +243,8 @@ def app_traffic(ctx):
 
     out = []
     for (proto, _, _, dst, dport), flow in flows.items():
+        if proto == 6 and flow["first"] is None:
+            continue                      # no SYN from the app: it is answering, not connecting
         start = _stream(flow["parts"], flow["first"]) if proto == 6 else next(iter(flow["parts"].values()), b"")
         requests = http_requests(start) if proto == 6 else []
         host, source, protocol = None, None, "tcp" if proto == 6 else "udp"

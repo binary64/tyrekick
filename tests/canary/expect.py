@@ -41,7 +41,7 @@ if left["remove"] != ["~/.config/autostart/canary.desktop", "~/.config/systemd/u
     problems.append(f"leftovers to remove: {left['remove']}")
 if "~/.bashrc" not in left["changed"]:
     problems.append(f"changed files: {left['changed']}")
-if net["attribution"] != "uid" or [(d["host"], d["protocol"], d["scope"]) for d in net["destinations"]] != [(None, "http", "local network")]:
+if net["attribution"] != "uid" or [(d["host"], d["protocol"], d["scope"]) for d in net["destinations"]] != [("canary.example", "http", "local network")]:
     problems.append(f"network: {net}")
 if net["http_requests"] != [{"method": "GET", "host": "canary.example", "path": "/hello"}]:
     problems.append(f"plain HTTP: {net['http_requests']}")
