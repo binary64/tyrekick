@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img">
-<title>Time to first window: 1.3.3 663 ms, 1.3.4 787 ms, 1.3.5 500 ms, 1.3.6 585 ms, 1.3.7 496 ms, 1.3.8 770 ms</title>
+<title>Time to first window: 1.3.3 663 ms, 1.3.4 787 ms, 1.3.5 500 ms, 1.3.6 585 ms, 1.3.7 496 ms, 1.3.8 593 ms</title>
 <style>
   .bg{fill:#fff} text{font:12px system-ui,sans-serif;fill:#57606a} .title{font-size:15px;font-weight:600;fill:#1f2328}
   .grid{stroke:#d8dee4} .line{fill:none;stroke:#0969da;stroke-width:2} .dot{fill:#0969da} .value{fill:#1f2328;paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -14,7 +14,7 @@
 <text x="62" y="134.0" text-anchor="end">400 ms</text>
 <line class="grid" x1="70" x2="700" y1="44.0" y2="44.0"/>
 <text x="62" y="48.0" text-anchor="end">800 ms</text>
-<polyline class="line" points="122.5,73.5 227.5,46.8 332.5,108.5 437.5,90.2 542.5,109.4 647.5,50.4"/>
+<polyline class="line" points="122.5,73.5 227.5,46.8 332.5,108.5 437.5,90.2 542.5,109.4 647.5,88.5"/>
 <circle class="dot" cx="122.5" cy="73.5" r="3.5"/>
 <text x="122.5" y="244" text-anchor="middle">1.3.3</text>
 <text class="value" x="122.5" y="64.5" text-anchor="middle">663 ms</text>
@@ -30,7 +30,7 @@
 <circle class="dot" cx="542.5" cy="109.4" r="3.5"/>
 <text x="542.5" y="244" text-anchor="middle">1.3.7</text>
 <text class="value" x="542.5" y="100.4" text-anchor="middle">496 ms</text>
-<circle class="dot" cx="647.5" cy="50.4" r="3.5"/>
+<circle class="dot" cx="647.5" cy="88.5" r="3.5"/>
 <text x="647.5" y="244" text-anchor="middle">1.3.8</text>
-<text class="value" x="647.5" y="41.4" text-anchor="middle">770 ms</text>
+<text class="value" x="647.5" y="79.5" text-anchor="middle">593 ms</text>
 </svg>

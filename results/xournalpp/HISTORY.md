@@ -1,6 +1,6 @@
 # Xournal++: what changed between versions
 
-6 versions, 9 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
+6 versions, 16 tests, newest first. Generated from [history.jsonl](history.jsonl) · [feed](feed.xml) · [how to read this](../../docs/history.md)
 
 ## Since when?
 
@@ -25,7 +25,7 @@ Things that were not right in at least one version. Only tested versions count.
 
 ### 1.3.8
 
-released 2026-09-26 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52347893957)
+released 2026-09-26 · [newest run](https://github.com/binary64/tyrekick/actions/runs/52353594513)
 
 Compared with 1.3.7. Both versions were tested by the same analyser version.
 
