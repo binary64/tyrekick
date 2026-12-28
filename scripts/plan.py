@@ -54,9 +54,26 @@ def recorded(slug, version, sha256, results="results"):
     return False
 
 
+def aarch64_build(app, version):
+    """{url, sha256, size_bytes} of the same version's ARM AppImage, or {reason}. Never fatal."""
+    if not app.get("asset_aarch64"):
+        return {"reason": "the app config names no aarch64 asset"}
+    try:
+        rel = resolve({**app, "asset": app["asset_aarch64"]}, version)
+        got = download(rel["url"])
+    except Exception as ex:  # noqa: BLE001 - the main test must still run
+        return {"reason": f"no aarch64 build found for {version}: {ex}"[:300].replace("\n", " ")}
+    if rel["sha256"] and rel["sha256"] != got["sha256"]:
+        return {"reason": "the aarch64 download doesn't match the sha256 in the release metadata"}
+    if got["arch"] != "aarch64":
+        return {"reason": f"asset_aarch64 matched a file for {got['arch']}: {rel['asset']}"[:300]}
+    return {"url": rel["url"], "sha256": got["sha256"], "size_bytes": got["size_bytes"]}
+
+
 def cmd_prepare(a):
     slug = slug_of(a.app)
-    rel = resolve(load_app(a.app), a.version or None)
+    app = load_app(a.app)
+    rel = resolve(app, a.version or None)
     got = download(rel["url"])
     if rel["sha256"] and rel["sha256"] != got["sha256"]:
         sys.exit(f"sha256 mismatch: release metadata says {rel['sha256']}, download is {got['sha256']}")
@@ -66,7 +83,8 @@ def cmd_prepare(a):
                 "sha256": got["sha256"], "size_bytes": got["size_bytes"], "arch": got["arch"]}
     key = re.sub(r"[^A-Za-z0-9._-]", "_", f"{slug}-{version}")[:80]
     ctx = {"key": key, "slug": slug, "app_version": version, "source_url": rel["url"],
-           "sha256": got["sha256"], "result_artifact": f"{key}-result"}
+           "sha256": got["sha256"], "result_artifact": f"{key}-result",
+           "aarch64": aarch64_build(app, rel["version"])}
     print(f"Testing {slug} {version}: {rel['url']} ({got['size_bytes']} bytes, {got['arch']}, sha256 {got['sha256']})")
     output(slug=slug, key=key, version=version, url=rel["url"], sha256=got["sha256"],
            identity=identity, ctx=ctx)

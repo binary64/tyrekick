@@ -4,7 +4,8 @@ name: job-checks
 # checks/<name>.py (PHASE = "job") and .github/workflows/check-<name>.yml, then add a line
 # below. Each check workflow:
 #   - takes input `ctx`, a JSON string: key, slug, app_version, source_url, sha256,
-#     result_artifact (the sandbox artifact: checks/*.json, screenshot.png, evidence.tar.zst)
+#     result_artifact (the sandbox artifact: checks/*.json, screenshot.png, evidence.tar.zst),
+#     aarch64 ({url, sha256, size_bytes} of the ARM build, or {reason} if there is none)
 #   - uploads an artifact named "<key>-check-<name>" holding <name>.json written by
 #     scripts/run_checks.py (plus optional *.png, published as <name>-<file>.png)
 #   - if it runs the app: permissions contents: read, persist-credentials: false and no
@@ -26,3 +27,7 @@ permissions:
 jobs:
   deps: { uses: ./.github/workflows/check-deps.yml, with: { ctx: "${{ inputs.ctx }}" } }
   remedy: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-remedy.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
+  distros: { uses: ./.github/workflows/check-distros.yml, with: { ctx: "${{ inputs.ctx }}" } }
+  fuse: { uses: ./.github/workflows/check-fuse.yml, with: { ctx: "${{ inputs.ctx }}" } }
+  wayland: { needs: deps, if: "${{ !cancelled() }}", uses: ./.github/workflows/check-wayland.yml, with: { ctx: "${{ inputs.ctx }}", apt: "${{ needs.deps.outputs.apt }}" } }
+  arm: { uses: ./.github/workflows/check-arm.yml, with: { ctx: "${{ inputs.ctx }}" } }

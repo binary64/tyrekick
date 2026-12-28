@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "distros check data (schema 1)",
+  "description": "One result per distro in data/desktop-baseline.json.",
+  "type": "object",
+  "required": ["distros"],
+  "additionalProperties": false,
+  "properties": {
+    "distros": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9.-]{1,40}$"
+      },
+      "additionalProperties": {"$ref": "#/$defs/result"}
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "required": ["verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "launched",
+            "error-dialog",
+            "running-no-window",
+            "exited-cleanly-no-window",
+            "crashed",
+            "missing-libs",
+            "system-too-old",
+            "not-tested"
+          ]
+        },
+        "reason": {"type": "string", "maxLength": 200},
+        "loader_error": {
+          "type": ["string", "null"],
+          "maxLength": 1000
+        },
+        "missing_libs": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"
+          }
+        },
+        "libs_not_found": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"
+          }
+        },
+        "windows": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {"type": "string", "maxLength": 200}
+        },
+        "stderr_tail": {"type": "string", "maxLength": 600},
+          "exit_code": {
+          "type": ["integer", "null"]
+        },
+        "os": {"type": "string", "maxLength": 100},
+        "glibc": {
+          "type": "string",
+          "pattern": "^[0-9.]{0,20}$"
+        },
+        "image": {"type": "string", "maxLength": 200}
+      }
+    }
+  }
+}

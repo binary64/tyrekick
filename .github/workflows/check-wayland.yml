@@ -1,0 +1,60 @@
+name: check-wayland
+
+# Job check `wayland` (checks/wayland.py): run the app under headless weston. Libraries the
+# deps check found missing are installed first, so this answers "Wayland or not" and nothing
+# else. This job RUNS THE APP: read-only token, no credentials persisted, no secrets.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+      apt:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  wayland:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      APT: ${{ inputs.apt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Install the libraries the deps check found missing
+        if: inputs.apt != ''
+        run: |
+          read -ra pkgs <<< "$APT"
+          for p in "${pkgs[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,100}$ ]] || { echo "bad package $p"; exit 1; }; done
+          sudo apt-get install -y -qq --no-install-recommends "${pkgs[@]}"
+
+      - name: Run it on Wayland
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: bash scripts/compat/wayland.sh "$URL" "$SHA256" out
+
+      - name: Run the wayland check
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/run_checks.py --only wayland --evidence out --param apt="$APT" --out check-out
+          cat check-out/wayland.json
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-wayland
+          path: check-out/
+          retention-days: 7

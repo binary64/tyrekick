@@ -1,0 +1,85 @@
+name: check-distros
+
+# Job check `distros` (checks/distros.py): run the app once in a clean container of each
+# distro. `run` RUNS THE APP: read-only token, no credentials persisted, no secrets.
+# `collect` only reads the evidence, as untrusted data. Six short jobs, three at a time.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    name: ${{ matrix.distro }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        # the keys of data/desktop-baseline.json (tests/test_compat.py compares them)
+        distro: [debian-12, ubuntu-22.04, ubuntu-24.04, fedora, arch, opensuse-tumbleweed]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Run the app in ${{ matrix.distro }}
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+          DISTRO: ${{ matrix.distro }}
+        run: bash scripts/compat/distro.sh "$DISTRO" "$URL" "$SHA256" out
+
+      # Not named "<key>-...": publish only downloads those
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: compat-${{ fromJSON(inputs.ctx).key }}-${{ matrix.distro }}
+          path: out/
+          retention-days: 7
+
+  collect:
+    needs: run
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      KEY: ${{ fromJSON(inputs.ctx).key }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: compat-${{ fromJSON(inputs.ctx).key }}-*
+          path: ${{ runner.temp }}/compat
+
+      - name: Run the distros check
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          for d in "$RUNNER_TEMP/compat/compat-$KEY-"*/; do
+            name=$(basename "$d"); mv "$d" "$RUNNER_TEMP/evidence/${name#"compat-$KEY-"}"
+          done
+          python3 scripts/run_checks.py --only distros --evidence "$RUNNER_TEMP/evidence" --out check-out
+          cat check-out/distros.json
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-distros
+          path: check-out/
+          retention-days: 7

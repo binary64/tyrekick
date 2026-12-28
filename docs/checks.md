@@ -55,7 +55,7 @@ Rules:
 ## Job checks
 
 The workflow receives `ctx` (JSON: `key`, `slug`, `app_version`, `source_url`, `sha256`,
-`result_artifact`) and must upload an artifact `<key>-check-<name>` containing
+`result_artifact`, `aarch64`) and must upload an artifact `<key>-check-<name>` containing
 `<name>.json` made by:
 
 ```bash
