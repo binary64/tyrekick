@@ -1,8 +1,8 @@
 # Xournal++
 
-**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T15:43:44Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52328828989)
+**Verdict:** ❌ `error-dialog` · version 1.3.8 · tested 2026-12-28T16:31:08Z · [run log](https://github.com/binary64/tyrekick/actions/runs/52337408812)
 
-<sub>Analyser f7afc3a (major 1) · ubuntu-24.04-xvfb · 7 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
+<sub>Analyser d587349 (major 2) · ubuntu-24.04-xvfb · 8 records in [history.jsonl](history.jsonl) · [raw evidence](../../releases/tag/evidence-xournalpp)</sub>
 
 ![screenshot](screenshot.png)
 
@@ -77,16 +77,6 @@ Exit code: `None` (empty = still running when stopped)
 
 - Crash report (808×651)
 
-**DNS lookups**
-
-- `glb-p4a577-public-internal.githubapp.com`
-- `hosted-compute-request-orchestrator-prod-eus-01.githubapp.com`
-- `ip-10-0-135-101.us-west-2.compute.internal`
-
-**Outbound connections**
-
-_none seen_
-
 **Processes started**
 
 - `$APPDIR/AppRun`
@@ -112,6 +102,81 @@ _none seen_
 
 ```
 </details>
+
+## Behaviour
+
+Measured in short runs nobody touched, on a machine without a GPU.
+
+### Start-up, memory and CPU
+
+| | |
+| --- | --- |
+| First window after | **0.4 s** (Unsaved Document - Xournal++) |
+| Peak memory | **138 MB** resident, 92 MB with shared memory counted once |
+| CPU time | 0.3 s in 41 s |
+| Processes | up to 2 |
+
+<sub>One launch of the unpacked app with an empty home folder, on a 4-core GitHub runner without a GPU, checked every 100 ms. Unpacking or mounting the AppImage is not included, and its files were already in the disk cache. The missing libraries were installed first (libjack-jackd2-0).</sub>
+
+### Network
+
+From the re-test with libjack-jackd2-0 installed, because the app didn't start properly without.
+
+It contacted nobody during the run.
+
+<sub>Packets sent by the app's own user account; the test machine's traffic is not included. Names come from TLS, HTTP or DNS; for QUIC only from DNS. Tracker list: The Block List Project, tracking v2026.10.26. A server on it isn't proof of tracking.</sub>
+
+### Without a network
+
+✅ Starts offline: Unsaved Document - Xournal++
+
+<sub>First start with an empty home folder and no network interface. The missing libraries were installed first (libjack-jackd2-0).</sub>
+
+### What it leaves behind
+
+From the re-test with libjack-jackd2-0 installed, because the app didn't start properly without.
+
+1 new file in 4 new folders, 10.4 kB.
+
+| Where | Files | Size |
+| --- | --: | --: |
+| `~/.config/xournalpp` | 1 | 10.4 kB |
+
+To remove it all, **including your settings and anything the app keeps there**, close the app, leave out anything another program of yours also uses, and run:
+
+```bash
+rm -rf -- ~/'.config/xournalpp'
+```
+
+<sub>From one short run nobody touched, ended by force, so temporary files it would tidy up on a normal exit are included. Use may create more.</sub>
+
+### Accessibility
+
+- Registers with the accessibility bus (gtk): 576 elements
+- **70%** of buttons, menu items, fields and other controls have a name (247 of 351)
+
+| Control | With a name |
+| --- | --- |
+| check menu item | 23 of 23 |
+| combo box | 1 of 1 |
+| menu | 21 of 22 |
+| menu item | 77 of 77 |
+| push button | 7 of 55 |
+| radio button | 7 of 7 |
+| radio menu item | 82 of 82 |
+| slider | 0 of 1 |
+| spin button | 0 of 1 |
+| toggle button | 29 of 82 |
+
+<sub>First screen only, read over AT-SPI. A name can still be a bad name. The missing libraries were installed first (libjack-jackd2-0).</sub>
+
+### On a 2x (HiDPI) screen
+
+| 1x | 2x |
+| --- | --- |
+| ![at 1x](screenshot.png) | ![at 2x](screenshot-2x.png) |
+
+<sub>1x is the main test. 2x is a separate launch on a 2560×1600 screen; sharp text and the same layout mean it scales, tiny or blurry means it doesn't. The missing libraries were installed first (libjack-jackd2-0).</sub>
 
 ## Missing libraries
 

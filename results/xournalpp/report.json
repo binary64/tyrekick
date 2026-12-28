@@ -1,11 +1,83 @@
 {
-  "analyser_major": 1,
+  "analyser_major": 2,
   "analyser_ref": "refs/pull/1/merge",
-  "analyser_version": "f7afc3ade6bf14028d14eb3f82c35a4b52de32b5",
+  "analyser_version": "d5873499fa9862d138d39ffbcf18627b049cf0ce",
   "app": "xournalpp",
   "app_version": "1.3.8",
   "arch": "x86_64",
   "checks": {
+    "accessibility": {
+      "data": {
+        "applications": [
+          {
+            "name": "com.github.xournalpp.xournalpp",
+            "toolkit": "gtk"
+          }
+        ],
+        "exit_code": null,
+        "extra_args": null,
+        "interactive": 351,
+        "interactive_named": 247,
+        "named_percent": 70.4,
+        "nodes": 576,
+        "packages": [
+          "libjack-jackd2-0"
+        ],
+        "registered": true,
+        "roles": {
+          "check menu item": {
+            "named": 23,
+            "total": 23
+          },
+          "combo box": {
+            "named": 1,
+            "total": 1
+          },
+          "menu": {
+            "named": 21,
+            "total": 22
+          },
+          "menu item": {
+            "named": 77,
+            "total": 77
+          },
+          "push button": {
+            "named": 7,
+            "total": 55
+          },
+          "radio button": {
+            "named": 7,
+            "total": 7
+          },
+          "radio menu item": {
+            "named": 82,
+            "total": 82
+          },
+          "slider": {
+            "named": 0,
+            "total": 1
+          },
+          "spin button": {
+            "named": 0,
+            "total": 1
+          },
+          "toggle button": {
+            "named": 29,
+            "total": 82
+          }
+        },
+        "truncated": false,
+        "unreadable": 0,
+        "verdict": "launched",
+        "window": {
+          "height": 600,
+          "title": "Unsaved Document - Xournal++",
+          "width": 800
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "arm": {
       "data": {
         "exit_code": null,
@@ -18,7 +90,7 @@
         "sha256": "b3da34917ad5e8604a4269f149e456803afb2fca038ee535e922b8055d7e3441",
         "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-aarch64.AppImage",
         "stderr_tail": "",
-        "tested_at": "2026-12-28T15:46:57Z",
+        "tested_at": "2026-12-28T16:34:02Z",
         "verdict": "error-dialog",
         "windows": [
           "Crash report"
@@ -490,11 +562,7 @@
     },
     "dynamic": {
       "data": {
-        "dns_lookups": [
-          "glb-p4a577-public-internal.githubapp.com",
-          "hosted-compute-request-orchestrator-prod-eus-01.githubapp.com",
-          "ip-10-0-135-101.us-west-2.compute.internal"
-        ],
+        "dns_lookups": [],
         "exit_code": null,
         "extra_args": null,
         "files_deleted": [],
@@ -667,6 +735,21 @@
             "rank": 5
           }
         ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "leftovers": {
+      "data": {
+        "bytes": 0,
+        "changed": [],
+        "files": 0,
+        "folders": 0,
+        "group_count": 0,
+        "groups": [],
+        "not_listed": 0,
+        "remove": [],
+        "shared": []
       },
       "schema": 1,
       "status": "ok"
@@ -1588,6 +1671,40 @@
       "schema": 1,
       "status": "ok"
     },
+    "network": {
+      "data": {
+        "attribution": "uid",
+        "destination_count": 0,
+        "destinations": [],
+        "dns_names": [],
+        "http_requests": [],
+        "tracker_list": {
+          "name": "The Block List Project, tracking",
+          "version": "v2026.10.26"
+        },
+        "trackers": []
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "offline": {
+      "data": {
+        "exit_code": null,
+        "extra_args": null,
+        "packages": [
+          "libjack-jackd2-0"
+        ],
+        "stderr_tail": "",
+        "verdict": "launched",
+        "window": {
+          "height": 600,
+          "title": "Unsaved Document - Xournal++",
+          "width": 800
+        }
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "oldest": {
       "data": {
         "oldest": {
@@ -1685,17 +1802,49 @@
     },
     "remedy": {
       "data": {
+        "leftovers": {
+          "bytes": 10433,
+          "changed": [],
+          "files": 1,
+          "folders": 4,
+          "group_count": 1,
+          "groups": [
+            {
+              "bytes": 10433,
+              "files": 1,
+              "folders": 2,
+              "path": "~/.config/xournalpp"
+            }
+          ],
+          "not_listed": 0,
+          "remove": [
+            "~/.config/xournalpp"
+          ],
+          "shared": []
+        },
+        "network": {
+          "attribution": "uid",
+          "destination_count": 0,
+          "destinations": [],
+          "dns_names": [],
+          "http_requests": [],
+          "tracker_list": {
+            "name": "The Block List Project, tracking",
+            "version": "v2026.10.26"
+          },
+          "trackers": []
+        },
         "packages": [
           "libjack-jackd2-0"
         ],
         "screenshot": true,
-        "tested_at": "2026-12-28T15:49:00Z",
+        "tested_at": "2026-12-28T16:36:41Z",
         "verdict": "launched",
         "windows": [
           "Unsaved Document - Xournal++"
         ]
       },
-      "schema": 1,
+      "schema": 2,
       "status": "ok"
     },
     "runtime_libs": {
@@ -1721,6 +1870,29 @@
         "package_count": 0,
         "packages": [],
         "tool": "syft 1.58.0"
+      },
+      "schema": 1,
+      "status": "ok"
+    },
+    "screenshot": {
+      "data": {
+        "exit_code": null,
+        "extra_args": null,
+        "packages": [
+          "libjack-jackd2-0"
+        ],
+        "saved": true,
+        "scale": 2,
+        "screen": {
+          "height": 1600,
+          "width": 2560
+        },
+        "verdict": "launched",
+        "window": {
+          "height": 1200,
+          "title": "Unsaved Document - Xournal++",
+          "width": 1600
+        }
       },
       "schema": 1,
       "status": "ok"
@@ -1959,6 +2131,39 @@
       "schema": 1,
       "status": "ok"
     },
+    "startup": {
+      "data": {
+        "cpu_seconds": 0.3,
+        "cpus": 4,
+        "exit_code": null,
+        "extra_args": null,
+        "first_window_ms": 401,
+        "observed_seconds": 41,
+        "packages": [
+          "libjack-jackd2-0"
+        ],
+        "peak_processes": 2,
+        "peak_pss_bytes": 91826176,
+        "peak_rss_bytes": 137789440,
+        "poll_ms": 100,
+        "verdict": "launched",
+        "window": {
+          "height": 600,
+          "title": "Unsaved Document - Xournal++",
+          "width": 800
+        },
+        "windows": [
+          {
+            "height": 600,
+            "ms": 401,
+            "title": "Unsaved Document - Xournal++",
+            "width": 800
+          }
+        ]
+      },
+      "schema": 1,
+      "status": "ok"
+    },
     "static": {
       "data": {
         "appimage_type": 2,
@@ -2131,7 +2336,7 @@
           "libjack-jackd2-0"
         ],
         "result": "needs-xwayland",
-        "stderr_tail": "\n(AppRun.wrapped:4751): Gtk-WARNING **: 15:49:12.090: cannot open display: \n",
+        "stderr_tail": "\n(AppRun.wrapped:4529): Gtk-WARNING **: 16:36:14.414: cannot open display: \n",
         "windows": [],
         "xwayland": {
           "exit_code": null,
@@ -2147,19 +2352,19 @@
   },
   "environment": "ubuntu-24.04-xvfb",
   "evidence": {
-    "asset": "1.3.8-fda3587ace55-f7afc3a.tar.zst",
+    "asset": "1.3.8-fda3587ace55-d587349.tar.zst",
     "release": "evidence-xournalpp"
   },
   "record_schema": 1,
   "release_published_at": "2026-09-26T06:23:53Z",
   "release_tag": "v1.3.8",
-  "run_id": "52328828989",
-  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52328828989",
+  "run_id": "52337408812",
+  "run_url": "https://github.com/binary64/tyrekick/actions/runs/52337408812",
   "runner_image": "ubuntu24 20261129.29.1",
   "sha256": "fda3587ace5504275a227d4013ba5da0988bac52be281d04a4040e5e1abd5682",
   "size_bytes": 40053240,
   "source_url": "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-x86_64.AppImage",
-  "tested_at": "2026-12-28T15:43:44Z",
+  "tested_at": "2026-12-28T16:31:08Z",
   "trigger": "pr",
   "verdict": "error-dialog"
 }
