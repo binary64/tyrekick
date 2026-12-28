@@ -31,7 +31,8 @@ homepage: https://xournalpp.github.io
 
 or with a fixed file: `url: https://…/Some.AppImage` plus `version: 1.2.3`. Other optional
 keys: `prereleases: true`, `tag_regex` (a regex with one group that extracts the version
-from the release tag). See `tyrekick/source.py`.
+from the release tag), `asset_aarch64` (a regex for the ARM build; it is then tested on an
+ARM runner too). See `tyrekick/source.py`.
 
 Or run the **submit** workflow (Actions → submit → Run workflow), which writes the yaml,
 opens the PR and starts the test for you.
@@ -50,8 +51,10 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
      on Xvfb with openbox, under `strace` and `tcpdump`
    - takes a screenshot, lists the windows, then kills everything
    - runs the **static** checks (desktop entry, AppStream, Electron, AppRun kind, oldest
-     glibc, every library a bundled ELF links against that the AppImage doesn't ship) and
-     the **evidence** checks (windows, processes, DNS, connections, files written/deleted)
+     Debian/Ubuntu/Fedora/RHEL that has the symbol versions it needs, every library a
+     bundled ELF links against that the AppImage doesn't ship) and the **evidence** checks
+     (windows, processes, DNS, connections, files written/deleted, libraries it looked for
+     and didn't find)
    - packs the raw evidence (strace, pcap, window list, file list, readelf output,
      screenshot) into `evidence.tar.zst`
 3. **job checks** (`job-checks.yml`), each on its own VM:
@@ -61,6 +64,13 @@ The chain is `.github/workflows/kick.yml`, one run per app version:
      Arch containers)
    - **remedy**: if apt packages were suggested, a fresh read-only sandbox installs exactly
      those and runs the app again, so the page can say whether the fix actually works
+   - **distros**: runs the app in clean Debian, Ubuntu, Fedora, Arch and openSUSE containers,
+     three at a time. Each gets the same set of desktop libraries, limited to what that
+     distro's default GNOME desktop installs ([packages and reasons](data/desktop-baseline.json))
+   - **fuse**: starts the AppImage file itself without libfuse2, with
+     `--appimage-extract-and-run`, and if needed again with libfuse2
+   - **wayland**: runs it under headless weston, with XWayland only if no native window appears
+   - **arm**: the same sandbox on an ARM runner, if the yaml has `asset_aarch64`
 4. **publish** (write access, never runs anything from the sandbox) treats the artifacts as
    untrusted data: only known check names, size and format limits, the record must pass the
    JSON Schema, every string is escaped. It uploads the evidence bundle, appends the record

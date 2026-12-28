@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "deps check data (schema 1)",
+  "title": "deps check data (schemas 1 and 2; 2 added optional_at_runtime)",
   "description": "Remedy commands are pasted into fenced code blocks on the page, so they may only use a small character set (no backticks, no angle brackets).",
   "type": "object",
   "required": ["missing", "remedies"],
@@ -13,21 +13,35 @@
         "properties": {"soname": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"}}
       }
     },
-    "remedies": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id"],
-        "properties": {
-          "id": {"type": "string", "pattern": "^[a-z0-9.-]{1,40}$"},
-          "command": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
-          "snippet": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
-          "snippet_lang": {"type": ["string", "null"], "pattern": "^[a-z]{0,20}$"}
-        }
+    "remedies": {"type": "array", "items": {"$ref": "#/$defs/remedy"}},
+    "optional_at_runtime": {
+      "type": "object",
+      "required": ["libraries", "remedies"],
+      "additionalProperties": false,
+      "properties": {
+        "libraries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["soname", "providers"],
+            "properties": {"soname": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"}}
+          }
+        },
+        "remedies": {"type": "array", "items": {"$ref": "#/$defs/remedy"}}
       }
     }
   },
   "$defs": {
+    "remedy": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9.-]{1,40}$"},
+        "command": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
+        "snippet": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/cmd"}]},
+        "snippet_lang": {"type": ["string", "null"], "pattern": "^[a-z]{0,20}$"}
+      }
+    },
     "cmd": {"type": "string", "pattern": "^[A-Za-z0-9 _./:#=@{}\\[\\]();$\"'+,\\n-]{1,4000}$"}
   }
 }

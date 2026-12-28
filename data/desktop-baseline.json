@@ -1,0 +1,205 @@
+{
+ "_comment": [
+  "What check-distros.yml installs in each container before running an AppImage.",
+  "Rule: the same components everywhere, and only packages that the distro's own default GNOME desktop installs.",
+  "`python3 scripts/compat/baseline.py verify <distro>` re-checks that rule against the distro's package manager.",
+  "X server, window manager and D-Bus session bus run on the host VM, so they add nothing to the containers."
+ ],
+ "verified": "2026-12-28",
+ "distros": {
+  "debian-12": {
+   "label": "Debian 12",
+   "image": "debian:12",
+   "manager": "apt",
+   "default_desktop": "task-gnome-desktop"
+  },
+  "ubuntu-22.04": {
+   "label": "Ubuntu 22.04",
+   "image": "ubuntu:22.04",
+   "manager": "apt",
+   "default_desktop": "https://releases.ubuntu.com/22.04/ desktop manifest"
+  },
+  "ubuntu-24.04": {
+   "label": "Ubuntu 24.04",
+   "image": "ubuntu:24.04",
+   "manager": "apt",
+   "default_desktop": "https://releases.ubuntu.com/24.04/ desktop manifest"
+  },
+  "fedora": {
+   "label": "Fedora",
+   "image": "fedora:latest",
+   "manager": "dnf",
+   "default_desktop": "workstation-product-environment"
+  },
+  "arch": {
+   "label": "Arch",
+   "image": "archlinux:latest",
+   "manager": "pacman",
+   "default_desktop": "gnome"
+  },
+  "opensuse-tumbleweed": {
+   "label": "openSUSE TW",
+   "image": "opensuse/tumbleweed:latest",
+   "manager": "zypper",
+   "default_desktop": "patterns-gnome-gnome"
+  }
+ },
+ "components": [
+  {
+   "id": "x11",
+   "why": "X11 client libraries",
+   "packages": {
+    "debian-12": ["libx11-6", "libx11-xcb1", "libxext6", "libxrender1", "libxrandr2", "libxi6", "libxcursor1", "libxfixes3", "libxcomposite1", "libxdamage1", "libxinerama1", "libxtst6", "libxxf86vm1", "libsm6", "libice6", "libxss1"],
+    "ubuntu-22.04": ["libx11-6", "libx11-xcb1", "libxext6", "libxrender1", "libxrandr2", "libxi6", "libxcursor1", "libxfixes3", "libxcomposite1", "libxdamage1", "libxinerama1", "libxtst6", "libxxf86vm1", "libsm6", "libice6", "libxss1"],
+    "ubuntu-24.04": ["libx11-6", "libx11-xcb1", "libxext6", "libxrender1", "libxrandr2", "libxi6", "libxcursor1", "libxfixes3", "libxcomposite1", "libxdamage1", "libxinerama1", "libxtst6", "libxxf86vm1", "libsm6", "libice6", "libxss1"],
+    "fedora": ["libX11", "libX11-xcb", "libXext", "libXrender", "libXrandr", "libXi", "libXcursor", "libXfixes", "libXcomposite", "libXdamage", "libXinerama", "libXtst", "libXxf86vm", "libSM", "libICE"],
+    "arch": ["libx11", "libxext", "libxrender", "libxrandr", "libxi", "libxcursor", "libxfixes", "libxcomposite", "libxdamage", "libxinerama", "libxtst", "libxxf86vm", "libsm", "libice"],
+    "opensuse-tumbleweed": ["libX11-6", "libX11-xcb1", "libXext6", "libXrender1", "libXrandr2", "libXi6", "libXcursor1", "libXfixes3", "libXcomposite1", "libXdamage1", "libXinerama1", "libXtst6", "libXxf86vm1", "libXss1", "libSM6", "libICE6"]
+   }
+  },
+  {
+   "id": "xcb",
+   "why": "XCB libraries (Qt's X11 platform plug-in loads these)",
+   "packages": {
+    "debian-12": ["libxcb1", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-randr0", "libxcb-render0", "libxcb-render-util0", "libxcb-res0", "libxcb-shape0", "libxcb-shm0", "libxcb-sync1", "libxcb-util1", "libxcb-xfixes0", "libxcb-xkb1"],
+    "ubuntu-22.04": ["libxcb1", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-randr0", "libxcb-render0", "libxcb-render-util0", "libxcb-res0", "libxcb-shape0", "libxcb-shm0", "libxcb-sync1", "libxcb-util1", "libxcb-xfixes0", "libxcb-xkb1"],
+    "ubuntu-24.04": ["libxcb1", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-randr0", "libxcb-render0", "libxcb-render-util0", "libxcb-res0", "libxcb-shape0", "libxcb-shm0", "libxcb-sync1", "libxcb-util1", "libxcb-xfixes0", "libxcb-xkb1"],
+    "fedora": ["libxcb", "xcb-util", "xcb-util-cursor", "xcb-util-image", "xcb-util-keysyms", "xcb-util-renderutil", "xcb-util-wm"],
+    "arch": ["libxcb", "xcb-util"],
+    "opensuse-tumbleweed": ["libxcb1", "libxcb-cursor0", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-randr0", "libxcb-render0", "libxcb-render-util0", "libxcb-res0", "libxcb-shape0", "libxcb-shm0", "libxcb-sync1", "libxcb-util1", "libxcb-xfixes0", "libxcb-xinput0", "libxcb-xkb1"]
+   }
+  },
+  {
+   "id": "wayland",
+   "why": "Wayland client libraries",
+   "packages": {
+    "debian-12": ["libwayland-client0", "libwayland-cursor0", "libwayland-egl1"],
+    "ubuntu-22.04": ["libwayland-client0", "libwayland-cursor0", "libwayland-egl1"],
+    "ubuntu-24.04": ["libwayland-client0", "libwayland-cursor0", "libwayland-egl1"],
+    "fedora": ["libwayland-client", "libwayland-cursor", "libwayland-egl"],
+    "arch": ["wayland"],
+    "opensuse-tumbleweed": ["libwayland-client0", "libwayland-cursor0", "libwayland-egl1"]
+   }
+  },
+  {
+   "id": "keyboard",
+   "why": "keyboard layouts",
+   "packages": {
+    "debian-12": ["libxkbcommon0", "libxkbcommon-x11-0"],
+    "ubuntu-22.04": ["libxkbcommon0", "libxkbcommon-x11-0"],
+    "ubuntu-24.04": ["libxkbcommon0", "libxkbcommon-x11-0"],
+    "fedora": ["libxkbcommon", "libxkbcommon-x11"],
+    "arch": ["libxkbcommon", "libxkbcommon-x11"],
+    "opensuse-tumbleweed": ["libxkbcommon0", "libxkbcommon-x11-0"]
+   }
+  },
+  {
+   "id": "graphics",
+   "why": "OpenGL, EGL, GBM and Vulkan loaders with Mesa's software renderer",
+   "packages": {
+    "debian-12": ["libgl1", "libegl1", "libgbm1", "libdrm2", "libgl1-mesa-dri", "libegl-mesa0", "libvulkan1"],
+    "ubuntu-22.04": ["libgl1", "libegl1", "libgbm1", "libdrm2", "libgl1-mesa-dri", "libegl-mesa0", "libvulkan1"],
+    "ubuntu-24.04": ["libgl1", "libegl1", "libgbm1", "libdrm2", "libgl1-mesa-dri", "libegl-mesa0", "libvulkan1"],
+    "fedora": ["libglvnd-glx", "libglvnd-egl", "libglvnd-opengl", "mesa-libGL", "mesa-libEGL", "mesa-libgbm", "mesa-dri-drivers", "libdrm", "vulkan-loader"],
+    "arch": ["libglvnd", "mesa", "libdrm", "vulkan-icd-loader"],
+    "opensuse-tumbleweed": ["libglvnd", "Mesa", "Mesa-dri", "Mesa-libGL1", "Mesa-libEGL1", "libgbm1", "libdrm2", "libvulkan1"]
+   }
+  },
+  {
+   "id": "gtk",
+   "why": "GTK 3 and 4 with settings, MIME data and the icon theme the distro's GTK defaults to (Electron links GTK 3)",
+   "packages": {
+    "debian-12": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
+    "ubuntu-22.04": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info", "yaru-theme-icon"],
+    "ubuntu-24.04": ["libgtk-3-0t64", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info", "yaru-theme-icon"],
+    "fedora": ["gtk3", "gtk4", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
+    "arch": ["gtk3", "gtk4", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"],
+    "opensuse-tumbleweed": ["libgtk-3-0", "libgtk-4-1", "gsettings-desktop-schemas", "adwaita-icon-theme", "hicolor-icon-theme", "shared-mime-info"]
+   }
+  },
+  {
+   "id": "fonts",
+   "why": "text rendering and one default font family",
+   "packages": {
+    "debian-12": ["libfontconfig1", "fontconfig", "libfreetype6", "libharfbuzz0b", "libfribidi0", "fonts-dejavu-core"],
+    "ubuntu-22.04": ["libfontconfig1", "fontconfig", "libfreetype6", "libharfbuzz0b", "libfribidi0", "fonts-dejavu-core"],
+    "ubuntu-24.04": ["libfontconfig1", "fontconfig", "libfreetype6", "libharfbuzz0b", "libfribidi0", "fonts-dejavu-core"],
+    "fedora": ["fontconfig", "freetype", "harfbuzz", "fribidi", "adwaita-sans-fonts", "google-noto-sans-vf-fonts"],
+    "arch": ["fontconfig", "freetype2", "harfbuzz", "fribidi", "adwaita-fonts"],
+    "opensuse-tumbleweed": ["fontconfig", "libfontconfig1", "libfreetype6", "libharfbuzz0", "libfribidi0", "dejavu-fonts"]
+   }
+  },
+  {
+   "id": "sound",
+   "why": "ALSA, PulseAudio and PipeWire client libraries",
+   "packages": {
+    "debian-12": ["libasound2", "libpulse0", "libpipewire-0.3-0"],
+    "ubuntu-22.04": ["libasound2", "libpulse0", "libpipewire-0.3-0"],
+    "ubuntu-24.04": ["libasound2t64", "libpulse0", "libpipewire-0.3-0t64"],
+    "fedora": ["alsa-lib", "pulseaudio-libs", "pipewire-libs"],
+    "arch": ["alsa-lib", "libpulse", "libpipewire"],
+    "opensuse-tumbleweed": ["libasound2", "libpulse0", "libpipewire-0_3-0"]
+   }
+  },
+  {
+   "id": "jack",
+   "why": "JACK audio library: only where the distro's default desktop has it (Ubuntu 24.04's does not)",
+   "packages": {
+    "debian-12": ["libjack-jackd2-0"],
+    "ubuntu-22.04": ["libjack-jackd2-0"],
+    "ubuntu-24.04": [],
+    "fedora": ["pipewire-jack-audio-connection-kit", "pipewire-jack-audio-connection-kit-libs"],
+    "arch": ["jack2"],
+    "opensuse-tumbleweed": ["libjack0"]
+   }
+  },
+  {
+   "id": "services",
+   "why": "NSS/NSPR, CUPS, D-Bus, notifications, secrets and USB client libraries",
+   "packages": {
+    "debian-12": ["libnss3", "libnspr4", "libcups2", "libdbus-1-3", "libnotify4", "libsecret-1-0", "libusb-1.0-0"],
+    "ubuntu-22.04": ["libnss3", "libnspr4", "libcups2", "libdbus-1-3", "libnotify4", "libsecret-1-0", "libusb-1.0-0"],
+    "ubuntu-24.04": ["libnss3", "libnspr4", "libcups2t64", "libdbus-1-3", "libnotify4", "libsecret-1-0", "libusb-1.0-0"],
+    "fedora": ["nss", "nspr", "cups-libs", "dbus-libs", "libnotify", "libsecret", "libusb1"],
+    "arch": ["nss", "nspr", "libcups", "dbus", "libnotify", "libsecret", "libusb"],
+    "opensuse-tumbleweed": ["mozilla-nss", "mozilla-nspr", "libcups2", "libdbus-1-3", "libnotify4", "libsecret-1-0", "libusb-1_0-0"]
+   }
+  },
+  {
+   "id": "tray",
+   "why": "AppIndicator / D-Bus menu libraries for tray icons, where the default desktop has them",
+   "packages": {
+    "debian-12": ["libayatana-appindicator3-1", "libdbusmenu-glib4", "libdbusmenu-gtk3-4"],
+    "ubuntu-22.04": ["libayatana-appindicator3-1", "libdbusmenu-glib4", "libdbusmenu-gtk3-4"],
+    "ubuntu-24.04": ["libayatana-appindicator3-1", "libdbusmenu-glib4", "libdbusmenu-gtk3-4"],
+    "fedora": [],
+    "arch": ["libdbusmenu-glib", "libdbusmenu-gtk3"],
+    "opensuse-tumbleweed": ["libdbusmenu-glib4", "libdbusmenu-gtk3-4"]
+   }
+  },
+  {
+   "id": "base",
+   "why": "C++ runtime, compression and crypto basics",
+   "packages": {
+    "debian-12": ["libstdc++6", "zlib1g", "libexpat1", "libgmp10", "libgpg-error0", "libcom-err2"],
+    "ubuntu-22.04": ["libstdc++6", "zlib1g", "libexpat1", "libgmp10", "libgpg-error0", "libcom-err2"],
+    "ubuntu-24.04": ["libstdc++6", "zlib1g", "libexpat1", "libgmp10", "libgpg-error0", "libcom-err2"],
+    "fedora": ["libstdc++", "zlib-ng-compat", "expat", "gmp", "libgpg-error", "libcom_err"],
+    "arch": ["gcc-libs", "zlib", "expat", "gmp", "libgpg-error", "e2fsprogs"],
+    "opensuse-tumbleweed": ["libstdc++6", "libz1", "libexpat1", "libgmp10", "libgpg-error0", "libcom_err2"]
+   }
+  },
+  {
+   "id": "commands",
+   "why": "commands that AppRun scripts call",
+   "packages": {
+    "debian-12": ["bash", "debianutils", "procps", "xdg-utils"],
+    "ubuntu-22.04": ["bash", "debianutils", "procps", "xdg-utils"],
+    "ubuntu-24.04": ["bash", "debianutils", "procps", "xdg-utils"],
+    "fedora": ["bash", "which", "procps-ng", "findutils", "xdg-utils"],
+    "arch": ["bash", "which", "procps-ng", "findutils", "xdg-utils"],
+    "opensuse-tumbleweed": ["bash", "which", "procps", "findutils", "xdg-utils"]
+   }
+  }
+ ]
+}

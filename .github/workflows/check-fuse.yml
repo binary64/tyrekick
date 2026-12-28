@@ -1,0 +1,47 @@
+name: check-fuse
+
+# Job check `fuse` (checks/fuse.py): start the AppImage file itself, first without libfuse2.
+# This job RUNS THE APP: read-only token, no credentials persisted, no secrets.
+
+on:
+  workflow_call:
+    inputs:
+      ctx:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fuse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        run: bash scripts/setup-runner.sh
+
+      - name: Start it with and without FUSE
+        env:
+          URL: ${{ fromJSON(inputs.ctx).source_url }}
+          SHA256: ${{ fromJSON(inputs.ctx).sha256 }}
+        run: bash scripts/compat/fuse.sh "$URL" "$SHA256" out
+
+      - name: Run the fuse check
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/run_checks.py --only fuse --app /tmp/tyrekick/app.AppImage --evidence out --out check-out
+          cat check-out/fuse.json
+
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ fromJSON(inputs.ctx).key }}-check-fuse
+          path: check-out/
+          retention-days: 7

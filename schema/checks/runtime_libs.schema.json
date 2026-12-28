@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "runtime_libs check data (schema 1)",
+  "description": "Libraries the app tried to load during the run and never found.",
+  "type": "object",
+  "required": ["not_found"],
+  "additionalProperties": false,
+  "properties": {
+    "not_found": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["soname", "how"],
+        "additionalProperties": false,
+        "properties": {
+          "soname": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.+-]{0,100}\\.so(\\.[0-9A-Za-z_]+)*$"
+          },
+          "how": {
+            "enum": ["linked", "dlopen"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -75,7 +75,9 @@ class Registry(unittest.TestCase):
     def test_builtin_checks(self):
         checks = discover()
         self.assertEqual({n: m.PHASE for n, m in checks.items()},
-                         {"static": "static", "dynamic": "evidence", "deps": "job", "remedy": "job"})
+                         {"static": "static", "oldest": "static", "dynamic": "evidence", "runtime_libs": "evidence",
+                          "deps": "job", "remedy": "job", "distros": "job", "fuse": "job", "wayland": "job",
+                          "arm": "job"})
 
     def test_new_check_is_one_new_file(self):
         with tempfile.TemporaryDirectory() as d:
@@ -266,7 +268,7 @@ class WorkflowSafety(unittest.TestCase):
                 text = f.read()
             for name, job in (wf.get("jobs") or {}).items():
                 steps = job.get("steps") or []
-                if not any("kick.sh" in (s.get("run") or "") for s in steps):
+                if not any(re.search(r"kick\.sh|scripts/compat/", s.get("run") or "") for s in steps):
                     continue
                 runners += 1
                 where = f"{fn}:{name}"
@@ -278,7 +280,7 @@ class WorkflowSafety(unittest.TestCase):
                 for s in steps:
                     if str(s.get("uses", "")).startswith("actions/checkout"):
                         self.assertIs((s.get("with") or {}).get("persist-credentials"), False, where)
-        self.assertGreaterEqual(runners, 2)     # kick.yml sandbox + check-remedy
+        self.assertGreaterEqual(runners, 6)     # kick.yml sandbox, remedy, distros, fuse, wayland, arm
 
     def test_release_upload_only_in_publish(self):
         wf_dir = os.path.join(REPO, ".github", "workflows")
