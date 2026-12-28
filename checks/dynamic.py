@@ -22,8 +22,9 @@ def read_lines(path):
 
 
 def group_key(path):
-    """The folder a path is reported under: ~/.cache/fontconfig, /tmp/x, /var/cache/fontconfig."""
-    return "/".join(path.split("/")[:3 if path.startswith(("~", "/tmp/")) else 4])
+    """The folder a path is reported under: ~/.cache/x, ~/.local/share/x, /tmp/x, /var/cache/x."""
+    depth = 4 if path.startswith("~/.local/") or not path.startswith(("~", "/tmp/")) else 3
+    return "/".join(path.split("/")[:depth])
 
 
 def collapse(paths, limit=40):

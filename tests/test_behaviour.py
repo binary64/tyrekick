@@ -132,7 +132,7 @@ class Leftovers(Base):
 
     def test_delete_list_is_checked_again_when_rendered(self):
         bad = ["~", "~/", "~/.config", "~/..", "~/a/../..", "~/.ssh", "~/.local/share", "/etc", "~root/x", "~/a'b", "~/$(id)",
-               "~/`id`", "~/a\nb", "~/a\n", "~/.config/autostart", "~/Documents/x", "~//", "~/./x", "~/a\\b", "~/ "]
+               "~/`id`", "~/a\nb", "~/a\n", "~/.config/autostart", "~/Documents/x", "~/.local/share/pki", "~/.pki/nssdb", "~/.local/share/keyrings", "~/.config/git", "~//", "~/./x", "~/a\\b", "~/ "]
         self.assertEqual([p for p in bad if CHECKS["leftovers"].removable(p)], [])
         self.tree("tree-before.txt", ("f", 1, "/home/kicker/.bashrc"))
         self.tree("tree-after.txt", ("f", 1, "/home/kicker/.bashrc"), ("f", 1, "/home/kicker/.app"))

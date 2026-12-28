@@ -26,16 +26,20 @@ CONTAINERS = re.compile(
     r"icons(/[^/]+){0,3}|bash-completion(/completions)?))$")
 # Things that belong to the desktop, a toolkit, another program or you. Never in the delete list.
 SHARED = re.compile(
-    r"^(\.cache/(fontconfig|mesa_shader_cache[^/]*|nvidia|gstreamer-1\.0|thumbnails|dconf|ibus|gtk-4\.0|glycin|qtshadercache[^/]*)|"
+    r"^(\.cache/(fontconfig|mesa_shader_cache[^/]*|nvidia|gstreamer-1\.0|thumbnails|dconf|ibus|gtk-4\.0|glycin|qtshadercache[^/]*|"
+    r"radv_builtin_shaders[^/]*|QtProject|webkitgtk|pip|yarn|go-build)|"
     r"\.config/(dconf|gtk-[234]\.0|gtkrc[^/]*|ibus|fcitx5?|pulse|menus|enchant|QtProject\.conf|Trolltech\.conf|kdeglobals|"
-    r"mimeapps\.list|user-dirs\.[^/]+|google-chrome[^/]*|chromium|BraveSoftware|microsoft-edge[^/]*)|"
-    r"\.local/share/(mime|gvfs-metadata|keyrings|Trash|dbus-1|recently-used\.xbel[^/]*|applications/mimeinfo\.cache|"
+    r"mimeapps\.list|user-dirs\.[^/]+|google-chrome[^/]*|chromium|BraveSoftware|microsoft-edge[^/]*|"
+    r"git|gh|qt[56]ct|Kvantum|containers|flatpak|vlc)|"
+    r"\.local/share/(pki|mime|flatpak|containers|webkitgtk|vulkan|QtProject|Steam|gnupg|kwalletd|gvfs-metadata|keyrings|Trash|dbus-1|"
+    r"recently-used\.xbel[^/]*|applications/mimeinfo\.cache|"
     r"applications/mimeapps\.list)|"
-    r"\.fontconfig|\.nv|\.pki|\.ssh|\.gnupg|\.mozilla|\.thunderbird|\.java|\.dbus|\.gvfs|\.pulse[^/]*|\.cargo|\.var|snap|"
+    r"\.fontconfig|\.nv|\.pki|\.ssh|\.gnupg|\.mozilla|\.thunderbird|\.java|\.dbus|\.gvfs|\.pulse[^/]*|"
+    r"\.cargo|\.rustup|\.npm|\.wine|\.steam|\.docker|\.kube|\.aws|\.gitconfig|\.var|\.local/state/wireplumber|snap|"
     r"\.(bash|zsh|z?profile|z?login|xprofile|xsession|xinitrc|pam_environment|gtkrc|ICEauthority|Xauthority)[^/]*|"
     r"Desktop|Documents|Downloads|Music|Pictures|Public|Templates|Videos)(?=/|$)")
 PLAIN = re.compile(r"^~(/[\w .+@%=,:()\[\]{}&#!-]+)+$")
-RANDOM = re.compile(r"([._-])(?=[A-Za-z0-9]{6}(/|$))(?=[a-zA-Z]*[A-Z0-9])(?=[A-Z0-9]*[a-z])[A-Za-z0-9]{6}(?=/|$)")
+RANDOM = re.compile(r"([._-]|scoped_dir)(?=[A-Za-z0-9]{6}(/|$))(?=[a-zA-Z]*[A-Z0-9])(?=[A-Z0-9]*[a-z])[A-Za-z0-9]{6}(?=/|$)")
 
 
 def listing(path):
@@ -123,7 +127,8 @@ def render(data, md, record):
     out = [about, ""] if about else []
     if not data["files"] and not data["folders"]:
         return [*out, "Nothing new in the home folder or `/tmp`.", ""]
-    out += [f"{int(data['files'])} new files in {int(data['folders'])} new folders, {size(data['bytes'])}.", "",
+    n, d = int(data["files"]), int(data["folders"])
+    out += [f"{n} new file{'s' * (n != 1)} in {d} new folder{'s' * (d != 1)}, {size(data['bytes'])}.", "",
            "| Where | Files | Size |", "| --- | --: | --: |"]
     for g in sorted(data["groups"], key=lambda g: (-g["bytes"], g["path"])):
         out.append(f"| `{md.html(g['path']).replace('|', '¦')}` | {int(g['files'])} | {size(g['bytes'])} |")
@@ -133,7 +138,8 @@ def render(data, md, record):
         out += ["", "Changed files that were already there: " + ", ".join(f"`{md.html(p)}`" for p in data["changed"])]
     remove = [p for p in data["remove"] if removable(p)]
     if remove:
-        out += ["", "To remove it all, **including your settings and anything the app keeps there**, close the app, read the list and run:", "",
+        out += ["", "To remove it all, **including your settings and anything the app keeps there**, "
+                "close the app, leave out anything another program of yours also uses, and run:", "",
                 *md.fence("\n".join(command(p) for p in remove), "bash")]
     if data["shared"]:
         out += ["", "Not in that list, because other programs or you use them too: "

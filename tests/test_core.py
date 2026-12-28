@@ -284,7 +284,7 @@ class WorkflowSafety(unittest.TestCase):
                 for s in steps:
                     if str(s.get("uses", "")).startswith("actions/checkout"):
                         self.assertIs((s.get("with") or {}).get("persist-credentials"), False, where)
-        self.assertGreaterEqual(runners, 6)     # kick.yml sandbox, remedy, distros, fuse, wayland, arm
+        self.assertGreaterEqual(runners, 7)     # kick.yml sandbox, remedy, distros, fuse, wayland, arm, launches
 
     def test_release_upload_only_in_publish(self):
         wf_dir = os.path.join(REPO, ".github", "workflows")
