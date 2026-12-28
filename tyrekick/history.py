@@ -176,11 +176,14 @@ class Version:
 
 
 def versions(history):
-    """[Version], oldest release first."""
-    groups = {}
+    """[Version], oldest release first. Re-running failed jobs of a workflow run appends a second
+    record of the same test; the later one replaces the earlier."""
+    tests, groups = {}, {}
     for r in history:
         if "checks" in r:
-            groups.setdefault(r["app_version"], []).append(r)
+            tests[(r["app_version"], r["sha256"], r["run_id"], r["tested_at"], r["environment"], r["analyser_version"])] = r
+    for r in tests.values():
+        groups.setdefault(r["app_version"], []).append(r)
     return sorted((Version(n, rs) for n, rs in groups.items()), key=lambda v: (v.published or v.first_tested, v.first_tested))
 
 

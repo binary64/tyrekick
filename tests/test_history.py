@@ -116,6 +116,13 @@ class Diff(unittest.TestCase):
     def test_versions_are_ordered_by_release_date(self):
         self.assertEqual([v.name for v in H.versions([record("1.10", 3), record("1.2", 1), record("1.9", 2)])], ["1.2", "1.9", "1.10"])
 
+    def test_rerun_of_the_same_run_counts_once(self):
+        vs = H.versions([record("1", 1, missing=["liba.so"]), record("1", 1)])
+        self.assertEqual(len(vs[0].records), 1)
+        self.assertEqual(vs[0].records[0]["checks"]["deps"]["data"]["missing"], [])      # the later one
+        ids = [e["id"] for e in views.entries("demo", vs, DEFS)]
+        self.assertEqual(len(ids), len(set(ids)))
+
     def test_replaced_file(self):
         v = H.versions([record("1", 1, sha="x"), record("1", 2, sha="y")])[0]
         self.assertTrue(v.replaced)
