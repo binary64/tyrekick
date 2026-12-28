@@ -15,7 +15,7 @@ or deleted in your home directory.
 <!-- results:start -->
 | App | Version | Verdict | Size | glibc ≥ | DNS lookups | Paths written | Missing libs | Tested |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Obsidian](results/obsidian/) | 1.15.1 | ✅ launched | 138 MB | 2.34 | 5 | 4 | libdbusmenu-gtk.so.4 | 2026-12-01 |
+| [Obsidian](results/obsidian/) | 1.16.2 | ✅ launched | 135 MB | 2.34 | 6 | 8 | libdbusmenu-gtk.so.4 | 2026-12-28 |
 <!-- results:end -->
 
 ## Add an app
