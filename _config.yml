@@ -1,0 +1,8 @@
+title: Tyre Kicker
+description: AppImages, downloaded, unpacked and launched in a throwaway VM
+baseurl: /tyrekick
+theme: jekyll-theme-primer
+markdown: CommonMarkGhPages
+commonmark:
+  options: [UNSAFE]
+  extensions: [table, autolink, strikethrough, tagfilter]
